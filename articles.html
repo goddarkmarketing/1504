@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="บทความและสาระความรู้ KAE Wealth & Insurance Center - เรียนรู้เรื่องประกันและการวางแผนการเงินแบบเข้าใจง่าย">
+  <title>บทความและความรู้ | KAE Wealth & Insurance Center</title>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/shadcn.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/services.css">
+  <link rel="stylesheet" href="css/articles.css">
+</head>
+<body class="min-h-screen bg-background font-sans antialiased">
+
+    <!-- Header -->
+  <header class="fixed top-0 z-50 w-full border-b bg-background">
+    <div class="container flex h-16 items-center justify-between gap-6">
+      <a href="index.html" class="flex shrink-0 items-center">
+        <img src="assets/images/logo.jpg" alt="KAE Wealth & Insurance Center" class="h-12 w-auto object-contain">
+      </a>
+      <nav id="mainNav" class="hidden items-center gap-8 md:flex">
+        <a href="index.html" class="text-sm font-medium text-foreground/80 transition-colors hover:text-foreground">หน้าแรก</a>
+        <div class="mega-menu-trigger">
+          <a href="services.html" class="text-sm font-medium text-foreground/80 transition-colors hover:text-foreground mega-menu-toggle">บริการของเรา <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
+          <div class="mega-menu">
+            <div class="mega-menu-inner">
+              <div class="mega-menu-sidebar">
+                <a href="services.html#life-insurance" class="mega-cat active" data-panel="mega-life">
+                  <span class="mega-cat-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+                  </span>
+                  ประกันชีวิต
+                </a>
+                <a href="services.html#nonlife-insurance" class="mega-cat" data-panel="mega-nonlife">
+                  <span class="mega-cat-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+                  </span>
+                  ประกันวินาศภัย
+                </a>
+                <a href="services.html#process-section" class="mega-cat" data-panel="">
+                  <span class="mega-cat-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  </span>
+                  ปรึกษาผู้เชี่ยวชาญ
+                </a>
+              </div>
+              <div class="mega-menu-content">
+                <div class="mega-panel active" id="mega-life">
+                  <div class="mega-panel-header">
+                    <a href="services.html#life-insurance">แผนประกันชีวิตทั้งหมด →</a>
+                  </div>
+                  <div class="mega-grid">
+                    <div class="mega-col">
+                      <h5>คุ้มครองชีวิตและมรดก</h5>
+                      <ul>
+                        <li><a href="plan-detail.html">ประกันชีวิตและวางแผนมรดก</a></li>
+                        <li><a href="plan-accident.html">ประกันอุบัติเหตุ (PA)</a></li>
+                      </ul>
+                    </div>
+                    <div class="mega-col">
+                      <h5>สุขภาพและโรคร้ายแรง</h5>
+                      <ul>
+                        <li><a href="plan-health.html">ประกันสุขภาพและโรคร้ายแรง</a></li>
+                      </ul>
+                    </div>
+                    <div class="mega-col">
+                      <h5>การออมและลดหย่อนภาษี</h5>
+                      <ul>
+                        <li><a href="plan-saving.html">ประกันออมทรัพย์และลดหย่อนภาษี</a></li>
+                        <li><a href="plan-retire.html">ประกันบำนาญและเกษียณ</a></li>
+                        <li><a href="plan-child.html">ประกันเพื่อลูกรัก</a></li>
+                      </ul>
+                    </div>
+                    <div class="mega-col">
+                      <h5>ควบการลงทุน</h5>
+                      <ul>
+                        <li><a href="plan-invest.html">ประกันควบการลงทุน</a></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                <div class="mega-panel" id="mega-nonlife">
+                  <div class="mega-panel-header">
+                    <a href="services.html#nonlife-insurance">แผนประกันวินาศภัยทั้งหมด →</a>
+                  </div>
+                  <div class="mega-grid">
+                    <div class="mega-col">
+                      <h5>ยานยนต์</h5>
+                      <ul>
+                        <li><a href="plan-car.html">ประกันรถยนต์ / พรบ.</a></li>
+                      </ul>
+                    </div>
+                    <div class="mega-col">
+                      <h5>ทรัพย์สินและที่อยู่อาศัย</h5>
+                      <ul>
+                        <li><a href="plan-home.html">ประกันบ้านและอัคคีภัย</a></li>
+                      </ul>
+                    </div>
+                    <div class="mega-col">
+                      <h5>ท่องเที่ยวและสัตว์เลี้ยง</h5>
+                      <ul>
+                        <li><a href="plan-travel.html">ประกันเดินทาง</a></li>
+                        <li><a href="plan-pet.html">ประกันสัตว์เลี้ยง</a></li>
+                      </ul>
+                    </div>
+                    <div class="mega-col">
+                      <h5>ธุรกิจและองค์กร</h5>
+                      <ul>
+                        <li><a href="plan-group.html">ประกันกลุ่มและ SME</a></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <button class="mega-close" aria-label="ปิดเมนู">ปิดเมนู ✕</button>
+            </div>
+          </div>
+        </div>
+        <a href="articles.html" class="text-sm font-medium text-foreground/80 transition-colors hover:text-foreground nav-active">บทความและความรู้</a>
+        <a href="reviews.html" class="text-sm font-medium text-foreground/80 transition-colors hover:text-foreground">รีวิวและผลงาน</a>
+        <a href="contact.html" class="text-sm font-medium text-foreground/80 transition-colors hover:text-foreground">ติดต่อเรา</a>
+      </nav>
+      <div class="header-actions-desktop hidden items-center gap-2 md:flex">
+        <a href="tel:0881509596" class="btn btn-outline btn-sm">
+          <i data-lucide="phone"></i>
+          088-150-9596
+        </a>
+        <a href="https://line.me/ti/p/@377oddcr" target="_blank" rel="noopener" class="btn btn-line btn-sm">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+          @377oddcr
+        </a>
+      </div>
+      <button id="mobileToggle" class="mobile-toggle btn btn-ghost btn-icon md:hidden" aria-label="เปิดเมนู">
+        <i data-lucide="menu"></i>
+      </button>
+    </div>
+  </header>
+
+  <main class="pt-16">
+
+<!-- Hero -->
+  <section class="articles-hero subpage-hero">
+    <div class="subpage-hero-bg"></div>
+    <div class="container">
+      <div class="subpage-hero-inner">
+        <h1>บทความและสาระความรู้</h1>
+        <p class="subpage-hero-subtitle">เรียนรู้เรื่องประกันและการวางแผนการเงินแบบเข้าใจง่าย</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Articles -->
+  <section class="section featured-articles">
+    <div class="container">
+      <div class="section-title">
+        <h2>บทความแนะนำ</h2>
+      </div>
+      <div class="featured-slider">
+        <div class="featured-track" id="featuredTrack">
+          <a href="article-detail.html" class="featured-card">
+            <div class="card-image">
+              <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=400&q=80" alt="Copayment คืออะไร">
+            </div>
+            <div class="card-body">
+              <h3>Copayment คืออะไร? ทำความเข้าใจก่อนซื้อประกันสุขภาพ</h3>
+              <p>อธิบายเรื่อง Copayment อย่างเข้าใจง่าย พร้อมข้อดีข้อเสียที่ควรรู้ก่อนตัดสินใจ</p>
+              <span class="btn-read">อ่านต่อ <i data-lucide="arrow-right"></i></span>
+              <div class="card-meta">
+                <span class="card-views"><i data-lucide="eye"></i> 2.4k</span>
+              </div>
+            </div>
+          </a>
+          <a href="article-detail.html" class="featured-card">
+            <div class="card-image">
+              <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&q=80" alt="ประกันชีวิตแบบไหนเหมาะกับคุณ">
+            </div>
+            <div class="card-body">
+              <h3>ประกันชีวิตแบบไหนเหมาะกับคุณ? เลือกอย่างไรให้คุ้มค่า</h3>
+              <p>เปรียบเทียบประกันชีวิตแบบต่างๆ เพื่อเลือกแผนที่เหมาะกับวัยและรายได้ของคุณ</p>
+              <span class="btn-read">อ่านต่อ <i data-lucide="arrow-right"></i></span>
+              <div class="card-meta">
+                <span class="card-views"><i data-lucide="eye"></i> 1.8k</span>
+              </div>
+            </div>
+          </a>
+          <a href="article-detail.html" class="featured-card">
+            <div class="card-image">
+              <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&q=80" alt="วางแผนเกษียณอย่างไรให้พอ">
+            </div>
+            <div class="card-body">
+              <h3>วางแผนเกษียณอย่างไรให้พอ? เริ่มต้นวันนี้ดีกว่าพรุ่งนี้</h3>
+              <p>แนวทางการออมและลงทุนเพื่อเตรียมพร้อมสู่วัยเกษียณอย่างมั่นคง</p>
+              <span class="btn-read">อ่านต่อ <i data-lucide="arrow-right"></i></span>
+              <div class="card-meta">
+                <span class="card-views"><i data-lucide="eye"></i> 3.1k</span>
+              </div>
+            </div>
+          </a>
+          <a href="article-detail.html" class="featured-card">
+            <div class="card-image">
+              <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=400&q=80" alt="ลดหย่อนภาษีจากประกันชีวิต">
+            </div>
+            <div class="card-body">
+              <h3>ลดหย่อนภาษีจากประกันชีวิต ทำอย่างไรให้ได้สูงสุด</h3>
+              <p>เคล็ดลับการใช้สิทธิลดหย่อนภาษีจากประกันชีวิตและประกันสุขภาพอย่างถูกต้อง</p>
+              <span class="btn-read">อ่านต่อ <i data-lucide="arrow-right"></i></span>
+              <div class="card-meta">
+                <span class="card-views"><i data-lucide="eye"></i> 1.5k</span>
+              </div>
+            </div>
+          </a>
+          <a href="article-detail.html" class="featured-card">
+            <div class="card-image">
+              <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=400&q=80" alt="ประกันรถยนต์ชั้นไหนดี">
+            </div>
+            <div class="card-body">
+              <h3>ประกันรถยนต์ชั้น 1, 2+, 3+ เลือกแบบไหนดี?</h3>
+              <p>เปรียบเทียบความคุ้มครองและเบี้ยประกันแต่ละชั้น เพื่อเลือกให้เหมาะกับการใช้งาน</p>
+              <span class="btn-read">อ่านต่อ <i data-lucide="arrow-right"></i></span>
+              <div class="card-meta">
+                <span class="card-views"><i data-lucide="eye"></i> 980</span>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="featured-nav">
+          <div class="featured-dots" id="featuredDots"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- All Articles with Sidebar -->
+  <section class="section articles-main" id="latest-articles">
+    <div class="container">
+      <div class="section-title section-title-with-count" style="text-align:left">
+        <div>
+          <h2>บทความทั้งหมด</h2>
+          <p>เรียนรู้เรื่องประกันและการวางแผนการเงิน</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px;flex:1;margin-left:24px">
+          <div class="articles-search" style="flex:1">
+            <i data-lucide="search"></i>
+            <input type="text" id="articleSearchInput" placeholder="ค้นหาบทความ..." autocomplete="off">
+          </div>
+          <div class="section-count" style="flex-shrink:0">6 บทความ</div>
+        </div>
+      </div>
+      <div class="articles-layout">
+        <aside class="articles-sidebar">
+          <h4 class="sidebar-title">หมวดหมู่บทความ</h4>
+          <div class="sidebar-filter-list">
+            <button class="sidebar-filter active" data-filter="all">ทั้งหมด</button>
+            <button class="sidebar-filter" data-filter="life">ประกันชีวิตและวางแผนมรดก</button>
+            <button class="sidebar-filter" data-filter="health">ประกันสุขภาพและโรคร้ายแรง</button>
+            <button class="sidebar-filter" data-filter="saving">ประกันออมทรัพย์และลดหย่อนภาษี</button>
+            <button class="sidebar-filter" data-filter="retire">ประกันผู้สูงอายุและบำนาญ/เกษียณ</button>
+            <button class="sidebar-filter" data-filter="child">ประกันเพื่อลูกรัก</button>
+            <button class="sidebar-filter" data-filter="accident">ประกันอุบัติเหตุ</button>
+            <button class="sidebar-filter" data-filter="invest">ประกันควบการลงทุน</button>
+            <button class="sidebar-filter" data-filter="car">ประกันรถยนต์ / พรบ.</button>
+            <button class="sidebar-filter" data-filter="home">ประกันบ้านและอัคคีภัย</button>
+            <button class="sidebar-filter" data-filter="travel">ประกันเดินทาง</button>
+            <button class="sidebar-filter" data-filter="pet">ประกันสัตว์เลี้ยง</button>
+            <button class="sidebar-filter" data-filter="group">ประกันกลุ่มและ SME</button>
+            <button class="sidebar-filter" data-filter="other">อื่นๆ</button>
+          </div>
+        </aside>
+        <div class="articles-grid">
+          <a href="article-detail.html" class="article-card" data-category="health">
+            <div class="article-card-img">
+              <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=400&q=80" alt="Copayment คืออะไร">
+              <span class="article-tag">ประกันสุขภาพ</span>
+            </div>
+            <div class="article-card-body">
+              <h3>Copayment คืออะไร? ทำความเข้าใจก่อนซื้อประกันสุขภาพ</h3>
+              <p>อธิบายเรื่อง Copayment อย่างเข้าใจง่าย พร้อมข้อดีข้อเสียที่ควรรู้ก่อนตัดสินใจซื้อประกันสุขภาพ</p>
+              <div class="article-card-footer">
+                <span class="article-date">12 พ.ค. 2567</span>
+                <span class="article-views"><i data-lucide="eye"></i> 2.4k</span>
+              </div>
+            </div>
+          </a>
+          <a href="article-detail.html" class="article-card" data-category="life">
+            <div class="article-card-img">
+              <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&q=80" alt="ประกันชีวิตแบบไหนเหมาะกับคุณ">
+              <span class="article-tag">ประกันชีวิต</span>
+            </div>
+            <div class="article-card-body">
+              <h3>ประกันชีวิตแบบไหนเหมาะกับคุณ? เลือกอย่างไรให้คุ้มค่า</h3>
+              <p>เปรียบเทียบประกันชีวิตแบบต่างๆ เพื่อเลือกแผนที่เหมาะกับวัยและรายได้ของคุณ</p>
+              <div class="article-card-footer">
+                <span class="article-date">8 พ.ค. 2567</span>
+                <span class="article-views"><i data-lucide="eye"></i> 1.8k</span>
+              </div>
+            </div>
+          </a>
+          <a href="article-detail.html" class="article-card" data-category="saving">
+            <div class="article-card-img">
+              <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&q=80" alt="วางแผนเกษียณอย่างไรให้พอ">
+              <span class="article-tag">การออมและเกษียณ</span>
+            </div>
+            <div class="article-card-body">
+              <h3>วางแผนเกษียณอย่างไรให้พอ? เริ่มต้นวันนี้ดีกว่าพรุ่งนี้</h3>
+              <p>แนวทางการออมและลงทุนเพื่อเตรียมพร้อมสู่วัยเกษียณอย่างมั่นคง</p>
+              <div class="article-card-footer">
+                <span class="article-date">2 พ.ค. 2567</span>
+                <span class="article-views"><i data-lucide="eye"></i> 3.1k</span>
+              </div>
+            </div>
+          </a>
+          <a href="article-detail.html" class="article-card" data-category="tax">
+            <div class="article-card-img">
+              <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=400&q=80" alt="ลดหย่อนภาษีจากประกันชีวิต">
+              <span class="article-tag">ภาษีและสิทธิประโยชน์</span>
+            </div>
+            <div class="article-card-body">
+              <h3>ลดหย่อนภาษีจากประกันชีวิต ทำอย่างไรให้ได้สูงสุด</h3>
+              <p>เคล็ดลับการใช้สิทธิลดหย่อนภาษีจากประกันชีวิตและประกันสุขภาพอย่างถูกต้อง</p>
+              <div class="article-card-footer">
+                <span class="article-date">28 เม.ย. 2567</span>
+                <span class="article-views"><i data-lucide="eye"></i> 1.5k</span>
+              </div>
+            </div>
+          </a>
+          <a href="article-detail.html" class="article-card" data-category="car">
+            <div class="article-card-img">
+              <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=400&q=80" alt="ประกันรถยนต์ชั้นไหนดี">
+              <span class="article-tag">ประกันรถยนต์</span>
+            </div>
+            <div class="article-card-body">
+              <h3>ประกันรถยนต์ชั้น 1, 2+, 3+ เลือกแบบไหนดี?</h3>
+              <p>เปรียบเทียบความคุ้มครองและเบี้ยประกันแต่ละชั้น เพื่อเลือกให้เหมาะกับการใช้งาน</p>
+              <div class="article-card-footer">
+                <span class="article-date">22 เม.ย. 2567</span>
+                <span class="article-views"><i data-lucide="eye"></i> 980</span>
+              </div>
+            </div>
+          </a>
+          <a href="article-detail.html" class="article-card" data-category="home">
+            <div class="article-card-img">
+              <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=400&q=80" alt="ประกันบ้านจำเป็นหรือไม่">
+              <span class="article-tag">บ้านและทรัพย์สิน</span>
+            </div>
+            <div class="article-card-body">
+              <h3>ประกันบ้านจำเป็นหรือไม่? สิ่งที่เจ้าของบ้านควรรู้</h3>
+              <p>ทำความเข้าใจความคุ้มครองของประกันบ้าน และเหตุผลที่เจ้าของบ้านทุกคนควรมี</p>
+              <div class="article-card-footer">
+                <span class="article-date">15 เม.ย. 2567</span>
+                <span class="article-views"><i data-lucide="eye"></i> 750</span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Videos / Client Stories -->
+  <section class="section videos-section" style="background:var(--white)">
+    <div class="container">
+      <div class="video-section-header">
+        <h2>ลูกค้าของเรา</h2>
+        <a href="#" class="video-readmore-btn">ดูเพิ่มเติม <i data-lucide="arrow-right"></i></a>
+      </div>
+      <div class="video-cards-row">
+        <div class="video-card">
+          <div class="video-card-thumb">
+            <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=600&q=80" alt="ลูกค้า">
+            <div class="video-card-play"><i data-lucide="play"></i></div>
+            <span class="video-card-duration">01:09 min</span>
+          </div>
+          <div class="video-card-body">
+            <p class="video-card-quote">"ประกันชีวิตทำให้ครอบครัวอุ่นใจ ไม่ว่าจะเกิดอะไรขึ้น"</p>
+            <p class="video-card-name">สมศรี วงศ์สุข</p>
+            <p class="video-card-location">กรุงเทพมหานคร</p>
+          </div>
+        </div>
+        <div class="video-card">
+          <div class="video-card-thumb">
+            <img src="https://images.unsplash.com/photo-1591604021695-0c69b7c05981?w=600&q=80" alt="ลูกค้า">
+            <div class="video-card-play"><i data-lucide="play"></i></div>
+            <span class="video-card-duration">01:09 min</span>
+          </div>
+          <div class="video-card-body">
+            <p class="video-card-quote">"วางแผนการเงินกับที่ปรึกษามืออาชีพ ทำให้ชีวิตมั่นคงขึ้น"</p>
+            <p class="video-card-name">วิชัย จันทร์แก้ว</p>
+            <p class="video-card-location">เชียงใหม่</p>
+          </div>
+        </div>
+        <div class="video-card">
+          <div class="video-card-thumb">
+            <img src="https://images.unsplash.com/photo-1609220136736-443140cffec6?w=600&q=80" alt="ลูกค้า">
+            <div class="video-card-play"><i data-lucide="play"></i></div>
+            <span class="video-card-duration">01:09 min</span>
+          </div>
+          <div class="video-card-body">
+            <p class="video-card-quote">"ประกันสุขภาพช่วยลดภาระค่ารักษาพยาบาลได้จริง"</p>
+            <p class="video-card-name">นภา ศรีสวัสดิ์</p>
+            <p class="video-card-location">นนทบุรี</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Customer Services -->
+  <section class="section customer-services-section" style="background:var(--gray-50)">
+    <div class="container">
+      <div class="section-title" style="text-align:center;margin-bottom:48px">
+        <h2>บริการลูกค้าไทยประกันชีวิต</h2>
+        <p>บริการครบวงจรเพื่อความสะดวกสบายของลูกค้าทุกท่าน</p>
+      </div>
+      <div class="cs-cards-grid">
+        <a href="#" class="cs-card">
+          <div class="cs-card-icon"><i data-lucide="credit-card"></i></div>
+          <h4>ชำระเบี้ยประกัน</h4>
+          <p>ชำระเบี้ยสะดวกหลายช่องทาง ทั้งออนไลน์ ผ่านแอป และเคาน์เตอร์เซอร์วิส</p>
+          <span class="cs-card-link">ดูรายละเอียด <i data-lucide="chevron-right"></i></span>
+        </a>
+        <a href="#" class="cs-card">
+          <div class="cs-card-icon"><i data-lucide="file-check"></i></div>
+          <h4>เคลมประกัน</h4>
+          <p>ยื่นเคลมง่ายและรวดเร็ว พร้อมติดตามสถานะเคลมได้ตลอด 24 ชั่วโมง</p>
+          <span class="cs-card-link">ดูรายละเอียด <i data-lucide="chevron-right"></i></span>
+        </a>
+        <a href="#" class="cs-card">
+          <div class="cs-card-icon"><i data-lucide="repeat"></i></div>
+          <h4>เปลี่ยนแปลงกรมธรรม์</h4>
+          <p>แจ้งเปลี่ยนแปลงข้อมูลส่วนตัว ผู้รับผลประโยชน์ หรือที่อยู่ได้สะดวก</p>
+          <span class="cs-card-link">ดูรายละเอียด <i data-lucide="chevron-right"></i></span>
+        </a>
+        <a href="#" class="cs-card">
+          <div class="cs-card-icon"><i data-lucide="search"></i></div>
+          <h4>ตรวจสอบสถานะกรมธรรม์</h4>
+          <p>เช็กข้อมูลกรมธรรม์ ความคุ้มครอง และมูลค่าเงินสดได้ทันที</p>
+          <span class="cs-card-link">ดูรายละเอียด <i data-lucide="chevron-right"></i></span>
+        </a>
+        <a href="#" class="cs-card">
+          <div class="cs-card-icon"><i data-lucide="smartphone"></i></div>
+          <h4>แอปไทยประกันชีวิต</h4>
+          <p>จัดการกรมธรรม์ครบจบในแอปเดียว ดาวน์โหลดฟรีทั้ง iOS และ Android</p>
+          <span class="cs-card-link">ดูรายละเอียด <i data-lucide="chevron-right"></i></span>
+        </a>
+        <a href="#" class="cs-card">
+          <div class="cs-card-icon"><i data-lucide="headphones"></i></div>
+          <h4>ติดต่อเรา</h4>
+          <p>สอบถามข้อมูลหรือแจ้งปัญหาผ่าน Call Center 1124 ตลอด 24 ชั่วโมง</p>
+          <span class="cs-card-link">ดูรายละเอียด <i data-lucide="chevron-right"></i></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Downloads -->
+  <section class="section downloads-section-wrap" style="background:var(--white)">
+    <div class="container">
+      <div class="section-title" style="text-align:center;margin-bottom:48px">
+        <h2>ดาวน์โหลดฟรี</h2>
+        <p>คู่มือและเอกสารความรู้ด้านประกันและการเงิน</p>
+      </div>
+      <div class="dl-steps-grid">
+        <a href="#" class="dl-step-card">
+          <div class="dl-step-icon"><i data-lucide="book-open"></i></div>
+          <h4>คู่มือประกันชีวิต</h4>
+          <p>รวบรวมข้อมูลครบจบในเล่มเดียว เลือกประกันได้อย่างมั่นใจ</p>
+          <span class="dl-step-btn"><i data-lucide="download"></i> ดาวน์โหลด</span>
+        </a>
+        <a href="#" class="dl-step-card">
+          <div class="dl-step-icon"><i data-lucide="piggy-bank"></i></div>
+          <h4>คู่มือการเกษียณ</h4>
+          <p>วางแผนเกษียณอย่างมั่นคง คำนวณเงินที่ต้องเตรียม</p>
+          <span class="dl-step-btn"><i data-lucide="download"></i> ดาวน์โหลด</span>
+        </a>
+        <a href="#" class="dl-step-card">
+          <div class="dl-step-icon"><i data-lucide="clipboard-check"></i></div>
+          <h4>เช็กลิสต์สุขภาพ</h4>
+          <p>ตรวจสอบก่อนทำประกันสุขภาพ เตรียมตัวให้พร้อม</p>
+          <span class="dl-step-btn"><i data-lucide="download"></i> ดาวน์โหลด</span>
+        </a>
+        <a href="#" class="dl-step-card">
+          <div class="dl-step-icon"><i data-lucide="file-text"></i></div>
+          <h4>ภาษีและประกัน</h4>
+          <p>สิทธิลดหย่อนภาษีที่ควรรู้ ใช้สิทธิ์ได้อย่างถูกต้อง</p>
+          <span class="dl-step-btn"><i data-lucide="download"></i> ดาวน์โหลด</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quote Form (from services page) -->
+  <section class="section quote-form-section">
+    <div class="container">
+      <div class="quote-form-layout">
+        <div class="quote-form-left">
+          <div class="quote-form-badge"><i data-lucide="shield-check"></i> ปรึกษาฟรี ไม่มีค่าใช้จ่าย</div>
+          <h2 class="quote-form-heading">ให้เราช่วยเลือก<br><span>แผนประกันที่ใช่</span>สำหรับคุณ</h2>
+          <p class="quote-form-desc">กรอกข้อมูลเพื่อรับคำปรึกษาจากผู้เชี่ยวชาญ พร้อมใบเสนอราคาเปรียบเทียบจากหลายบริษัทชั้นนำ</p>
+          <div class="quote-form-features">
+            <div class="qf-feature"><i data-lucide="check-circle-2"></i> วิเคราะห์ความต้องการส่วนตัว</div>
+            <div class="qf-feature"><i data-lucide="check-circle-2"></i> เปรียบเทียบจากหลายบริษัท</div>
+            <div class="qf-feature"><i data-lucide="check-circle-2"></i> ไม่มีค่าใช้จ่าย ไม่มีข้อผูกมัด</div>
+          </div>
+        </div>
+        <div class="quote-form-card">
+          <div class="quote-form-card-header">
+            <h3>ขอใบเสนอราคา</h3>
+            <p>เลือกแผนที่สนใจ แล้วกรอกข้อมูลด้านล่าง</p>
+          </div>
+          <form class="quote-form" action="contact.html" method="get">
+            <label class="quote-label">เลือกแผนประกันที่สนใจ</label>
+            <div class="quote-plan-grid">
+              <label class="quote-plan-option">
+                <input type="checkbox" name="plan" value="life">
+                <span><i data-lucide="umbrella"></i> ประกันชีวิต</span>
+              </label>
+              <label class="quote-plan-option">
+                <input type="checkbox" name="plan" value="health">
+                <span><i data-lucide="heart-pulse"></i> สุขภาพ</span>
+              </label>
+              <label class="quote-plan-option">
+                <input type="checkbox" name="plan" value="saving">
+                <span><i data-lucide="piggy-bank"></i> ออมทรัพย์</span>
+              </label>
+              <label class="quote-plan-option">
+                <input type="checkbox" name="plan" value="car">
+                <span><i data-lucide="car"></i> รถยนต์</span>
+              </label>
+              <label class="quote-plan-option">
+                <input type="checkbox" name="plan" value="home">
+                <span><i data-lucide="home"></i> บ้าน</span>
+              </label>
+              <label class="quote-plan-option">
+                <input type="checkbox" name="plan" value="travel">
+                <span><i data-lucide="plane"></i> เดินทาง</span>
+              </label>
+            </div>
+            <div class="quote-form-row">
+              <div class="form-group">
+                <label>ชื่อ-นามสกุล</label>
+                <input type="text" placeholder="กรอกชื่อ-นามสกุล" required>
+              </div>
+              <div class="form-group">
+                <label>เบอร์โทรศัพท์</label>
+                <input type="tel" placeholder="0xx-xxx-xxxx" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>LINE ID (ถ้ามี)</label>
+              <input type="text" placeholder="@line_id หรือ เบอร์โทร">
+            </div>
+            <div class="form-group">
+              <label>รายละเอียดเพิ่มเติม</label>
+              <textarea rows="3" placeholder="เช่น งบประมาณ ความคุ้มครองที่ต้องการ ฯลฯ"></textarea>
+            </div>
+            <button type="submit" class="btn btn-accent btn-submit"><i data-lucide="send"></i> ส่งข้อมูล</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Bar (from services page) -->
+  <section class="services-cta-bar">
+    <div class="container">
+      <div class="services-cta-agent">
+        <img src="assets/images/agent-avatar.png" alt="กมลวรรณ นันทเสน (พี่เก๋)">
+      </div>
+      <div class="services-cta-text">
+        <h2>ยังไม่แน่ใจว่าควรเลือกประกันแบบไหน?</h2>
+        <p>ปรึกษาฟรี ไม่มีค่าใช้จ่าย</p>
+      </div>
+      <div class="services-cta-buttons">
+        <a href="tel:0881509596" class="btn btn-secondary">
+          <i data-lucide="phone"></i>
+          088-150-9596
+        </a>
+        <a href="https://line.me/ti/p/@377oddcr" target="_blank" rel="noopener" class="btn btn-line">
+          <span class="line-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg></span>
+          @377oddcr
+        </a>
+        <a href="contact.html" class="btn btn-accent">
+          <i data-lucide="calendar"></i>
+          นัดหมายปรึกษาฟรี
+        </a>
+      </div>
+    </div>
+  </section>
+
+    </main>
+
+  <!-- Footer (from services page) -->
+  <footer class="site-footer" style="position:relative;z-index:100">
+    <div style="position:absolute;inset:0;z-index:0;background:#0b2e59"></div>
+    <div class="container" style="position:relative;z-index:1">
+
+      <div class="site-footer-grid">
+        <div class="site-footer-col">
+          <h4>สำนักงานตัวแทน</h4>
+          <ul>
+            <li><a href="index.html">หน้าแรก</a></li>
+            <li><a href="services.html">เกี่ยวกับเรา</a></li>
+            <li><a href="services.html">แผนประกัน</a></li>
+            <li><a href="articles.html">บทความ / ผลิตภัณฑ์</a></li>
+            <li><a href="reviews.html">แนะนำอาชีพ</a></li>
+            <li><a href="reviews.html">ข่าวและกิจกรรม</a></li>
+            <li><a href="reviews.html">รีวิวเคลม</a></li>
+            <li><a href="contact.html">ติดต่อสอบถาม</a></li>
+          </ul>
+        </div>
+
+        <div class="site-footer-col">
+          <h4>แผนประกันแนะนำ</h4>
+          <ul>
+            <li><a href="services.html">ลดหย่อนภาษี แบบสั้น</a></li>
+            <li><a href="services.html">ไลฟ์เวิร์ส เวลท์ ฟิต 99/99</a></li>
+            <li><a href="services.html">สุขภาพ วัยทำงาน</a></li>
+            <li><a href="services.html">INFINITE</a></li>
+            <li><a href="services.html">เลกาซี่ ฟิต รีเทิร์น 99/10</a></li>
+            <li><a href="services.html">ยูนิเวอร์แซลไลฟ์</a></li>
+            <li><a href="services.html">ดูแผนทั้งหมด →</a></li>
+          </ul>
+        </div>
+
+        <div class="site-footer-col">
+          <h4>สนใจบริการ</h4>
+          <ul>
+            <li><a href="contact.html">สนใจทำประกันชีวิต</a></li>
+            <li><a href="contact.html">สนใจเป็นตัวแทน</a></li>
+            <li><a href="contact.html">ติดต่อสอบถามทั่วไป</a></li>
+            <li><a href="contact.html">เกียรติประวัติ MDRT</a></li>
+          </ul>
+        </div>
+
+        <div class="site-footer-col">
+          <h4>บริการลูกค้าไทยประกันชีวิต</h4>
+          <ul>
+            <li><a href="#">สิทธิพิเศษ</a></li>
+            <li><a href="#">ไทยประกันชีวิต iService</a></li>
+            <li><a href="#">แคร์เซ็นเตอร์ (CSC)</a></li>
+            <li><a href="#">ฮอตไลน์ 1124</a></li>
+            <li><a href="#">เมดิแคร์ / ฮอตเคลม</a></li>
+            <li><a href="#">โรงพยาบาลคู่สัญญา</a></li>
+          </ul>
+        </div>
+
+        <div class="site-footer-col site-footer-contact">
+          <h4>ติดต่อตัวแทน</h4>
+          <table class="site-footer-info">
+            <tr>
+              <td>ชื่อ</td>
+              <td>กมลวรรณ นันทเสน</td>
+            </tr>
+            <tr>
+              <td>ตำแหน่ง</td>
+              <td>ตัวแทนประกันชีวิต</td>
+            </tr>
+            <tr>
+              <td>บริษัท</td>
+              <td>ไทยประกันชีวิต จำกัด (มหาชน)</td>
+            </tr>
+            <tr>
+              <td>โทร</td>
+              <td><a href="tel:0881509596">088-150-9596</a></td>
+            </tr>
+            <tr>
+              <td>ใบอนุญาต</td>
+              <td>6501048470</td>
+            </tr>
+          </table>
+          <div class="site-footer-socials">
+            <a href="https://www.facebook.com/thailifepage" target="_blank" rel="noopener noreferrer" class="site-footer-social-icon site-footer-social-icon--fb" aria-label="Facebook">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+            <a href="https://line.me/ti/p/@377oddcr" target="_blank" rel="noopener noreferrer" class="site-footer-social-icon site-footer-social-icon--line" aria-label="LINE">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+            </a>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="site-footer-social-icon site-footer-social-icon--tiktok" aria-label="TikTok">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+            </a>
+            <a href="mailto:kae.wealth@gmail.com" class="site-footer-social-icon site-footer-social-icon--email" aria-label="Email">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="site-footer-bottom">
+        <p>สงวนลิขสิทธิ์ &copy; 2026 บริษัท ไทยประกันชีวิต จำกัด (มหาชน)</p>
+        <div class="site-footer-bottom-links">
+          <a href="#">นโยบายส่วนบุคคล</a>
+          <a href="#">thailife.com</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/main.js"></script>
+  <script src="js/articles.js"></script>
+</body>
+</html>

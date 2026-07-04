@@ -1,0 +1,521 @@
+/* ============================================
+   Contact Page Styles
+   ============================================ */
+
+/* Hero — uses shared .subpage-hero from pages.css */
+
+/* Contact Main - Stacked Layout */
+.contact-main {
+  background: var(--white);
+  padding: 64px 0;
+  margin-top: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.contact-stacked {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 24px;
+}
+
+.contact-stacked .agent-info-card {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.contact-stacked .contact-details-grid {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.contact-stacked .contact-form-card {
+  grid-column: 2;
+  grid-row: 1 / 3;
+}
+
+/* Agent Info Card */
+.agent-info-card {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  background: var(--white);
+  border-radius: 14px;
+  padding: 28px 32px;
+  box-shadow: 0 4px 20px rgba(11,46,89,0.08);
+  border: 1px solid rgba(11,46,89,0.06);
+}
+
+.agent-info-photo {
+  width: 100px;
+  height: 100px;
+  border-radius: 14px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 3px solid rgba(11,46,89,0.08);
+}
+
+.agent-info-body {
+  flex: 1;
+}
+
+.agent-info-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+
+.agent-info-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.agent-info-desc {
+  font-size: 0.88rem;
+  color: var(--gray-600);
+  line-height: 1.7;
+}
+
+/* Contact Details Grid */
+.contact-details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.contact-detail-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--white);
+  border-radius: 14px;
+  padding: 20px 24px;
+  box-shadow: 0 4px 20px rgba(11,46,89,0.08);
+  border: 1px solid rgba(11,46,89,0.06);
+  transition: all 0.3s ease;
+}
+
+.contact-detail-card:hover {
+  border-color: var(--navy);
+  box-shadow: 0 8px 28px rgba(11,46,89,0.12);
+}
+
+.contact-detail-card .step-icon-wrap {
+  width: 64px;
+  height: 64px;
+  background: rgba(11,46,89,0.06);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--navy);
+  flex-shrink: 0;
+}
+
+.contact-detail-card .step-icon-wrap svg {
+  width: 28px;
+  height: 28px;
+}
+
+.contact-detail-label {
+  font-size: 0.8rem;
+  color: var(--gray-600);
+  margin-bottom: 4px;
+}
+
+.contact-detail-value {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+a.contact-detail-value:hover {
+  color: var(--gold);
+}
+
+/* Contact Form Card */
+.contact-form-card {
+  background: var(--white);
+  border-radius: 14px;
+  padding: 32px;
+  box-shadow: 0 4px 20px rgba(11,46,89,0.08);
+  border: 1px solid rgba(11,46,89,0.06);
+}
+
+.contact-form-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--gray-100);
+}
+
+.contact-form-header svg {
+  width: 24px;
+  height: 24px;
+  color: var(--gold);
+}
+
+.contact-form-header h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.contact-form .form-group {
+  margin-bottom: 16px;
+}
+
+.contact-form label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  font-family: 'BetterTogether', sans-serif;
+  font-size: 0.9rem;
+  color: var(--navy);
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--transition);
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
+.contact-form textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+.contact-form .btn-submit {
+  width: 100%;
+  padding: 14px;
+  font-size: 1rem;
+  margin-top: 4px;
+}
+
+.form-success {
+  display: none;
+  text-align: center;
+  padding: 24px;
+  color: var(--line-green);
+  font-weight: 500;
+}
+
+.form-success.show {
+  display: block;
+}
+
+/* Insurance Types Grid */
+.insurance-types {
+  background: var(--white);
+}
+
+.insurance-types-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.ins-type-card {
+  background: var(--white);
+  border: 1px solid rgba(11,46,89,0.06);
+  border-radius: 14px;
+  padding: 28px 18px;
+  text-align: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(11,46,89,0.08);
+}
+
+.ins-type-card:hover {
+  border-color: var(--navy);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(11,46,89,0.14);
+}
+
+.ins-type-card .step-icon-wrap {
+  width: 64px;
+  height: 64px;
+  background: rgba(11,46,89,0.06);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+  color: var(--navy);
+}
+
+.ins-type-card .step-icon-wrap svg {
+  width: 28px;
+  height: 28px;
+}
+
+.ins-type-card h4 {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+/* Social & Map Section */
+.social-map-section {
+  background: var(--white);
+}
+
+.social-map-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.social-cards-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.social-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 20px;
+  background: var(--white);
+  border-radius: 14px;
+  border: 1px solid rgba(11,46,89,0.06);
+  box-shadow: 0 4px 20px rgba(11,46,89,0.08);
+  text-align: center;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.social-card:hover {
+  border-color: var(--navy);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(11,46,89,0.14);
+}
+
+.social-card .step-icon-wrap {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.social-card .step-icon-wrap svg {
+  width: 28px;
+  height: 28px;
+}
+
+.social-icon-fb { background: rgba(24,119,242,0.1) !important; color: #1877F2 !important; }
+.social-icon-tt { background: rgba(0,0,0,0.06) !important; color: #000 !important; }
+.social-icon-yt { background: rgba(255,0,0,0.08) !important; color: #FF0000 !important; }
+.social-icon-line { background: rgba(6,199,85,0.1) !important; color: var(--line-green) !important; }
+
+.social-card-platform {
+  font-size: 0.8rem;
+  color: var(--gray-600);
+}
+
+.social-card-handle {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.3;
+}
+
+.social-card-info {
+  flex: 1;
+  text-align: left;
+}
+
+.social-note {
+  margin-top: 16px;
+  font-size: 0.85rem;
+  color: var(--gray-500);
+  line-height: 1.65;
+  padding: 16px 20px;
+  background: var(--gray-50);
+  border-radius: 12px;
+}
+
+.social-card-arrow {
+  flex-shrink: 0;
+  color: var(--gray-300);
+  transition: color 0.2s, transform 0.2s;
+}
+
+.social-card-arrow svg {
+  width: 18px;
+  height: 18px;
+}
+
+.social-card:hover .social-card-arrow {
+  color: var(--navy);
+  transform: translateX(3px);
+}
+
+.map-wrap {
+  height: 100%;
+}
+
+.map-embed {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(11,46,89,0.06);
+  box-shadow: 0 4px 20px rgba(11,46,89,0.08);
+  height: 100%;
+  min-height: 360px;
+}
+
+.map-embed iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* FAQ Section */
+.faq-section {
+  background: var(--white);
+}
+
+.faq-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.faq-item {
+  background: var(--white);
+  border: 1px solid rgba(11,46,89,0.08);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(11,46,89,0.04);
+}
+
+.faq-item[open] {
+  border-color: var(--navy);
+  box-shadow: 0 4px 20px rgba(11,46,89,0.1);
+}
+
+.faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--navy);
+  cursor: pointer;
+  list-style: none;
+  transition: background 0.2s;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: '+';
+  font-size: 1.3rem;
+  font-weight: 300;
+  color: var(--navy);
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(11,46,89,0.06);
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.faq-item[open] summary::after {
+  content: '\2212';
+  background: var(--navy);
+  color: var(--white);
+}
+
+.faq-item summary:hover {
+  background: var(--gray-50);
+}
+
+.faq-answer {
+  padding: 0 24px 18px;
+  font-size: 0.88rem;
+  color: var(--gray-600);
+  line-height: 1.75;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .social-map-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .faq-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .contact-stacked {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-stacked .agent-info-card,
+  .contact-stacked .contact-details-grid,
+  .contact-stacked .contact-form-card {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .agent-info-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 24px;
+  }
+
+  .contact-details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .insurance-types-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .social-cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
