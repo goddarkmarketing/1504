@@ -1,16 +1,79 @@
 document.addEventListener('DOMContentLoaded', () => {
-  initReviewsSlider();
+  initNewsSlider();
+  initTagFilter();
 });
 
-function initReviewsSlider() {
-  const track = document.getElementById('reviewsTrack');
-  const dotsContainer = document.getElementById('reviewsDots');
-  const prevBtn = document.getElementById('prevReview');
-  const nextBtn = document.getElementById('nextReview');
+function initTagFilter() {
+  const params = new URLSearchParams(location.search);
+  const tag = params.get('tag');
+  const typeFilter = params.get('type');
+  if (!tag || typeof REVIEWS_POSTS === 'undefined') return;
+
+  const cards = document.querySelectorAll('a[href*="reviews-detail.html"]');
+  let matchCount = 0;
+
+  cards.forEach((card) => {
+    try {
+      const url = new URL(card.getAttribute('href'), location.href);
+      const type = url.searchParams.get('type') || 'news';
+      const id = url.searchParams.get('id');
+      if (typeFilter && type !== typeFilter) {
+        card.style.display = 'none';
+        return;
+      }
+      const post = REVIEWS_POSTS[type]?.[id];
+      const matches = post?.tags?.includes(tag);
+      card.style.display = matches ? '' : 'none';
+      if (matches) matchCount++;
+    } catch {
+      card.style.display = 'none';
+    }
+  });
+
+  const label = typeFilter === 'career' ? 'แนะนำอาชีพ' : 'ข่าวสารและกิจกรรม';
+  const banner = document.createElement('div');
+  banner.className = 'reviews-tag-banner';
+  banner.innerHTML = `
+    <div class="container reviews-tag-banner-inner">
+      <span>แสดง${label}ที่มีแท็ก <strong>${tag}</strong> (${matchCount} รายการ)</span>
+      <a href="reviews.html${typeFilter === 'career' ? '#career-articles' : ''}" class="reviews-tag-banner-clear">ล้างตัวกรอง</a>
+    </div>`;
+
+  const hero = document.querySelector('.subpage-hero');
+  if (hero) hero.insertAdjacentElement('afterend', banner);
+  else document.querySelector('main')?.prepend(banner);
+
+  if (typeFilter === 'career') {
+    document.getElementById('career-articles')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  hideEmptyTagSections();
+}
+
+function hideEmptyTagSections() {
+  const sections = [
+    { parent: '#newsTrack', section: '.news-highlight' },
+    { parent: '.news-cards-grid', section: '.portfolio-section' },
+    { parent: '.career-articles-grid', section: '.career-section' },
+  ];
+
+  sections.forEach(({ parent, section }) => {
+    const container = document.querySelector(parent);
+    const wrapper = container?.closest(section);
+    if (!container || !wrapper) return;
+    const cards = container.querySelectorAll('a[href*="reviews-detail.html"]');
+    const hasVisible = [...cards].some((c) => c.style.display !== 'none');
+    wrapper.style.display = hasVisible ? '' : 'none';
+  });
+}
+
+function initNewsSlider() {
+  const track = document.getElementById('newsTrack');
+  const dotsContainer = document.getElementById('newsDots');
 
   if (!track || !dotsContainer) return;
 
-  const cards = track.querySelectorAll('.review-card');
+  const cards = track.querySelectorAll('.featured-card');
   let currentIndex = 0;
   let slidesPerView = getSlidesPerView();
   let totalSlides = Math.max(1, cards.length - slidesPerView + 1);
@@ -25,7 +88,7 @@ function initReviewsSlider() {
     dotsContainer.innerHTML = '';
     for (let i = 0; i < totalSlides; i++) {
       const dot = document.createElement('button');
-      dot.setAttribute('aria-label', `ไปรีวิวหน้า ${i + 1}`);
+      dot.setAttribute('aria-label', `ไปข่าวหน้า ${i + 1}`);
       if (i === currentIndex) dot.classList.add('active');
       dot.addEventListener('click', () => goToSlide(i));
       dotsContainer.appendChild(dot);
@@ -49,9 +112,6 @@ function initReviewsSlider() {
     updateSlider();
   }
 
-  if (prevBtn) prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
-  if (nextBtn) nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
-
   createDots();
   updateSlider();
 
@@ -70,7 +130,7 @@ function initReviewsSlider() {
     }, 200);
   });
 
-  const slider = track.closest('.reviews-slider');
+  const slider = track.closest('.featured-slider');
   let autoplay = setInterval(() => goToSlide(currentIndex + 1), 6000);
 
   if (slider) {

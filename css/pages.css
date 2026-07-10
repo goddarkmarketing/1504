@@ -1,4 +1,5 @@
 /* Shared page styles — shadcn/ui bridge + legacy token aliases */
+@import url('contact.css');
 
 :root {
   --navy: #0B2E59;
@@ -31,7 +32,7 @@
 .subpage-hero {
   position: relative;
   overflow: hidden;
-  aspect-ratio: 2048 / 682;
+  aspect-ratio: 2048 / 341;
   width: 100%;
   display: flex;
   align-items: center;
@@ -99,10 +100,70 @@
   max-width: 600px;
 }
 
+.privacy-hero .subpage-hero-bg {
+  background: linear-gradient(135deg, #0b2e59 0%, #1a4a7a 100%);
+}
+
+.legal-section {
+  padding: 3rem 0 4rem;
+}
+
+.legal-content {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 40px 48px;
+}
+
+.legal-updated {
+  font-size: 0.875rem;
+  color: hsl(var(--muted-foreground));
+  margin-bottom: 1.5rem;
+}
+
+.legal-content h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #0b2e59;
+  margin: 2rem 0 0.75rem;
+}
+
+.legal-content h2:first-of-type {
+  margin-top: 0;
+}
+
+.legal-content p,
+.legal-content li {
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: hsl(var(--foreground) / 0.85);
+}
+
+.legal-content ul {
+  margin: 0.5rem 0 1rem 1.25rem;
+  padding: 0;
+}
+
+.legal-content li {
+  margin-bottom: 0.35rem;
+}
+
+.legal-content a {
+  color: #0b2e59;
+  text-decoration: underline;
+}
+
 @media (max-width: 768px) {
   .subpage-hero {
-    aspect-ratio: 2048 / 682;
+    aspect-ratio: 2048 / 341;
     margin-top: 0 !important;
+  }
+
+  .legal-content {
+    padding: 24px 20px;
+  }
+
+  .legal-content h2 {
+    font-size: 1.05rem;
   }
 
   .subpage-hero-inner h1 {

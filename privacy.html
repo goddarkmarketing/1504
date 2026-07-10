@@ -1,0 +1,310 @@
+﻿<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="นโยบายส่วนบุคคล (Privacy Policy) - KAE Wealth & Insurance Center">
+  <title>นโยบายส่วนบุคคล | KAE Wealth & Insurance Center</title>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/shadcn.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/services.css">
+  <link rel="stylesheet" href="css/contact.css">
+</head>
+<body class="min-h-screen bg-background font-sans antialiased">
+
+    <!-- Header -->
+  <header class="fixed top-0 z-50 w-full border-b bg-background">
+    <div class="container flex h-16 items-center justify-between gap-6">
+      <a href="index.html" class="flex shrink-0 items-center">
+        <img src="assets/images/logo.jpg" alt="KAE Wealth & Insurance Center" class="h-12 w-auto object-contain">
+      </a>
+      <nav id="mainNav" class="hidden items-center gap-8 md:flex">
+        <a href="index.html" class="text-sm font-medium text-foreground/80 transition-colors hover:text-foreground">หน้าแรก</a>
+        <div class="mega-menu-trigger">
+          <a href="services.html" class="text-sm font-medium text-foreground/80 transition-colors hover:text-foreground mega-menu-toggle">บริการของเรา <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
+                              <div class="mega-menu" id="megaMenu">
+            <div class="mega-menu-inner">
+              <div class="mega-flyout">
+                <ul class="mega-flyout-primary" role="menu" aria-label="หมวดบริการ">
+                  <li role="none">
+                    <button type="button" class="mega-flyout-item active" data-panel="mega-life" role="menuitem">ประกันชีวิต</button>
+                  </li>
+                  <li role="none">
+                    <button type="button" class="mega-flyout-item" data-panel="mega-nonlife" role="menuitem">ประกันวินาศภัย</button>
+                  </li>
+                  <li role="none">
+                    <a href="services.html#process-section" class="mega-flyout-item mega-flyout-item--link" role="menuitem">ปรึกษาผู้เชี่ยวชาญ</a>
+                  </li>
+                </ul>
+
+                <div class="mega-flyout-panels">
+                  <div class="mega-flyout-panel active" id="mega-life">
+                    <ul class="mega-flyout-secondary" role="menu">
+                      <li role="none">
+                        <button type="button" class="mega-flyout-item active" data-subpanel="life-legacy" role="menuitem">คุ้มครองชีวิตและมรดก</button>
+                      </li>
+                      <li role="none">
+                        <button type="button" class="mega-flyout-item" data-subpanel="life-health" role="menuitem">สุขภาพและโรคร้ายแรง</button>
+                      </li>
+                      <li role="none">
+                        <button type="button" class="mega-flyout-item" data-subpanel="life-saving" role="menuitem">การออมและลดหย่อนภาษี</button>
+                      </li>
+                      <li role="none">
+                        <button type="button" class="mega-flyout-item" data-subpanel="life-invest" role="menuitem">ควบการลงทุน</button>
+                      </li>
+                    </ul>
+                    <div class="mega-flyout-tertiary-wrap">
+                      <ul class="mega-flyout-tertiary active" id="life-legacy" role="menu">
+                        <li role="none"><a href="plan-detail.html" role="menuitem">ประกันชีวิตและวางแผนมรดก</a></li>
+                        <li role="none"><a href="plan-accident.html" role="menuitem">ประกันอุบัติเหตุ (PA)</a></li>
+                      </ul>
+                      <ul class="mega-flyout-tertiary" id="life-health" role="menu">
+                        <li role="none"><a href="plan-health.html" role="menuitem">ประกันสุขภาพและโรคร้ายแรง</a></li>
+                      </ul>
+                      <ul class="mega-flyout-tertiary" id="life-saving" role="menu">
+                        <li role="none"><a href="plan-saving.html" role="menuitem">ประกันออมทรัพย์และลดหย่อนภาษี</a></li>
+                        <li role="none"><a href="plan-retire.html" role="menuitem">ประกันบำนาญและเกษียณ</a></li>
+                        <li role="none"><a href="plan-child.html" role="menuitem">ประกันเพื่อลูกรัก</a></li>
+                      </ul>
+                      <ul class="mega-flyout-tertiary" id="life-invest" role="menu">
+                        <li role="none"><a href="plan-invest.html" role="menuitem">ประกันควบการลงทุน</a></li>
+                      </ul>
+                    </div>
+                    <a href="services.html#life-insurance" class="mega-flyout-all">ดูแผนประกันชีวิตทั้งหมด →</a>
+                  </div>
+
+                  <div class="mega-flyout-panel" id="mega-nonlife">
+                    <ul class="mega-flyout-secondary" role="menu">
+                      <li role="none">
+                        <button type="button" class="mega-flyout-item active" data-subpanel="nonlife-car" role="menuitem">ยานยนต์</button>
+                      </li>
+                      <li role="none">
+                        <button type="button" class="mega-flyout-item" data-subpanel="nonlife-home" role="menuitem">ทรัพย์สินและที่อยู่อาศัย</button>
+                      </li>
+                      <li role="none">
+                        <button type="button" class="mega-flyout-item" data-subpanel="nonlife-travel" role="menuitem">ท่องเที่ยวและสัตว์เลี้ยง</button>
+                      </li>
+                      <li role="none">
+                        <button type="button" class="mega-flyout-item" data-subpanel="nonlife-group" role="menuitem">ธุรกิจและองค์กร</button>
+                      </li>
+                    </ul>
+                    <div class="mega-flyout-tertiary-wrap">
+                      <ul class="mega-flyout-tertiary active" id="nonlife-car" role="menu">
+                        <li role="none"><a href="plan-car.html" role="menuitem">ประกันรถยนต์ / พรบ.</a></li>
+                      </ul>
+                      <ul class="mega-flyout-tertiary" id="nonlife-home" role="menu">
+                        <li role="none"><a href="plan-home.html" role="menuitem">ประกันบ้านและอัคคีภัย</a></li>
+                      </ul>
+                      <ul class="mega-flyout-tertiary" id="nonlife-travel" role="menu">
+                        <li role="none"><a href="plan-travel.html" role="menuitem">ประกันเดินทาง</a></li>
+                        <li role="none"><a href="plan-pet.html" role="menuitem">ประกันสัตว์เลี้ยง</a></li>
+                      </ul>
+                      <ul class="mega-flyout-tertiary" id="nonlife-group" role="menu">
+                        <li role="none"><a href="plan-group.html" role="menuitem">ประกันกลุ่มและ SME</a></li>
+                      </ul>
+                    </div>
+                    <a href="services.html#nonlife-insurance" class="mega-flyout-all">ดูแผนประกันวินาศภัยทั้งหมด →</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+</div>
+        <a href="articles.html" class="text-sm font-medium text-foreground/80 transition-colors hover:text-foreground">บทความและความรู้</a>
+        <a href="reviews.html" class="text-sm font-medium text-foreground/80 transition-colors hover:text-foreground">ข่าวสาร/กิจกรรม</a>
+        <a href="contact.html" class="text-sm font-medium text-foreground/80 transition-colors hover:text-foreground">ติดต่อเรา</a>
+      </nav>
+      <div class="header-actions-desktop hidden items-center gap-2 md:flex">
+        <a href="tel:0881509596" class="btn btn-outline btn-sm">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          088-150-9596
+        </a>
+        <a href="https://line.me/ti/p/@377oddcr" target="_blank" rel="noopener" class="btn btn-line btn-sm">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+          @377oddcr
+        </a>
+      </div>
+      <button id="mobileToggle" class="mobile-toggle btn btn-ghost btn-icon md:hidden" aria-label="เปิดเมนู">
+        <i data-lucide="menu"></i>
+      </button>
+    </div>
+  </header>
+
+    <main class="pt-16">
+
+  <section class="contact-hero subpage-hero privacy-hero">
+    <div class="subpage-hero-bg"></div>
+    <div class="container">
+      <div class="subpage-hero-inner">
+        <h1>นโยบายส่วนบุคคล</h1>
+        <p class="subpage-hero-subtitle">Privacy Policy — KAE Wealth &amp; Insurance Center</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section legal-section">
+    <div class="container">
+      <div class="legal-content card">
+        <p class="legal-updated">ปรับปรุงล่าสุด: 1 กรกฎาคม 2567</p>
+
+        <h2>1. บทนำ</h2>
+        <p>KAE Wealth &amp; Insurance Center (&quot;เรา&quot;) ให้ความสำคัญกับการคุ้มครองข้อมูลส่วนบุคคลของท่าน นโยบายฉบับนี้อธิบายวิธีการเก็บรวบรวม ใช้ เปิดเผย และดูแลข้อมูลส่วนบุคคลของท่านเมื่อใช้งานเว็บไซต์และบริการของเรา ตามพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA)</p>
+
+        <h2>2. ข้อมูลที่เราเก็บรวบรวม</h2>
+        <p>เราอาจเก็บรวบรวมข้อมูลดังต่อไปนี้:</p>
+        <ul>
+          <li>ข้อมูลระบุตัวตน เช่น ชื่อ-นามสกุล เบอร์โทรศัพท์ อีเมล</li>
+          <li>ข้อมูลที่ท่านกรอกผ่านแบบฟอร์มติดต่อ ขอใบเสนอราคา หรือนัดหมายปรึกษา</li>
+          <li>ข้อมูลการใช้งานเว็บไซต์ เช่น คุกกี้ หมายเลข IP ประเภทเบราว์เซอร์</li>
+        </ul>
+
+        <h2>3. วัตถุประสงค์ในการใช้ข้อมูล</h2>
+        <p>เราใช้ข้อมูลส่วนบุคคลเพื่อ:</p>
+        <ul>
+          <li>ติดต่อกลับและให้คำปรึกษาด้านประกันภัยและการวางแผนการเงิน</li>
+          <li>จัดทำและส่งใบเสนอราคาประกันภัย</li>
+          <li>ปรับปรุงบริการและประสบการณ์การใช้งานเว็บไซต์</li>
+          <li>ปฏิบัติตามกฎหมายและข้อกำหนดที่เกี่ยวข้อง</li>
+        </ul>
+
+        <h2>4. การเปิดเผยข้อมูล</h2>
+        <p>เราจะไม่เปิดเผยข้อมูลส่วนบุคคลของท่านแก่บุคคลภายนอก เว้นแต่ได้รับความยินยอมจากท่าน หรือเป็นไปตามที่กฎหมายกำหนด รวมถึงการเปิดเผยให้กับบริษัทประกันภัยที่เกี่ยวข้องเพื่อดำเนินการตามคำขอของท่าน</p>
+
+        <h2>5. การเก็บรักษาข้อมูล</h2>
+        <p>เราจะเก็บรักษาข้อมูลส่วนบุคคลของท่านไว้เท่าที่จำเป็นเพื่อวัตถุประสงค์ที่ระบุไว้ในนโยบายนี้ หรือตามระยะเวลาที่กฎหมายกำหนด</p>
+
+        <h2>6. สิทธิของเจ้าของข้อมูล</h2>
+        <p>ท่านมีสิทธิขอเข้าถึง แก้ไข ลบ หรือถอนความยินยอมในการประมวลผลข้อมูลส่วนบุคคลของท่าน โดยติดต่อเราผ่านช่องทางด้านล่าง</p>
+
+        <h2>7. คุกกี้ (Cookies)</h2>
+        <p>เว็บไซต์ของเราอาจใช้คุกกี้เพื่อพัฒนาประสบการณ์การใช้งาน ท่านสามารถตั้งค่าเบราว์เซอร์เพื่อปฏิเสธคุกกี้ได้ แต่อาจส่งผลต่อการใช้งานบางส่วนของเว็บไซต์</p>
+
+        <h2>8. การติดต่อ</h2>
+        <p>หากมีคำถามเกี่ยวกับนโยบายส่วนบุคคลนี้ กรุณาติดต่อ:</p>
+        <ul>
+          <li>กมลวรรณ นันทเสน — ตัวแทนประกันชีวิต บริษัทไทยประกันชีวิต จำกัด (มหาชน)</li>
+          <li>โทร: <a href="tel:0881509596">088-150-9596</a></li>
+          <li>อีเมล: <a href="mailto:kae.wealth@gmail.com">kae.wealth@gmail.com</a></li>
+          <li>LINE: <a href="https://line.me/ti/p/@377oddcr" target="_blank" rel="noopener">@377oddcr</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" style="position:relative;z-index:100">
+    <div style="position:absolute;inset:0;z-index:0;background:#0b2e59"></div>
+    <div class="container" style="position:relative;z-index:1">
+
+      <div class="site-footer-grid">
+        <div class="site-footer-col">
+          <h4>สำนักงานตัวแทน</h4>
+          <ul>
+            <li><a href="index.html">หน้าแรก</a></li>
+            <li><a href="services.html">เกี่ยวกับเรา</a></li>
+            <li><a href="services.html">แผนประกัน</a></li>
+            <li><a href="articles.html">บทความ / ผลิตภัณฑ์</a></li>
+            <li><a href="reviews.html">แนะนำอาชีพ</a></li>
+            <li><a href="reviews.html">ข่าวและกิจกรรม</a></li>
+            <li><a href="reviews.html">รีวิวเคลม</a></li>
+            <li><a href="contact.html">ติดต่อสอบถาม</a></li>
+          </ul>
+        </div>
+
+        <div class="site-footer-col">
+          <h4>แผนประกันแนะนำ</h4>
+          <ul>
+            <li><a href="services.html">ลดหย่อนภาษี แบบสั้น</a></li>
+            <li><a href="services.html">ไลฟ์เวิร์ส เวลท์ ฟิต 99/99</a></li>
+            <li><a href="services.html">สุขภาพ วัยทำงาน</a></li>
+            <li><a href="services.html">INFINITE</a></li>
+            <li><a href="services.html">เลกาซี่ ฟิต รีเทิร์น 99/10</a></li>
+            <li><a href="services.html">ยูนิเวอร์แซลไลฟ์</a></li>
+            <li><a href="services.html">ดูแผนทั้งหมด →</a></li>
+          </ul>
+        </div>
+
+        <div class="site-footer-col">
+          <h4>สนใจบริการ</h4>
+          <ul>
+            <li><a href="contact.html">สนใจทำประกันชีวิต</a></li>
+            <li><a href="contact.html">สนใจเป็นตัวแทน</a></li>
+            <li><a href="contact.html">ติดต่อสอบถามทั่วไป</a></li>
+            <li><a href="contact.html">เกียรติประวัติ MDRT</a></li>
+          </ul>
+        </div>
+
+        <div class="site-footer-col">
+          <h4>บริการลูกค้าไทยประกันชีวิต</h4>
+          <ul>
+            <li><a href="#">สิทธิพิเศษ</a></li>
+            <li><a href="#">ไทยประกันชีวิต iService</a></li>
+            <li><a href="#">แคร์เซ็นเตอร์ (CSC)</a></li>
+            <li><a href="#">ฮอตไลน์ 1124</a></li>
+            <li><a href="#">เมดิแคร์ / ฮอตเคลม</a></li>
+            <li><a href="#">โรงพยาบาลคู่สัญญา</a></li>
+          </ul>
+        </div>
+
+        <div class="site-footer-col site-footer-contact">
+          <h4>ติดต่อตัวแทน</h4>
+          <table class="site-footer-info">
+            <tr>
+              <td>ชื่อ</td>
+              <td>กมลวรรณ นันทเสน</td>
+            </tr>
+            <tr>
+              <td>ตำแหน่ง</td>
+              <td>ตัวแทนประกันชีวิต</td>
+            </tr>
+            <tr>
+              <td>บริษัท</td>
+              <td>ไทยประกันชีวิต จำกัด (มหาชน)</td>
+            </tr>
+            <tr>
+              <td>โทร</td>
+              <td><a href="tel:0881509596">088-150-9596</a></td>
+            </tr>
+            <tr>
+              <td>ใบอนุญาต</td>
+              <td>6501048470</td>
+            </tr>
+          </table>
+          <div class="site-footer-socials">
+            <a href="https://www.facebook.com/thailifepage" target="_blank" rel="noopener noreferrer" class="site-footer-social-icon site-footer-social-icon--fb" aria-label="Facebook">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+            <a href="https://line.me/ti/p/@377oddcr" target="_blank" rel="noopener noreferrer" class="site-footer-social-icon site-footer-social-icon--line" aria-label="LINE">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+            </a>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="site-footer-social-icon site-footer-social-icon--tiktok" aria-label="TikTok">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+            </a>
+            <a href="mailto:kae.wealth@gmail.com" class="site-footer-social-icon site-footer-social-icon--email" aria-label="Email">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="site-footer-bottom">
+        <p>สงวนลิขสิทธิ์ &copy; 2026 บริษัท ไทยประกันชีวิต จำกัด (มหาชน)</p>
+        <div class="site-footer-bottom-links">
+          <a href="privacy.html">นโยบายส่วนบุคคล</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/consult-modal.js"></script>
+  <script src="js/main.js"></script>
+  
+  <script>lucide.createIcons();</script>
+</body>
+</html>

@@ -8,7 +8,7 @@ const navItems = [
   { href: 'index.html', label: 'หน้าแรก', key: 'index' },
   { href: 'services.html', label: 'บริการของเรา', key: 'services' },
   { href: 'articles.html', label: 'บทความและความรู้', key: 'articles' },
-  { href: 'reviews.html', label: 'รีวิวและผลงาน', key: 'reviews' },
+  { href: 'reviews.html', label: 'ข่าวสาร/กิจกรรม', key: 'reviews' },
   { href: 'contact.html', label: 'ติดต่อเรา', key: 'contact' },
 ];
 

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="th">
 <head>
   <meta charset="UTF-8">
@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="css/home.css">
   <link rel="stylesheet" href="css/pages.css">
   <link rel="stylesheet" href="css/plan-detail.css">
+  <link rel="stylesheet" href="css/contact.css">
 </head>
 <body class="min-h-screen bg-background font-sans antialiased">
 
@@ -23,102 +24,97 @@
         <a href="index.html" class="text-sm font-medium text-foreground/80 transition-colors hover:text-foreground">หน้าแรก</a>
         <div class="mega-menu-trigger">
           <a href="services.html" class="text-sm font-medium text-foreground/80 transition-colors hover:text-foreground mega-menu-toggle nav-active">บริการของเรา <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
-          <div class="mega-menu">
+                              <div class="mega-menu" id="megaMenu">
             <div class="mega-menu-inner">
-              <div class="mega-menu-sidebar">
-                <a href="services.html#life-insurance" class="mega-cat active" data-panel="mega-life">
-                  <span class="mega-cat-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
-                  </span>
-                  ประกันชีวิต
-                </a>
-                <a href="services.html#nonlife-insurance" class="mega-cat" data-panel="mega-nonlife">
-                  <span class="mega-cat-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
-                  </span>
-                  ประกันวินาศภัย
-                </a>
-                <a href="services.html#process-section" class="mega-cat" data-panel="">
-                  <span class="mega-cat-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                  </span>
-                  ปรึกษาผู้เชี่ยวชาญ
-                </a>
-              </div>
-              <div class="mega-menu-content">
-                <div class="mega-panel active" id="mega-life">
-                  <div class="mega-panel-header">
-                    <a href="services.html#life-insurance">แผนประกันชีวิตทั้งหมด →</a>
+              <div class="mega-flyout">
+                <ul class="mega-flyout-primary" role="menu" aria-label="หมวดบริการ">
+                  <li role="none">
+                    <button type="button" class="mega-flyout-item active" data-panel="mega-life" role="menuitem">ประกันชีวิต</button>
+                  </li>
+                  <li role="none">
+                    <button type="button" class="mega-flyout-item" data-panel="mega-nonlife" role="menuitem">ประกันวินาศภัย</button>
+                  </li>
+                  <li role="none">
+                    <a href="services.html#process-section" class="mega-flyout-item mega-flyout-item--link" role="menuitem">ปรึกษาผู้เชี่ยวชาญ</a>
+                  </li>
+                </ul>
+
+                <div class="mega-flyout-panels">
+                  <div class="mega-flyout-panel active" id="mega-life">
+                    <ul class="mega-flyout-secondary" role="menu">
+                      <li role="none">
+                        <button type="button" class="mega-flyout-item active" data-subpanel="life-legacy" role="menuitem">คุ้มครองชีวิตและมรดก</button>
+                      </li>
+                      <li role="none">
+                        <button type="button" class="mega-flyout-item" data-subpanel="life-health" role="menuitem">สุขภาพและโรคร้ายแรง</button>
+                      </li>
+                      <li role="none">
+                        <button type="button" class="mega-flyout-item" data-subpanel="life-saving" role="menuitem">การออมและลดหย่อนภาษี</button>
+                      </li>
+                      <li role="none">
+                        <button type="button" class="mega-flyout-item" data-subpanel="life-invest" role="menuitem">ควบการลงทุน</button>
+                      </li>
+                    </ul>
+                    <div class="mega-flyout-tertiary-wrap">
+                      <ul class="mega-flyout-tertiary active" id="life-legacy" role="menu">
+                        <li role="none"><a href="plan-detail.html" role="menuitem">ประกันชีวิตและวางแผนมรดก</a></li>
+                        <li role="none"><a href="plan-accident.html" role="menuitem">ประกันอุบัติเหตุ (PA)</a></li>
+                      </ul>
+                      <ul class="mega-flyout-tertiary" id="life-health" role="menu">
+                        <li role="none"><a href="plan-health.html" role="menuitem">ประกันสุขภาพและโรคร้ายแรง</a></li>
+                      </ul>
+                      <ul class="mega-flyout-tertiary" id="life-saving" role="menu">
+                        <li role="none"><a href="plan-saving.html" role="menuitem">ประกันออมทรัพย์และลดหย่อนภาษี</a></li>
+                        <li role="none"><a href="plan-retire.html" role="menuitem">ประกันบำนาญและเกษียณ</a></li>
+                        <li role="none"><a href="plan-child.html" role="menuitem">ประกันเพื่อลูกรัก</a></li>
+                      </ul>
+                      <ul class="mega-flyout-tertiary" id="life-invest" role="menu">
+                        <li role="none"><a href="plan-invest.html" role="menuitem">ประกันควบการลงทุน</a></li>
+                      </ul>
+                    </div>
+                    <a href="services.html#life-insurance" class="mega-flyout-all">ดูแผนประกันชีวิตทั้งหมด →</a>
                   </div>
-                  <div class="mega-grid">
-                    <div class="mega-col">
-                      <h5>คุ้มครองชีวิตและมรดก</h5>
-                      <ul>
-                        <li><a href="plan-detail.html">ประกันชีวิตและวางแผนมรดก</a></li>
-                        <li><a href="plan-accident.html">ประกันอุบัติเหตุ (PA)</a></li>
+
+                  <div class="mega-flyout-panel" id="mega-nonlife">
+                    <ul class="mega-flyout-secondary" role="menu">
+                      <li role="none">
+                        <button type="button" class="mega-flyout-item active" data-subpanel="nonlife-car" role="menuitem">ยานยนต์</button>
+                      </li>
+                      <li role="none">
+                        <button type="button" class="mega-flyout-item" data-subpanel="nonlife-home" role="menuitem">ทรัพย์สินและที่อยู่อาศัย</button>
+                      </li>
+                      <li role="none">
+                        <button type="button" class="mega-flyout-item" data-subpanel="nonlife-travel" role="menuitem">ท่องเที่ยวและสัตว์เลี้ยง</button>
+                      </li>
+                      <li role="none">
+                        <button type="button" class="mega-flyout-item" data-subpanel="nonlife-group" role="menuitem">ธุรกิจและองค์กร</button>
+                      </li>
+                    </ul>
+                    <div class="mega-flyout-tertiary-wrap">
+                      <ul class="mega-flyout-tertiary active" id="nonlife-car" role="menu">
+                        <li role="none"><a href="plan-car.html" role="menuitem">ประกันรถยนต์ / พรบ.</a></li>
+                      </ul>
+                      <ul class="mega-flyout-tertiary" id="nonlife-home" role="menu">
+                        <li role="none"><a href="plan-home.html" role="menuitem">ประกันบ้านและอัคคีภัย</a></li>
+                      </ul>
+                      <ul class="mega-flyout-tertiary" id="nonlife-travel" role="menu">
+                        <li role="none"><a href="plan-travel.html" role="menuitem">ประกันเดินทาง</a></li>
+                        <li role="none"><a href="plan-pet.html" role="menuitem">ประกันสัตว์เลี้ยง</a></li>
+                      </ul>
+                      <ul class="mega-flyout-tertiary" id="nonlife-group" role="menu">
+                        <li role="none"><a href="plan-group.html" role="menuitem">ประกันกลุ่มและ SME</a></li>
                       </ul>
                     </div>
-                    <div class="mega-col">
-                      <h5>สุขภาพและโรคร้ายแรง</h5>
-                      <ul>
-                        <li><a href="plan-health.html">ประกันสุขภาพและโรคร้ายแรง</a></li>
-                      </ul>
-                    </div>
-                    <div class="mega-col">
-                      <h5>การออมและลดหย่อนภาษี</h5>
-                      <ul>
-                        <li><a href="plan-saving.html">ประกันออมทรัพย์และลดหย่อนภาษี</a></li>
-                        <li><a href="plan-retire.html">ประกันบำนาญและเกษียณ</a></li>
-                        <li><a href="plan-child.html">ประกันเพื่อลูกรัก</a></li>
-                      </ul>
-                    </div>
-                    <div class="mega-col">
-                      <h5>ควบการลงทุน</h5>
-                      <ul>
-                        <li><a href="plan-invest.html">ประกันควบการลงทุน</a></li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-                <div class="mega-panel" id="mega-nonlife">
-                  <div class="mega-panel-header">
-                    <a href="services.html#nonlife-insurance">แผนประกันวินาศภัยทั้งหมด →</a>
-                  </div>
-                  <div class="mega-grid">
-                    <div class="mega-col">
-                      <h5>ยานยนต์</h5>
-                      <ul>
-                        <li><a href="plan-car.html">ประกันรถยนต์ / พรบ.</a></li>
-                      </ul>
-                    </div>
-                    <div class="mega-col">
-                      <h5>ทรัพย์สินและที่อยู่อาศัย</h5>
-                      <ul>
-                        <li><a href="plan-home.html">ประกันบ้านและอัคคีภัย</a></li>
-                      </ul>
-                    </div>
-                    <div class="mega-col">
-                      <h5>ท่องเที่ยวและสัตว์เลี้ยง</h5>
-                      <ul>
-                        <li><a href="plan-travel.html">ประกันเดินทาง</a></li>
-                        <li><a href="plan-pet.html">ประกันสัตว์เลี้ยง</a></li>
-                      </ul>
-                    </div>
-                    <div class="mega-col">
-                      <h5>ธุรกิจและองค์กร</h5>
-                      <ul>
-                        <li><a href="plan-group.html">ประกันกลุ่มและ SME</a></li>
-                      </ul>
-                    </div>
+                    <a href="services.html#nonlife-insurance" class="mega-flyout-all">ดูแผนประกันวินาศภัยทั้งหมด →</a>
                   </div>
                 </div>
               </div>
-              <button class="mega-close" aria-label="ปิดเมนู">ปิดเมนู ✕</button>
             </div>
           </div>
-        </div>
+
+</div>
         <a href="articles.html" class="text-sm font-medium text-foreground/80 transition-colors hover:text-foreground">บทความและความรู้</a>
-        <a href="reviews.html" class="text-sm font-medium text-foreground/80 transition-colors hover:text-foreground">รีวิวและผลงาน</a>
+        <a href="reviews.html" class="text-sm font-medium text-foreground/80 transition-colors hover:text-foreground">ข่าวสาร/กิจกรรม</a>
         <a href="contact.html" class="text-sm font-medium text-foreground/80 transition-colors hover:text-foreground">ติดต่อเรา</a>
       </nav>
       <div class="header-actions-desktop hidden items-center gap-2 md:flex">
@@ -185,7 +181,7 @@
                   <h1>ประกันบ้านและอัคคีภัย</h1>
                   <p class="plan-hero-desc">ประกันอัคคีภัยบ้านอยู่อาศัย ประกันทรัพย์สินในอาคาร และประกันน้ำท่วม</p>
                   <div class="plan-hero-actions">
-                    <a href="contact.html" class="btn btn-accent">ขอใบเสนอราคา</a>
+                    <a href="#" class="btn btn-accent" data-consult-modal data-default-insurance="home">ขอใบเสนอราคา</a>
                     <a href="tel:0881509596" class="btn btn-outline">
                       <i data-lucide="phone"></i> โทรปรึกษา
                     </a>
@@ -360,7 +356,7 @@
                   <p>ปรึกษาฟรี ไม่มีค่าใช้จ่าย รับใบเสนอราคาเปรียบเทียบจากหลายบริษัท</p>
                 </div>
                 <div class="plan-cta-actions">
-                  <a href="contact.html" class="btn btn-accent">ขอใบเสนอราคา</a>
+                  <a href="#" class="btn btn-accent" data-consult-modal data-default-insurance="home">ขอใบเสนอราคา</a>
                   <a href="https://line.me/ti/p/@377oddcr" target="_blank" rel="noopener" class="btn btn-line">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596a.629.629 0 0 1-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
                     LINE @377oddcr
@@ -454,14 +450,14 @@
       <div class="site-footer-bottom">
         <p>สงวนลิขสิทธิ์ &copy; 2026 บริษัท ไทยประกันชีวิต จำกัด (มหาชน)</p>
         <div class="site-footer-bottom-links">
-          <a href="#">นโยบายส่วนบุคคล</a>
-          <a href="#">thailife.com</a>
+          <a href="privacy.html">นโยบายส่วนบุคคล</a>
         </div>
       </div>
     </div>
   </footer>
 
 <script src="https://unpkg.com/lucide@latest"></script>
+<script src="js/consult-modal.js"></script>
 <script src="js/main.js"></script>
 <script>
   function initPlanSidebar() {

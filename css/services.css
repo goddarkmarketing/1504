@@ -424,10 +424,18 @@
 }
 
 .life-product-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-size: 0.85rem;
   font-weight: 600;
   color: #2980b9;
   transition: color 0.2s ease;
+}
+
+.life-product-link svg {
+  width: 14px;
+  height: 14px;
 }
 
 .life-product-card:hover .life-product-link {

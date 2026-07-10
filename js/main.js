@@ -11,6 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCategoryTabs();
   initSidebarFilters();
   initMegaMenu();
+  initConsultModal();
 });
 
 function initMobileNav() {
@@ -203,26 +204,24 @@ function initMegaMenu() {
   const trigger = document.querySelector('.mega-menu-trigger');
   const menu = document.querySelector('.mega-menu');
   const toggle = document.querySelector('.mega-menu-toggle');
-  const closeBtn = document.querySelector('.mega-close');
   if (!trigger || !menu || !toggle) return;
 
   function openMenu() {
     menu.classList.add('open');
+    toggle.setAttribute('aria-expanded', 'true');
   }
 
   function closeMenu() {
     menu.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
   }
+
+  toggle.setAttribute('aria-haspopup', 'true');
+  toggle.setAttribute('aria-expanded', 'false');
 
   toggle.addEventListener('click', (e) => {
     e.preventDefault();
     menu.classList.contains('open') ? closeMenu() : openMenu();
-  });
-
-  if (closeBtn) closeBtn.addEventListener('click', closeMenu);
-
-  menu.addEventListener('click', (e) => {
-    if (e.target === menu) closeMenu();
   });
 
   document.addEventListener('keydown', (e) => {
@@ -235,25 +234,47 @@ function initMegaMenu() {
     }
   });
 
-  const cats = document.querySelectorAll('.mega-cat[data-panel]');
-  cats.forEach(cat => {
-    cat.addEventListener('mouseenter', () => {
-      const panelId = cat.dataset.panel;
-      if (!panelId) return;
-      cats.forEach(c => c.classList.remove('active'));
-      cat.classList.add('active');
-      document.querySelectorAll('.mega-panel').forEach(p => p.classList.remove('active'));
-      const target = document.getElementById(panelId);
-      if (target) target.classList.add('active');
+  function activatePrimary(panelId, item) {
+    menu.querySelectorAll('.mega-flyout-primary .mega-flyout-item[data-panel]').forEach((el) => {
+      el.classList.toggle('active', el === item);
     });
+    menu.querySelectorAll('.mega-flyout-panel').forEach((panel) => {
+      panel.classList.toggle('active', panel.id === panelId);
+    });
+    const panel = document.getElementById(panelId);
+    if (!panel) return;
+    const firstSecondary = panel.querySelector('.mega-flyout-secondary .mega-flyout-item[data-subpanel]');
+    if (firstSecondary) activateSecondary(firstSecondary.dataset.subpanel, firstSecondary, panel);
+  }
 
-    cat.addEventListener('click', (e) => {
-      if (cat.dataset.panel) e.preventDefault();
-      closeMenu();
+  function activateSecondary(subpanelId, item, panelEl) {
+    const panel = panelEl || item?.closest('.mega-flyout-panel');
+    if (!panel) return;
+    panel.querySelectorAll('.mega-flyout-secondary .mega-flyout-item[data-subpanel]').forEach((el) => {
+      el.classList.toggle('active', el === item);
+    });
+    panel.querySelectorAll('.mega-flyout-tertiary').forEach((list) => {
+      list.classList.toggle('active', list.id === subpanelId);
+    });
+  }
+
+  menu.querySelectorAll('.mega-flyout-primary .mega-flyout-item[data-panel]').forEach((item) => {
+    item.addEventListener('mouseenter', () => activatePrimary(item.dataset.panel, item));
+    item.addEventListener('click', (e) => {
+      e.preventDefault();
+      activatePrimary(item.dataset.panel, item);
     });
   });
 
-  menu.querySelectorAll('.mega-col a, .mega-panel-header a').forEach(link => {
+  menu.querySelectorAll('.mega-flyout-secondary .mega-flyout-item[data-subpanel]').forEach((item) => {
+    item.addEventListener('mouseenter', () => activateSecondary(item.dataset.subpanel, item));
+    item.addEventListener('click', (e) => {
+      e.preventDefault();
+      activateSecondary(item.dataset.subpanel, item);
+    });
+  });
+
+  menu.querySelectorAll('.mega-flyout-tertiary a, .mega-flyout-all, .mega-flyout-item--link').forEach((link) => {
     link.addEventListener('click', closeMenu);
   });
 }
