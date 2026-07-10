@@ -45,24 +45,28 @@
   position: absolute;
   inset: 0;
   background-size: cover;
-  background-position: center;
+  background-position: center 28%;
   background-repeat: no-repeat;
 }
 
 .articles-hero .subpage-hero-bg {
   background-image: url('../assets/images/hero-articles.png');
+  background-position: center 22%;
 }
 
 .reviews-hero .subpage-hero-bg {
   background-image: url('../assets/images/hero-reviews.png');
+  background-position: 72% 18%;
 }
 
 .contact-hero .subpage-hero-bg {
   background-image: url('../assets/images/hero-contact.png');
+  background-position: center 12%;
 }
 
 .services-hero .subpage-hero-bg {
   background-image: url('../assets/images/hero-services.png');
+  background-position: 78% 16%;
 }
 
 .subpage-hero-bg::after {
@@ -156,6 +160,22 @@
   .subpage-hero {
     aspect-ratio: 2048 / 341;
     margin-top: 0 !important;
+  }
+
+  .articles-hero .subpage-hero-bg {
+    background-position: center 20%;
+  }
+
+  .reviews-hero .subpage-hero-bg {
+    background-position: 68% 15%;
+  }
+
+  .contact-hero .subpage-hero-bg {
+    background-position: center 10%;
+  }
+
+  .services-hero .subpage-hero-bg {
+    background-position: 74% 14%;
   }
 
   .legal-content {
