@@ -353,6 +353,7 @@
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 24px;
+  overflow: visible;
 }
 
 .life-product-card {
@@ -360,21 +361,34 @@
   flex-direction: column;
   background: var(--white);
   border-radius: var(--radius-lg);
-  overflow: hidden;
+  overflow: visible;
   text-decoration: none;
   color: inherit;
   box-shadow: 0 2px 12px rgba(0,0,0,0.12);
   transition: all 0.3s ease;
+  position: relative;
 }
 
 .life-product-card:hover {
   box-shadow: 0 8px 28px rgba(0,0,0,0.18);
   transform: translateY(-4px);
+  z-index: 2;
+}
+
+.life-product-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  text-decoration: none;
+  color: inherit;
+  overflow: hidden;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
 }
 
 .life-product-img {
   height: 200px;
   overflow: hidden;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
 }
 
 .life-product-img img {
@@ -395,6 +409,14 @@
   flex: 1;
 }
 
+.life-product-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
 .life-product-tag {
   display: inline-block;
   align-self: flex-start;
@@ -404,7 +426,7 @@
   background: color-mix(in srgb, var(--tag-color, #2980b9) 10%, transparent);
   padding: 3px 12px;
   border-radius: 4px;
-  margin-bottom: 10px;
+  margin-bottom: 0;
 }
 
 .life-product-body h3 {
@@ -420,7 +442,18 @@
   color: var(--gray-600);
   line-height: 1.6;
   flex: 1;
-  margin-bottom: 14px;
+  margin-bottom: 0;
+}
+
+.life-product-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 20px 18px;
+  margin-top: auto;
+  background: var(--white);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
 }
 
 .life-product-link {
@@ -430,6 +463,7 @@
   font-size: 0.85rem;
   font-weight: 600;
   color: #2980b9;
+  text-decoration: none;
   transition: color 0.2s ease;
 }
 
@@ -440,6 +474,90 @@
 
 .life-product-card:hover .life-product-link {
   color: var(--navy);
+}
+
+.life-product-views {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.75rem;
+  color: var(--gray-600);
+  font-weight: 500;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.life-product-views svg {
+  flex-shrink: 0;
+  color: var(--navy);
+  opacity: 0.7;
+}
+
+.life-product-views .view-num {
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.card-share {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.card-share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border: 1px solid var(--gray-100);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--navy);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.card-share-btn:hover,
+.card-share-btn[aria-expanded="true"] {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--white);
+}
+
+.card-share-menu {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  min-width: 140px;
+  padding: 6px;
+  background: var(--white);
+  border: 1px solid var(--gray-100);
+  border-radius: 12px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.card-share-menu[hidden] {
+  display: none !important;
+}
+
+.card-share-item {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: var(--navy);
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: background 0.15s ease;
+}
+
+.card-share-item:hover {
+  background: var(--gray-50);
 }
 
 /* Non-Life Insurance — reuses .life-product-card styles */

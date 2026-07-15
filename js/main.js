@@ -5,6 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  if (typeof initProductCards === 'function') initProductCards();
   initMobileNav();
   initTestimonialsSlider();
   initArticleVideos();
@@ -12,6 +13,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initSidebarFilters();
   initMegaMenu();
   initConsultModal();
+  if (typeof trackPlanPageView === 'function') trackPlanPageView();
+  if (typeof initArticleShare === 'function') initArticleShare();
 });
 
 function initMobileNav() {
@@ -137,6 +140,18 @@ function initArticleVideos() {
   });
 }
 
+function applySidebarFilter(sectionEl, filterVal) {
+  if (!sectionEl || !filterVal) return;
+  const list = sectionEl.querySelector('.sidebar-filter-list');
+  if (!list) return;
+  const filters = list.querySelectorAll('.sidebar-filter');
+  const cards = sectionEl.querySelectorAll('.life-product-card[data-category]');
+  filters.forEach(f => f.classList.toggle('active', f.dataset.filter === filterVal));
+  cards.forEach(card => {
+    card.style.display = (filterVal === 'all' || card.dataset.category === filterVal) ? '' : 'none';
+  });
+}
+
 function initCategoryTabs() {
   const tabs = document.querySelectorAll('.category-tab');
   if (!tabs.length) return;
@@ -148,29 +163,12 @@ function initCategoryTabs() {
       tab.classList.add('active');
       const target = document.getElementById(tab.dataset.target);
       if (target) {
+        applySidebarFilter(target, tab.dataset.filter);
         const headerH = document.querySelector('header')?.offsetHeight || 64;
         const navH = document.querySelector('.category-nav-section')?.offsetHeight || 80;
         const y = target.getBoundingClientRect().top + window.scrollY - headerH - navH;
         window.scrollTo({ top: y, behavior: 'smooth' });
       }
-    });
-  });
-
-  const sections = Array.from(tabs).map(t => document.getElementById(t.dataset.target)).filter(Boolean);
-  if (!sections.length) return;
-
-  let ticking = false;
-  window.addEventListener('scroll', () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => {
-      const offset = window.scrollY + 200;
-      let current = sections[0];
-      sections.forEach(s => { if (s.offsetTop <= offset) current = s; });
-      tabs.forEach(t => {
-        t.classList.toggle('active', t.dataset.target === current.id);
-      });
-      ticking = false;
     });
   });
 }

@@ -168,6 +168,77 @@ body:has(.plan-detail-section) main {
   margin-bottom: 12px;
 }
 
+.plan-hero-meta-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.plan-views {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.8rem;
+  color: var(--gray-600);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.plan-views svg {
+  color: var(--navy);
+  opacity: 0.75;
+}
+
+.plan-views .view-num {
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.plan-share-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.plan-share-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: var(--white);
+  text-decoration: none;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.plan-share-icon svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.plan-share-icon:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+.plan-share-facebook {
+  background: #1877F2;
+}
+
+.plan-share-line {
+  background: #06C755;
+}
+
+.plan-share-email {
+  background: var(--navy);
+}
+
 .plan-hero-info h1 {
   font-size: 2rem;
   font-weight: 800;
