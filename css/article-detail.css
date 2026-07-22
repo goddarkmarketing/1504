@@ -490,14 +490,19 @@
 
 .share-btn-icon--fill {
   fill: currentColor;
+  stroke: none !important;
 }
 
 .share-btn svg {
   width: 16px;
   height: 16px;
-  stroke: currentColor;
   flex-shrink: 0;
   pointer-events: none;
+}
+
+.share-btn svg:not(.share-btn-icon--fill) {
+  stroke: currentColor;
+  fill: none;
 }
 
 .share-btn--facebook {

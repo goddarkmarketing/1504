@@ -1,8 +1,99 @@
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
+  await hydrateArticlesFromCms();
   initFeaturedSlider();
   initNewsletterForm();
   initArticleFilters();
+  initArticleSearch();
 });
+
+async function hydrateArticlesFromCms() {
+  if (!window.CmsApi || !window.CMS_ENABLED) return false;
+
+  const [articles, categories] = await Promise.all([
+    CmsApi.getArticles({ limit: '50' }),
+    CmsApi.getCategories(),
+  ]);
+
+  if (!Array.isArray(articles) || articles.length === 0) return false;
+
+  const mapped = articles.map(CmsApi.mapListArticle);
+  renderFeaturedFromCms(mapped.slice(0, 5));
+  renderArticlesGridFromCms(mapped);
+  if (Array.isArray(categories) && categories.length) {
+    renderCategoryFiltersFromCms(categories);
+  }
+
+  const countEl = document.querySelector('.section-count');
+  if (countEl) countEl.textContent = `${mapped.length} บทความ`;
+
+  if (typeof lucide !== 'undefined') lucide.createIcons();
+  return true;
+}
+
+function articleDetailHref(slug) {
+  return `article-detail.html?id=${encodeURIComponent(slug)}`;
+}
+
+function renderFeaturedFromCms(articles) {
+  const track = document.getElementById('featuredTrack');
+  if (!track || !articles.length) return;
+
+  track.innerHTML = articles
+    .map(
+      (a) => `<a href="${articleDetailHref(a.slug)}" class="featured-card">
+      <div class="card-image">
+        <img src="${escapeAttr(a.image)}" alt="${escapeAttr(a.imageAlt)}">
+      </div>
+      <div class="card-body">
+        <h3>${escapeHtml(a.title)}</h3>
+        <p>${escapeHtml(a.excerpt)}</p>
+        <span class="btn-read">อ่านต่อ <i data-lucide="arrow-right"></i></span>
+        <div class="card-meta">
+          <span class="card-views"><i data-lucide="eye"></i> <span data-view-count="article-${escapeAttr(a.slug)}">-</span></span>
+        </div>
+      </div>
+    </a>`
+    )
+    .join('');
+}
+
+function renderArticlesGridFromCms(articles) {
+  const grid = document.querySelector('.articles-grid');
+  if (!grid) return;
+
+  grid.innerHTML = articles
+    .map(
+      (a) => `<a href="${articleDetailHref(a.slug)}" class="article-card" data-category="${escapeAttr(a.categorySlug)}" data-title="${escapeAttr(a.title)}">
+      <div class="article-card-img">
+        <img src="${escapeAttr(a.image)}" alt="${escapeAttr(a.imageAlt)}">
+        <span class="article-tag">${escapeHtml(a.category)}</span>
+      </div>
+      <div class="article-card-body">
+        <h3>${escapeHtml(a.title)}</h3>
+        <p>${escapeHtml(a.excerpt)}</p>
+        <div class="article-card-footer">
+          <span class="article-date">${escapeHtml(a.date)}</span>
+          <span class="article-views"><i data-lucide="eye"></i> <span data-view-count="article-${escapeAttr(a.slug)}">-</span></span>
+        </div>
+      </div>
+    </a>`
+    )
+    .join('');
+}
+
+function renderCategoryFiltersFromCms(categories) {
+  const list = document.querySelector('.sidebar-filter-list');
+  if (!list) return;
+
+  const buttons = [
+    '<button class="sidebar-filter active" data-filter="all">ทั้งหมด</button>',
+    ...categories.map(
+      (c) =>
+        `<button class="sidebar-filter" data-filter="${escapeAttr(c.slug)}">${escapeHtml(c.name)}</button>`
+    ),
+  ];
+  list.innerHTML = buttons.join('');
+}
 
 function initFeaturedSlider() {
   const track = document.getElementById('featuredTrack');
@@ -13,6 +104,8 @@ function initFeaturedSlider() {
   if (!track || !dotsContainer) return;
 
   const cards = track.querySelectorAll('.featured-card');
+  if (!cards.length) return;
+
   let currentIndex = 0;
   let slidesPerView = getSlidesPerView();
   let totalSlides = Math.max(1, cards.length - slidesPerView + 1);
@@ -37,7 +130,6 @@ function initFeaturedSlider() {
   function updateSlider() {
     const gap = 16;
     const cardWidth = cards[0].offsetWidth + gap;
-    // gap is from CSS flex gap, no margins
     track.style.transform = `translateX(-${currentIndex * cardWidth}px)`;
 
     dotsContainer.querySelectorAll('button').forEach((dot, i) => {
@@ -85,30 +177,48 @@ function initFeaturedSlider() {
 }
 
 function initArticleFilters() {
-  const filters = document.querySelectorAll('.articles-sidebar .sidebar-filter');
-  const cards = document.querySelectorAll('.article-card');
-  if (!filters.length || !cards.length) return;
+  const list = document.querySelector('.articles-sidebar .sidebar-filter-list');
+  const grid = document.querySelector('.articles-grid');
+  if (!list || !grid) return;
 
-  filters.forEach(btn => {
-    btn.addEventListener('click', () => {
-      filters.forEach(f => f.classList.remove('active'));
-      btn.classList.add('active');
-      const cat = btn.dataset.filter;
+  list.addEventListener('click', (e) => {
+    const btn = e.target.closest('.sidebar-filter');
+    if (!btn) return;
 
-      cards.forEach(card => {
-        if (cat === 'all' || card.dataset.category === cat) {
-          card.style.display = '';
-          card.style.opacity = '0';
-          card.style.transform = 'translateY(12px)';
-          requestAnimationFrame(() => {
-            card.style.transition = 'opacity 0.35s ease, transform 0.35s ease';
-            card.style.opacity = '1';
-            card.style.transform = 'translateY(0)';
-          });
-        } else {
-          card.style.display = 'none';
-        }
-      });
+    list.querySelectorAll('.sidebar-filter').forEach((f) => f.classList.remove('active'));
+    btn.classList.add('active');
+    const cat = btn.dataset.filter;
+    const cards = grid.querySelectorAll('.article-card');
+
+    cards.forEach((card) => {
+      if (cat === 'all' || card.dataset.category === cat) {
+        card.style.display = '';
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(12px)';
+        requestAnimationFrame(() => {
+          card.style.transition = 'opacity 0.35s ease, transform 0.35s ease';
+          card.style.opacity = '1';
+          card.style.transform = 'translateY(0)';
+        });
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  });
+}
+
+function initArticleSearch() {
+  const input = document.getElementById('articleSearchInput');
+  const grid = document.querySelector('.articles-grid');
+  if (!input || !grid) return;
+
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    grid.querySelectorAll('.article-card').forEach((card) => {
+      const title = (card.querySelector('h3')?.textContent || '').toLowerCase();
+      const excerpt = (card.querySelector('p')?.textContent || '').toLowerCase();
+      const match = !q || title.includes(q) || excerpt.includes(q);
+      card.style.display = match ? '' : 'none';
     });
   });
 }
@@ -128,4 +238,16 @@ function initNewsletterForm() {
     const success = document.getElementById('newsletterSuccess');
     if (success) success.classList.add('show');
   });
+}
+
+function escapeHtml(value) {
+  return String(value || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function escapeAttr(value) {
+  return escapeHtml(value).replace(/'/g, '&#39;');
 }

@@ -14,6 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initMegaMenu();
   initConsultModal();
   if (typeof trackPlanPageView === 'function') trackPlanPageView();
+  if (typeof trackContentPageView === 'function') trackContentPageView();
   if (typeof initArticleShare === 'function') initArticleShare();
 });
 

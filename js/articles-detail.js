@@ -21,51 +21,105 @@
     return `<span class="tag-label">แท็ก:</span>${items}`;
   }
 
-  function renderRelated(currentId) {
+  function getStaticOrder() {
+    return typeof ARTICLES_POST_ORDER !== 'undefined' ? ARTICLES_POST_ORDER : [];
+  }
+
+  function getStaticPosts() {
+    return typeof ARTICLES_POSTS !== 'undefined' ? ARTICLES_POSTS : {};
+  }
+
+  function renderRelated(currentId, cmsList) {
     const list = document.getElementById('articleRelatedList');
     if (!list) return;
-    const others = ARTICLES_POST_ORDER.filter((id) => id !== currentId).slice(0, 5);
+
+    let others = [];
+    if (Array.isArray(cmsList) && cmsList.length) {
+      others = cmsList.filter((a) => a.slug !== currentId).slice(0, 5);
+      list.innerHTML = others
+        .map((p) => {
+          return `<a href="${articleUrl(p.slug)}" class="sidebar-article-item">
+          <img src="${p.image}" alt="${p.imageAlt}">
+          <div>
+            <h5>${p.title}</h5>
+            <span><i data-lucide="eye"></i> <span data-view-count="article-${p.slug}">-</span></span>
+          </div>
+        </a>`;
+        })
+        .join('');
+      return;
+    }
+
+    others = getStaticOrder().filter((id) => id !== currentId).slice(0, 5);
     list.innerHTML = others
       .map((id) => {
-        const p = ARTICLES_POSTS[id];
+        const p = getStaticPosts()[id];
         return `<a href="${articleUrl(id)}" class="sidebar-article-item">
           <img src="${p.image.replace('w=1200', 'w=200')}" alt="${p.imageAlt}">
           <div>
             <h5>${p.title}</h5>
-            <span><i data-lucide="eye"></i> ${p.views}</span>
+            <span><i data-lucide="eye"></i> <span data-view-count="article-${id}">-</span></span>
           </div>
         </a>`;
       })
       .join('');
   }
 
-  function renderPrevNext(currentId) {
-    const idx = ARTICLES_POST_ORDER.indexOf(currentId);
-    const prevId = idx > 0 ? ARTICLES_POST_ORDER[idx - 1] : null;
-    const nextId = idx >= 0 && idx < ARTICLES_POST_ORDER.length - 1 ? ARTICLES_POST_ORDER[idx + 1] : null;
+  function renderPrevNext(currentId, cmsList) {
     const prevEl = document.getElementById('articlePrevLink');
     const nextEl = document.getElementById('articleNextLink');
 
-    if (prevEl && prevId) {
-      const p = ARTICLES_POSTS[prevId];
-      prevEl.href = articleUrl(prevId);
+    let prev = null;
+    let next = null;
+
+    if (Array.isArray(cmsList) && cmsList.length) {
+      const idx = cmsList.findIndex((a) => a.slug === currentId);
+      prev = idx > 0 ? cmsList[idx - 1] : null;
+      next = idx >= 0 && idx < cmsList.length - 1 ? cmsList[idx + 1] : null;
+    } else {
+      const order = getStaticOrder();
+      const posts = getStaticPosts();
+      const idx = order.indexOf(currentId);
+      const prevId = idx > 0 ? order[idx - 1] : null;
+      const nextId = idx >= 0 && idx < order.length - 1 ? order[idx + 1] : null;
+      prev = prevId
+        ? {
+            slug: prevId,
+            category: posts[prevId].category,
+            title: posts[prevId].title,
+            image: posts[prevId].image.replace('w=1200', 'w=200'),
+            imageAlt: posts[prevId].imageAlt,
+          }
+        : null;
+      next = nextId
+        ? {
+            slug: nextId,
+            category: posts[nextId].category,
+            title: posts[nextId].title,
+            image: posts[nextId].image.replace('w=1200', 'w=200'),
+            imageAlt: posts[nextId].imageAlt,
+          }
+        : null;
+    }
+
+    if (prevEl && prev) {
+      prevEl.href = articleUrl(prev.slug);
       prevEl.style.display = '';
-      prevEl.querySelector('.pn-tag').textContent = p.category;
-      prevEl.querySelector('.pn-title').textContent = p.title;
-      prevEl.querySelector('.pn-img').src = p.image.replace('w=1200', 'w=200');
-      prevEl.querySelector('.pn-img').alt = p.imageAlt;
+      prevEl.querySelector('.pn-tag').textContent = prev.category;
+      prevEl.querySelector('.pn-title').textContent = prev.title;
+      prevEl.querySelector('.pn-img').src = prev.image;
+      prevEl.querySelector('.pn-img').alt = prev.imageAlt;
     } else if (prevEl) {
       prevEl.style.display = 'none';
     }
 
-    if (nextEl && nextId) {
-      const p = ARTICLES_POSTS[nextId];
-      nextEl.href = articleUrl(nextId);
+    if (nextEl && next) {
+      nextEl.href = articleUrl(next.slug);
       nextEl.style.display = '';
-      nextEl.querySelector('.pn-tag').textContent = p.category;
-      nextEl.querySelector('.pn-title').textContent = p.title;
-      nextEl.querySelector('.pn-img').src = p.image.replace('w=1200', 'w=200');
-      nextEl.querySelector('.pn-img').alt = p.imageAlt;
+      nextEl.querySelector('.pn-tag').textContent = next.category;
+      nextEl.querySelector('.pn-title').textContent = next.title;
+      nextEl.querySelector('.pn-img').src = next.image;
+      nextEl.querySelector('.pn-img').alt = next.imageAlt;
     } else if (nextEl) {
       nextEl.style.display = 'none';
     }
@@ -82,19 +136,10 @@
     document.title = 'ไม่พบบทความ | KAE Wealth & Insurance Center';
   }
 
-  document.addEventListener('DOMContentLoaded', function () {
-    const id = new URLSearchParams(location.search).get('id') || 'copayment';
-    if (!ARTICLES_POSTS[id]) {
-      showNotFound();
-      if (typeof lucide !== 'undefined') lucide.createIcons();
-      return;
-    }
-
-    const post = ARTICLES_POSTS[id];
-
+  function renderPost(id, post, cmsList) {
     document.title = `${post.title} | KAE Wealth & Insurance Center`;
     const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.content = post.excerpt;
+    if (metaDesc) metaDesc.content = post.metaDescription || post.excerpt;
 
     setText(document.getElementById('articleBreadcrumbCat'), post.category);
     setText(document.getElementById('articleCategory'), post.category);
@@ -102,7 +147,18 @@
     setText(document.getElementById('articleExcerpt'), post.excerpt);
     setText(document.getElementById('articleDate'), post.date);
     setText(document.getElementById('articleReadTime'), `อ่าน ${post.readTime} นาที`);
-    setText(document.getElementById('articleViews'), post.views);
+
+    const statsId = `article-${id}`;
+    const viewsEl = document.getElementById('articleViews');
+    const sharesEl = document.getElementById('articleShares');
+    if (viewsEl) {
+      viewsEl.setAttribute('data-view-count', statsId);
+      viewsEl.textContent = '-';
+    }
+    if (sharesEl) {
+      sharesEl.setAttribute('data-share-count', statsId);
+      sharesEl.textContent = '-';
+    }
 
     const coverImg = document.getElementById('articleCoverImg');
     if (coverImg) {
@@ -124,9 +180,49 @@
       ctaBtn.setAttribute('data-default-insurance', post.consultType);
     }
 
-    renderRelated(id);
-    renderPrevNext(id);
+    renderRelated(id, cmsList);
+    renderPrevNext(id, cmsList);
 
     if (typeof lucide !== 'undefined') lucide.createIcons();
+    if (typeof window.trackContentPageView === 'function') window.trackContentPageView();
+  }
+
+  async function resolvePost(id) {
+    let cmsList = null;
+
+    if (window.CmsApi && window.CMS_ENABLED) {
+      const [detail, list] = await Promise.all([
+        CmsApi.getArticle(id),
+        CmsApi.getArticles({ limit: '50' }),
+      ]);
+
+      if (Array.isArray(list) && list.length) {
+        cmsList = list.map(CmsApi.mapListArticle);
+      }
+
+      if (detail && detail.slug) {
+        return { post: CmsApi.mapDetailArticle(detail), cmsList, source: 'cms' };
+      }
+    }
+
+    const staticPosts = getStaticPosts();
+    if (staticPosts[id]) {
+      return { post: staticPosts[id], cmsList, source: 'static' };
+    }
+
+    return { post: null, cmsList, source: 'none' };
+  }
+
+  document.addEventListener('DOMContentLoaded', async function () {
+    const id = new URLSearchParams(location.search).get('id') || 'copayment';
+    const { post, cmsList } = await resolvePost(id);
+
+    if (!post) {
+      showNotFound();
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+      return;
+    }
+
+    renderPost(id, post, cmsList);
   });
 })();

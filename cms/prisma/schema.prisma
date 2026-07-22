@@ -1,0 +1,276 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  EDITOR
+}
+
+enum PublishStatus {
+  DRAFT
+  PUBLISHED
+  HIDDEN
+}
+
+enum SectionType {
+  HERO
+  ABOUT
+  SERVICE
+  FEATURE
+  GALLERY
+  REVIEW
+  FAQ
+  CONTACT
+  FOOTER
+  CUSTOM
+  ONLINE_BUY
+  PLANS
+  CTA
+  STATS
+  PROCESS
+}
+
+enum MediaType {
+  IMAGE
+  VIDEO
+  EXTERNAL_URL
+}
+
+enum MenuLocation {
+  HEADER
+  FOOTER
+}
+
+enum PlanGroup {
+  LIFE
+  NONLIFE
+}
+
+model User {
+  id                String    @id @default(cuid())
+  name              String
+  email             String    @unique
+  passwordHash      String
+  role              Role      @default(EDITOR)
+  resetToken        String?
+  resetTokenExpires DateTime?
+  lastLoginAt       DateTime?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  pagesCreated     Page[]        @relation("PageCreatedBy")
+  pagesUpdated     Page[]        @relation("PageUpdatedBy")
+  sectionsUpdated  Section[]     @relation("SectionUpdatedBy")
+  mediaUploaded    Media[]       @relation("MediaCreatedBy")
+  articlesAuthored Article[]     @relation("ArticleAuthor")
+  articlesUpdated  Article[]     @relation("ArticleUpdatedBy")
+  activityLogs     ActivityLog[]
+
+  @@map("users")
+}
+
+model Page {
+  id            String        @id @default(cuid())
+  slug          String        @unique
+  title         String
+  status        PublishStatus @default(DRAFT)
+  seoTitle      String?       @db.VarChar(255)
+  seoDescription String?      @db.Text
+  createdById   String?
+  updatedById   String?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  createdBy User?     @relation("PageCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+  updatedBy User?     @relation("PageUpdatedBy", fields: [updatedById], references: [id], onDelete: SetNull)
+  sections  Section[]
+
+  @@map("pages")
+}
+
+model Section {
+  id          String      @id @default(cuid())
+  pageId      String
+  type        SectionType @default(CUSTOM)
+  title       String?
+  subtitle    String?     @db.Text
+  body        String?     @db.LongText
+  settings    Json?
+  sortOrder   Int         @default(0)
+  isVisible   Boolean     @default(true)
+  updatedById String?
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  page      Page  @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  updatedBy User? @relation("SectionUpdatedBy", fields: [updatedById], references: [id], onDelete: SetNull)
+
+  @@index([pageId, sortOrder])
+  @@map("sections")
+}
+
+model Media {
+  id           String    @id @default(cuid())
+  filename     String
+  originalName String
+  mimeType     String
+  size         Int
+  width        Int?
+  height       Int?
+  url          String
+  type         MediaType @default(IMAGE)
+  alt          String?
+  createdById  String?
+  createdAt    DateTime  @default(now())
+
+  createdBy     User?     @relation("MediaCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+  articleCovers Article[] @relation("ArticleCover")
+
+  @@map("media")
+}
+
+model Category {
+  id        String   @id @default(cuid())
+  name      String
+  slug      String   @unique
+  type      String   @default("ARTICLE")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  articles Article[]
+
+  @@map("categories")
+}
+
+model Article {
+  id              String        @id @default(cuid())
+  title           String
+  slug            String        @unique
+  excerpt         String?       @db.Text
+  body            String?       @db.LongText
+  coverMediaId    String?
+  categoryId      String?
+  status          PublishStatus @default(DRAFT)
+  metaTitle       String?       @db.VarChar(255)
+  metaDescription String?       @db.Text
+  publishedAt     DateTime?
+  authorId        String?
+  updatedById     String?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  coverMedia Media?    @relation("ArticleCover", fields: [coverMediaId], references: [id], onDelete: SetNull)
+  category   Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  author     User?     @relation("ArticleAuthor", fields: [authorId], references: [id], onDelete: SetNull)
+  updatedBy  User?     @relation("ArticleUpdatedBy", fields: [updatedById], references: [id], onDelete: SetNull)
+
+  @@index([status, publishedAt])
+  @@map("articles")
+}
+
+model Plan {
+  id              String        @id @default(cuid())
+  slug            String        @unique
+  title           String
+  excerpt         String?       @db.Text
+  group           PlanGroup     @default(LIFE)
+  categoryKey     String
+  tagLabel        String?
+  tagColor        String?       @db.VarChar(32)
+  pageUrl         String
+  imageUrl        String?       @db.Text
+  coverMediaId    String?
+  consultType     String?
+  overviewBody    String?       @db.LongText
+  stats           Json?
+  highlights      Json?
+  planInfo        Json?
+  suitable        Json?
+  faq             Json?
+  status          PublishStatus @default(DRAFT)
+  sortOrder       Int           @default(0)
+  isVisible       Boolean       @default(true)
+  metaTitle       String?       @db.VarChar(255)
+  metaDescription String?       @db.Text
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  @@index([group, sortOrder])
+  @@index([status, categoryKey])
+  @@map("plans")
+}
+
+model Banner {
+  id        String   @id @default(cuid())
+  title     String
+  mediaId   String?
+  linkUrl   String?
+  pageSlug  String?
+  sortOrder Int      @default(0)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("banners")
+}
+
+model MenuItem {
+  id        String       @id @default(cuid())
+  label     String
+  url       String
+  parentId  String?
+  sortOrder Int          @default(0)
+  isVisible Boolean      @default(true)
+  location  MenuLocation @default(HEADER)
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+
+  parent   MenuItem?  @relation("MenuTree", fields: [parentId], references: [id], onDelete: Cascade)
+  children MenuItem[] @relation("MenuTree")
+
+  @@index([location, sortOrder])
+  @@map("menu_items")
+}
+
+model ContactInfo {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  label     String?
+  value     String   @db.Text
+  isPublic  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("contact_infos")
+}
+
+model SiteSetting {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  value     Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("site_settings")
+}
+
+model ActivityLog {
+  id         String   @id @default(cuid())
+  userId     String?
+  action     String
+  entityType String
+  entityId   String?
+  meta       Json?
+  createdAt  DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt])
+  @@map("activity_logs")
+}

@@ -10,11 +10,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
 
 $id = isset($_GET['id']) ? preg_replace('/[^a-zA-Z0-9_-]/', '', $_GET['id']) : '';
 $action = isset($_GET['action']) ? $_GET['action'] : 'get';
+$metric = isset($_GET['metric']) ? $_GET['metric'] : 'views';
 
 if ($id === '') {
   http_response_code(400);
   echo json_encode(['error' => 'missing id']);
   exit;
+}
+
+if (!in_array($metric, ['views', 'shares'], true)) {
+  $metric = 'views';
 }
 
 $dir = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'data';
@@ -39,18 +44,39 @@ if (!is_array($data)) {
   $data = [];
 }
 
-$count = isset($data[$id]) ? (int) $data[$id] : 0;
+// Normalize legacy integer entries to {views, shares}
+function normalize_entry($entry) {
+  if (is_array($entry)) {
+    return [
+      'views' => isset($entry['views']) ? (int) $entry['views'] : 0,
+      'shares' => isset($entry['shares']) ? (int) $entry['shares'] : 0,
+    ];
+  }
+  return [
+    'views' => (int) $entry,
+    'shares' => 0,
+  ];
+}
+
+$entry = normalize_entry(isset($data[$id]) ? $data[$id] : ['views' => 0, 'shares' => 0]);
 
 if ($action === 'hit' || $action === 'up') {
-  $count += 1;
-  $data[$id] = $count;
+  $entry[$metric] += 1;
+  $data[$id] = $entry;
   ftruncate($fp, 0);
   rewind($fp);
   fwrite($fp, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
   fflush($fp);
+} else {
+  $data[$id] = $entry;
 }
 
 flock($fp, LOCK_UN);
 fclose($fp);
 
-echo json_encode(['id' => $id, 'count' => $count]);
+echo json_encode([
+  'id' => $id,
+  'views' => $entry['views'],
+  'shares' => $entry['shares'],
+  'count' => $entry[$metric],
+]);

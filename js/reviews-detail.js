@@ -120,6 +120,17 @@
     setText(document.getElementById('reviewsDate'), post.date);
     setText(document.getElementById('reviewsReadTime'), `อ่าน ${post.readTime} นาที`);
 
+    const viewsEl = document.getElementById('reviewsViews');
+    const sharesEl = document.getElementById('reviewsShares');
+    if (viewsEl) {
+      viewsEl.setAttribute('data-view-count', id);
+      viewsEl.textContent = '-';
+    }
+    if (sharesEl) {
+      sharesEl.setAttribute('data-share-count', id);
+      sharesEl.textContent = '-';
+    }
+
     const coverImg = document.getElementById('reviewsCoverImg');
     if (coverImg) {
       coverImg.src = post.image;
@@ -162,5 +173,6 @@
     renderPrevNext(type, id);
 
     if (typeof lucide !== 'undefined') lucide.createIcons();
+    if (typeof window.trackContentPageView === 'function') window.trackContentPageView();
   });
 })();
