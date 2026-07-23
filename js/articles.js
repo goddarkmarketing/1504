@@ -10,15 +10,23 @@ async function hydrateArticlesFromCms() {
   if (!window.CmsApi || !window.CMS_ENABLED) return false;
 
   const [articles, categories] = await Promise.all([
-    CmsApi.getArticles({ limit: '50' }),
-    CmsApi.getCategories(),
+    CmsApi.getArticles({ limit: '50', kind: 'ARTICLE' }),
+    CmsApi.getCategories({ type: 'ARTICLE' }),
   ]);
 
   if (!Array.isArray(articles) || articles.length === 0) return false;
 
   const mapped = articles.map(CmsApi.mapListArticle);
-  renderFeaturedFromCms(mapped.slice(0, 5));
-  renderArticlesGridFromCms(mapped);
+  // แยกชุด: แนะนำ = ชุดแรก, ล่าสุด = ชุดถัดไป (ไม่โชว์ซ้ำ)
+  const featuredCount = Math.min(4, mapped.length);
+  const featured = mapped.slice(0, featuredCount);
+  const latest =
+    mapped.length > featuredCount
+      ? mapped.slice(featuredCount)
+      : mapped.slice().reverse();
+
+  renderFeaturedFromCms(featured);
+  renderArticlesGridFromCms(latest);
   if (Array.isArray(categories) && categories.length) {
     renderCategoryFiltersFromCms(categories);
   }

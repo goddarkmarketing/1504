@@ -17,6 +17,17 @@ const updateSchema = z.object({
 
 type Ctx = { params: Promise<{ id: string }> };
 
+export async function GET(_req: Request, ctx: Ctx) {
+  const auth = await requireApiSession();
+  if ("error" in auth) return auth.error;
+
+  const { id } = await ctx.params;
+  const section = await prisma.section.findUnique({ where: { id } });
+  if (!section) return NextResponse.json({ error: "ไม่พบ section" }, { status: 404 });
+
+  return NextResponse.json(section);
+}
+
 export async function PATCH(req: Request, ctx: Ctx) {
   const auth = await requireApiSession();
   if ("error" in auth) return auth.error;

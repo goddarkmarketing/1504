@@ -9,8 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { formatBytes, formatDate } from "@/lib/utils";
+import { formatBytes } from "@/lib/utils";
 
 type MediaRow = Media & {
   createdBy?: { name: string } | null;
@@ -136,40 +135,36 @@ export function MediaLibrary({ initialItems }: { initialItems: MediaRow[] }) {
         </CardContent>
       </Card>
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 md:grid-cols-6 xl:grid-cols-8">
         {items.length === 0 && (
-          <p className="text-sm text-slate-500 sm:col-span-2 xl:col-span-3">ยังไม่มีไฟล์ในคลัง</p>
+          <p className="text-sm text-slate-500 col-span-full">ยังไม่มีไฟล์ในคลัง</p>
         )}
         {items.map((item) => (
           <Card key={item.id} className="overflow-hidden">
-            <div className="aspect-video bg-slate-100">
+            <div className="aspect-square bg-slate-100">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={item.url} alt={item.alt || item.originalName} className="h-full w-full object-cover" />
             </div>
-            <CardContent className="space-y-3 p-4">
-              <div className="flex items-start justify-between gap-2">
-                <div className="min-w-0">
-                  <p className="truncate text-sm font-medium">{item.originalName}</p>
-                  <p className="text-xs text-slate-500">
-                    {formatBytes(item.size)} · {formatDate(item.createdAt)}
-                  </p>
-                </div>
-                {(item._count?.articleCovers || 0) > 0 && (
-                  <Badge variant="muted">ใช้ในบทความ</Badge>
-                )}
+            <CardContent className="space-y-2 p-2">
+              <div className="min-w-0">
+                <p className="truncate text-xs font-medium">{item.originalName}</p>
+                <p className="truncate text-[10px] text-slate-500">
+                  {formatBytes(item.size)}
+                  {(item._count?.articleCovers || 0) > 0 ? " · ใช้ในบทความ" : ""}
+                </p>
               </div>
               <Input
                 value={item.alt || ""}
                 onChange={(e) => patch(item.id, { alt: e.target.value })}
                 placeholder="Alt text"
+                className="h-8 text-xs"
               />
-              <div className="flex gap-2">
-                <Button type="button" size="sm" variant="outline" onClick={() => saveAlt(item)}>
-                  บันทึก alt
+              <div className="flex gap-1">
+                <Button type="button" size="sm" variant="outline" className="h-7 flex-1 px-1 text-[10px]" onClick={() => saveAlt(item)}>
+                  บันทึก
                 </Button>
-                <Button type="button" size="sm" variant="danger" onClick={() => removeItem(item.id)}>
-                  <Trash2 className="h-3.5 w-3.5" />
-                  ลบ
+                <Button type="button" size="sm" variant="danger" className="h-7 px-2" onClick={() => removeItem(item.id)}>
+                  <Trash2 className="h-3 w-3" />
                 </Button>
               </div>
             </CardContent>

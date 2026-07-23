@@ -1,7 +1,98 @@
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
+  await hydrateNewsFromCms();
   initNewsSlider();
   initTagFilter();
 });
+
+function newsDetailHref(slug, type) {
+  const t = type || 'news';
+  return `reviews-detail.html?type=${encodeURIComponent(t)}&id=${encodeURIComponent(slug)}`;
+}
+
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function isCareerPost(post) {
+  return post.categorySlug === 'news-career' || post.category === 'แนะนำอาชีพ';
+}
+
+function newsCardHtml(post, type) {
+  const img = escapeHtml(post.image || 'assets/images/logo.jpg');
+  const alt = escapeHtml(post.imageAlt || post.title);
+  const title = escapeHtml(post.title);
+  const excerpt = escapeHtml(post.excerpt || '');
+  const date = escapeHtml(post.date || '');
+  const cardType = type || (isCareerPost(post) ? 'career' : 'news');
+  return `<a href="${newsDetailHref(post.id, cardType)}" class="featured-card">
+    <div class="card-image">
+      <img src="${img}" alt="${alt}">
+    </div>
+    <div class="card-body">
+      <h3>${title}</h3>
+      <p>${excerpt}</p>
+      <div class="card-meta">
+        <span class="card-views"><i data-lucide="calendar"></i> ${date}</span>
+        <span class="btn-read">อ่านต่อ <i data-lucide="arrow-right"></i></span>
+      </div>
+    </div>
+  </a>`;
+}
+
+function careerCardHtml(post) {
+  const img = escapeHtml(post.image || 'assets/images/logo.jpg');
+  const alt = escapeHtml(post.imageAlt || post.title);
+  const title = escapeHtml(post.title);
+  const excerpt = escapeHtml(post.excerpt || '');
+  const date = escapeHtml(post.date || '');
+  return `<a href="${newsDetailHref(post.id, 'career')}" class="article-card">
+    <div class="article-card-img">
+      <img src="${img}" alt="${alt}">
+      <span class="article-tag">แนะนำอาชีพ</span>
+    </div>
+    <div class="article-card-body">
+      <h3>${title}</h3>
+      <p>${excerpt}</p>
+      <div class="article-card-footer">
+        <span class="article-date">${date}</span>
+        <span class="btn-read">อ่านต่อ <i data-lucide="arrow-right"></i></span>
+      </div>
+    </div>
+  </a>`;
+}
+
+async function hydrateNewsFromCms() {
+  if (!window.CmsApi || !window.CMS_ENABLED) return false;
+
+  const items = await CmsApi.getArticles({ limit: '50', kind: 'NEWS' });
+  if (!Array.isArray(items) || !items.length) return false;
+
+  const mapped = items.map(CmsApi.mapListArticle);
+  const newsItems = mapped.filter((p) => !isCareerPost(p));
+  const careerItems = mapped.filter(isCareerPost);
+
+  const track = document.getElementById('newsTrack');
+  if (track && newsItems.length) {
+    track.innerHTML = newsItems.slice(0, 8).map((p) => newsCardHtml(p, 'news')).join('');
+  }
+
+  const grid = document.querySelector('.news-cards-grid');
+  if (grid && newsItems.length) {
+    grid.innerHTML = newsItems.map((p) => newsCardHtml(p, 'news')).join('');
+  }
+
+  const careerGrid = document.querySelector('.career-articles-grid');
+  if (careerGrid && careerItems.length) {
+    careerGrid.innerHTML = careerItems.map(careerCardHtml).join('');
+  }
+
+  if (typeof lucide !== 'undefined') lucide.createIcons();
+  return true;
+}
 
 function initTagFilter() {
   const params = new URLSearchParams(location.search);
@@ -74,6 +165,8 @@ function initNewsSlider() {
   if (!track || !dotsContainer) return;
 
   const cards = track.querySelectorAll('.featured-card');
+  if (!cards.length) return;
+
   let currentIndex = 0;
   let slidesPerView = getSlidesPerView();
   let totalSlides = Math.max(1, cards.length - slidesPerView + 1);

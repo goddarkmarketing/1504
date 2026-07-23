@@ -22,11 +22,17 @@ export function SettingsForm({
   initial: Record<string, unknown>;
 }) {
   const router = useRouter();
-  const [siteName, setSiteName] = useState(asString(initial.site_name) || "KAE Wealth & Insurance Center");
+  const [siteName, setSiteName] = useState(
+    asString(initial.site_name) || "KAE Wealth & Insurance Center"
+  );
   const [siteUrl, setSiteUrl] = useState(asString(initial.site_url) || "");
   const [lineUrl, setLineUrl] = useState(asString(initial.line_url) || "");
-  const [facebookUrl, setFacebookUrl] = useState(asString(initial.facebook_url) || "");
-  const [footerText, setFooterText] = useState(asString(initial.footer_text) || "");
+  const [facebookUrl, setFacebookUrl] = useState(
+    asString(initial.facebook_url) || ""
+  );
+  const [footerText, setFooterText] = useState(
+    asString(initial.footer_text) || ""
+  );
   const [loading, setLoading] = useState(false);
 
   async function onSubmit(e: React.FormEvent) {
@@ -60,31 +66,63 @@ export function SettingsForm({
         <CardTitle className="text-base">ตั้งค่าเว็บไซต์</CardTitle>
       </CardHeader>
       <CardContent>
-        <form onSubmit={onSubmit} className="max-w-xl space-y-4">
-          <div className="space-y-2">
-            <Label>ชื่อเว็บไซต์</Label>
-            <Input value={siteName} onChange={(e) => setSiteName(e.target.value)} required />
+        <form onSubmit={onSubmit} className="space-y-6">
+          <div className="grid gap-6 lg:grid-cols-2">
+            <div className="space-y-4">
+              <p className="text-sm font-medium text-slate-900">ข้อมูลเว็บไซต์</p>
+              <div className="space-y-2">
+                <Label>ชื่อเว็บไซต์</Label>
+                <Input
+                  value={siteName}
+                  onChange={(e) => setSiteName(e.target.value)}
+                  required
+                />
+              </div>
+              <div className="space-y-2">
+                <Label>URL เว็บไซต์สาธารณะ</Label>
+                <Input
+                  value={siteUrl}
+                  onChange={(e) => setSiteUrl(e.target.value)}
+                  placeholder="https://..."
+                />
+              </div>
+              <div className="space-y-2">
+                <Label>ข้อความ Footer</Label>
+                <Textarea
+                  value={footerText}
+                  onChange={(e) => setFooterText(e.target.value)}
+                  className="min-h-[7.5rem]"
+                />
+              </div>
+            </div>
+
+            <div className="space-y-4">
+              <p className="text-sm font-medium text-slate-900">โซเชียลมีเดีย</p>
+              <div className="space-y-2">
+                <Label>LINE URL</Label>
+                <Input
+                  value={lineUrl}
+                  onChange={(e) => setLineUrl(e.target.value)}
+                  placeholder="https://line.me/..."
+                />
+              </div>
+              <div className="space-y-2">
+                <Label>Facebook URL</Label>
+                <Input
+                  value={facebookUrl}
+                  onChange={(e) => setFacebookUrl(e.target.value)}
+                  placeholder="https://facebook.com/..."
+                />
+              </div>
+            </div>
           </div>
-          <div className="space-y-2">
-            <Label>URL เว็บไซต์สาธารณะ</Label>
-            <Input value={siteUrl} onChange={(e) => setSiteUrl(e.target.value)} placeholder="https://..." />
+
+          <div className="flex justify-end border-t border-slate-100 pt-4">
+            <Button type="submit" disabled={loading}>
+              {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+              บันทึกตั้งค่า
+            </Button>
           </div>
-          <div className="space-y-2">
-            <Label>LINE URL</Label>
-            <Input value={lineUrl} onChange={(e) => setLineUrl(e.target.value)} />
-          </div>
-          <div className="space-y-2">
-            <Label>Facebook URL</Label>
-            <Input value={facebookUrl} onChange={(e) => setFacebookUrl(e.target.value)} />
-          </div>
-          <div className="space-y-2">
-            <Label>ข้อความ Footer</Label>
-            <Textarea value={footerText} onChange={(e) => setFooterText(e.target.value)} />
-          </div>
-          <Button type="submit" disabled={loading}>
-            {loading && <Loader2 className="h-4 w-4 animate-spin" />}
-            บันทึกตั้งค่า
-          </Button>
         </form>
       </CardContent>
     </Card>

@@ -720,11 +720,25 @@
   margin-bottom: 36px;
 }
 
+.video-section-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
 .video-section-header h2 {
   font-size: 2rem;
   font-weight: 800;
   color: var(--navy);
   margin: 0;
+}
+
+.videos-section-subtitle {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: hsl(var(--muted-foreground));
+  max-width: 36rem;
 }
 
 .video-readmore-btn {

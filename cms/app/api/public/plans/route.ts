@@ -16,7 +16,12 @@ export async function GET(req: Request) {
         : {}),
       ...(category ? { categoryKey: category } : {}),
     },
-    orderBy: [{ group: "asc" }, { sortOrder: "asc" }],
+    orderBy: [
+      { isPinned: "desc" },
+      { pinnedAt: "desc" },
+      { group: "asc" },
+      { sortOrder: "asc" },
+    ],
     select: {
       id: true,
       slug: true,
@@ -30,6 +35,8 @@ export async function GET(req: Request) {
       imageUrl: true,
       consultType: true,
       sortOrder: true,
+      isPinned: true,
+      pinnedAt: true,
       stats: true,
       highlights: true,
       planInfo: true,
@@ -44,7 +51,7 @@ export async function GET(req: Request) {
   return NextResponse.json(plans, {
     headers: {
       "Access-Control-Allow-Origin": "*",
-      "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
+      "Cache-Control": "private, no-cache, must-revalidate",
     },
   });
 }

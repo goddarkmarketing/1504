@@ -16,8 +16,21 @@
 
   var defaultBase = isLocal ? 'http://localhost:3000' : '';
 
+  // CMS visual preview iframe passes ?cms_admin=http://localhost:3000
+  try {
+    var adminMatch =
+      typeof location !== 'undefined'
+        ? location.search.match(/[?&]cms_admin=([^&]+)/)
+        : null;
+    if (adminMatch && adminMatch[1]) {
+      defaultBase = decodeURIComponent(adminMatch[1]).replace(/\/$/, '');
+    }
+  } catch (e) {}
+
   global.CMS_API_BASE =
-    typeof global.CMS_API_BASE === 'string' ? global.CMS_API_BASE : defaultBase;
+    typeof global.CMS_API_BASE === 'string' && global.CMS_API_BASE
+      ? global.CMS_API_BASE
+      : defaultBase;
 
   global.CMS_ENABLED = Boolean(global.CMS_API_BASE);
 })(typeof window !== 'undefined' ? window : globalThis);

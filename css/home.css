@@ -2070,7 +2070,8 @@ header.fixed {
   height: 1.1rem;
 }
 
-.site-footer-social-icon--fb {
+.site-footer-social-icon--fb,
+.site-footer-social-icon--facebook {
   background: #1877f2;
 }
 
@@ -2082,8 +2083,24 @@ header.fixed {
   background: #000;
 }
 
+.site-footer-social-icon--instagram {
+  background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+}
+
+.site-footer-social-icon--youtube {
+  background: #ff0000;
+}
+
 .site-footer-social-icon--email {
   background: #c0392b;
+}
+
+.site-footer-social-icon--phone {
+  background: #0b2e59;
+}
+
+.site-footer-social-icon--website {
+  background: #334155;
 }
 
 .site-footer-bottom {

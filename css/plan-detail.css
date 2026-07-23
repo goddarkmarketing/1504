@@ -177,6 +177,47 @@ body:has(.plan-detail-section) main {
   flex-wrap: wrap;
 }
 
+.plan-hero-meta-right .stat-pair {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.plan-hero-meta-right .stat-item {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.8rem;
+  color: var(--gray-600);
+  font-weight: 500;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.plan-hero-meta-right .stat-item svg {
+  display: block;
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  color: var(--navy);
+  opacity: 0.75;
+}
+
+.plan-hero-meta-right .view-num,
+.plan-hero-meta-right .share-num {
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.plan-hero-meta-right .view-label,
+.plan-hero-meta-right .share-label {
+  color: var(--gray-600);
+  font-weight: 500;
+}
+
 .plan-views {
   display: inline-flex;
   align-items: center;
@@ -201,6 +242,7 @@ body:has(.plan-detail-section) main {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  flex-shrink: 0;
 }
 
 .plan-share-icon {
@@ -288,7 +330,7 @@ body:has(.plan-detail-section) main {
   height: 16px;
 }
 
-/* Stats */
+/* Stats — 4 ต่อแถว; ใบที่ 5+ ขึ้นแถวใหม่เริ่มคอลัมน์แรก */
 .plan-stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);

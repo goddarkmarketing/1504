@@ -27,15 +27,22 @@
     if (!base) return null;
     var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
     var timer = null;
+    var isPreview =
+      typeof location !== 'undefined' && location.search.indexOf('cms_preview=1') !== -1;
+    var fetchPath = path;
+    if (isPreview) {
+      fetchPath += (path.indexOf('?') === -1 ? '?' : '&') + '_t=' + Date.now();
+    }
     try {
       if (controller) {
         timer = setTimeout(function () {
           controller.abort();
         }, 4000);
       }
-      var res = await fetch(base + path, {
+      var res = await fetch(base + fetchPath, {
         method: 'GET',
         headers: { Accept: 'application/json' },
+        cache: isPreview || path.indexOf('/settings') !== -1 ? 'no-store' : 'default',
         signal: controller ? controller.signal : undefined,
         ...(options || {}),
       });
@@ -123,6 +130,7 @@
       image: cover || 'assets/images/logo.jpg',
       imageAlt: (a.coverMedia && a.coverMedia.alt) || a.title,
       author: (a.author && a.author.name) || '',
+      isPinned: Boolean(a.isPinned),
     };
   }
 
@@ -149,10 +157,18 @@
       return cmsFetch('/api/public/articles?' + q);
     },
     getArticle: function (slug) {
-      return cmsFetch('/api/public/articles/' + encodeURIComponent(slug));
+      var extra = '';
+      if (
+        typeof location !== 'undefined' &&
+        location.search.indexOf('cms_preview=1') !== -1
+      ) {
+        extra = '?preview=1';
+      }
+      return cmsFetch('/api/public/articles/' + encodeURIComponent(slug) + extra);
     },
-    getCategories: function () {
-      return cmsFetch('/api/public/categories');
+    getCategories: function (params) {
+      var q = new URLSearchParams(params || { type: 'ARTICLE' }).toString();
+      return cmsFetch('/api/public/categories?' + q);
     },
     getContacts: function () {
       return cmsFetch('/api/public/contacts');
@@ -173,6 +189,10 @@
     },
     getPage: function (slug) {
       return cmsFetch('/api/public/pages/' + encodeURIComponent(slug));
+    },
+    getBanners: function (params) {
+      var q = new URLSearchParams(params || {}).toString();
+      return cmsFetch('/api/public/banners' + (q ? '?' + q : ''));
     },
   };
 })(typeof window !== 'undefined' ? window : globalThis);

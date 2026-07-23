@@ -177,31 +177,49 @@
     text(root.querySelector('h2'), section.title);
     text(root.querySelector('.mx-auto p'), section.subtitle);
 
-    var items = Array.isArray(st.items) ? st.items : [];
-    var grid = root.querySelector('.recommended-plans-grid');
-    if (!grid || !items.length) return;
+    var viewAll = root.querySelector('.text-center .btn');
+    if (viewAll) {
+      if (st.viewAllLabel) text(viewAll, st.viewAllLabel);
+      if (st.viewAllHref) viewAll.setAttribute('href', st.viewAllHref);
+    }
+  }
 
+  async function hydrateRecommendedPlanCards() {
+    var grid = document.querySelector('.recommended-plans-grid');
+    if (!grid || !window.CmsApi) return;
+    var plans = await CmsApi.getPlans();
+    if (!Array.isArray(plans) || !plans.length) return;
+
+    var items = plans.slice(0, 4);
     grid.innerHTML = items
-      .map(function (item) {
-        var features = Array.isArray(item.features) ? item.features : [];
+      .map(function (plan) {
+        var features = [];
+        if (Array.isArray(plan.highlights)) {
+          features = plan.highlights
+            .map(function (h) {
+              return h.title || h.label || h.text || '';
+            })
+            .filter(Boolean)
+            .slice(0, 3);
+        }
         return (
           '<a href="' +
-          (item.href || '#') +
+          (plan.pageUrl || '#') +
           '" class="recommended-plan-card">' +
           '<div class="recommended-plan-media">' +
           '<img src="' +
-          media(item.imageUrl) +
+          media(plan.imageUrl) +
           '" alt="' +
-          (item.title || '') +
+          (plan.title || '') +
           '">' +
           '<div class="recommended-plan-media-overlay" aria-hidden="true"></div>' +
           '<span class="recommended-plan-badge">' +
-          (item.badge || '') +
+          (plan.tagLabel || '') +
           '</span></div>' +
           '<div class="recommended-plan-body"><h3>' +
-          (item.title || '') +
+          (plan.title || '') +
           '</h3><p>' +
-          (item.body || '') +
+          (plan.excerpt || '') +
           '</p><ul class="recommended-plan-features">' +
           features
             .map(function (f) {
@@ -212,6 +230,39 @@
         );
       })
       .join('');
+  }
+
+  function hydrateArticles(section) {
+    if (!section) return;
+    var root = document.querySelector('.articles-section');
+    if (!root) return;
+    var st = settings(section);
+    var titleEl = root.querySelector('.articles-feature-title');
+    if (titleEl && section.title) {
+      if (section.title.indexOf('/') !== -1) {
+        var parts = section.title.split('/');
+        titleEl.innerHTML =
+          parts[0].trim() +
+          ' / <span class="text-primary">' +
+          (parts[1] || '').trim() +
+          '</span>';
+      } else {
+        text(titleEl, section.title);
+      }
+    }
+    text(root.querySelector('.articles-feature-desc'), section.subtitle);
+
+    var videos = Array.isArray(st.videos) ? st.videos : [];
+    var videoCards = root.querySelectorAll('.articles-video-card');
+    videos.forEach(function (v, i) {
+      var el = videoCards[i];
+      if (!el) return;
+      var video = el.querySelector('video');
+      if (video && v.posterUrl) video.setAttribute('poster', media(v.posterUrl));
+      var source = el.querySelector('source');
+      if (source && v.src) source.setAttribute('src', v.src);
+      text(el.querySelector('.articles-video-overlay p'), v.caption);
+    });
 
     var viewAll = root.querySelector('.text-center .btn');
     if (viewAll) {
@@ -220,10 +271,31 @@
     }
   }
 
+  async function hydrateHomeArticleCards() {
+    var grid = document.querySelector('.articles-cards-grid');
+    if (!grid || !window.CmsApi) return;
+    var articles = await CmsApi.getArticles({ limit: '4', kind: 'ARTICLE' });
+    if (!Array.isArray(articles) || !articles.length) return;
+
+    var cardEls = grid.querySelectorAll('.articles-card');
+    articles.slice(0, cardEls.length || 4).forEach(function (article, i) {
+      var el = cardEls[i];
+      if (!el) return;
+      el.setAttribute('href', 'article-detail.html?id=' + encodeURIComponent(article.slug));
+      var cover = article.coverMedia && article.coverMedia.url;
+      setImg(el.querySelector('img'), cover, article.title);
+      text(el.querySelector('h3'), article.title);
+      text(el.querySelector('p'), article.excerpt);
+      text(
+        el.querySelector('.articles-card-date'),
+        CmsApi.formatThaiDate ? CmsApi.formatThaiDate(article.publishedAt || article.updatedAt) : ''
+      );
+    });
+  }
+
   function hydrateProcess(section) {
     if (!section) return;
     var root = document.querySelector('section.py-20');
-    // Prefer the process section that contains the 4-step grid
     var candidates = document.querySelectorAll('section.py-20');
     candidates.forEach(function (sec) {
       if (!sec.querySelector('.badge-accent')) return;
@@ -243,58 +315,6 @@
       text(card.querySelector('h4'), item.title);
       text(card.querySelector('.card-description'), item.body);
     });
-  }
-
-  function hydrateArticles(section) {
-    if (!section) return;
-    var root = document.querySelector('.articles-section');
-    if (!root) return;
-    var st = settings(section);
-    var titleEl = root.querySelector('.articles-feature-title');
-    if (titleEl && section.title) {
-      // keep highlight span if title contains /
-      if (section.title.indexOf('/') !== -1) {
-        var parts = section.title.split('/');
-        titleEl.innerHTML =
-          parts[0].trim() +
-          ' / <span class="text-primary">' +
-          (parts[1] || '').trim() +
-          '</span>';
-      } else {
-        text(titleEl, section.title);
-      }
-    }
-    text(root.querySelector('.articles-feature-desc'), section.subtitle);
-
-    var cards = Array.isArray(st.cards) ? st.cards : [];
-    var cardEls = root.querySelectorAll('.articles-card');
-    cards.forEach(function (card, i) {
-      var el = cardEls[i];
-      if (!el) return;
-      if (card.href) el.setAttribute('href', card.href);
-      setImg(el.querySelector('img'), card.imageUrl, card.title);
-      text(el.querySelector('h3'), card.title);
-      text(el.querySelector('p'), card.body);
-      text(el.querySelector('.articles-card-date'), card.date);
-    });
-
-    var videos = Array.isArray(st.videos) ? st.videos : [];
-    var videoCards = root.querySelectorAll('.articles-video-card');
-    videos.forEach(function (v, i) {
-      var el = videoCards[i];
-      if (!el) return;
-      var video = el.querySelector('video');
-      if (video && v.posterUrl) video.setAttribute('poster', media(v.posterUrl));
-      var source = el.querySelector('source');
-      if (source && v.src) source.setAttribute('src', v.src);
-      text(el.querySelector('.articles-video-overlay p'), v.caption);
-    });
-
-    var viewAll = root.querySelector('.text-center .btn');
-    if (viewAll) {
-      if (st.viewAllLabel) text(viewAll, st.viewAllLabel);
-      if (st.viewAllHref) viewAll.setAttribute('href', st.viewAllHref);
-    }
   }
 
   function hydrateReviews(section) {
@@ -415,6 +435,52 @@
     hydrateOnlineBuy(findByType(sections, 'ONLINE_BUY'));
     hydrateCta(findByType(sections, 'CTA'));
 
+    await Promise.all([hydrateRecommendedPlanCards(), hydrateHomeArticleCards()]);
+
+    tagSection(document.querySelector('.hero-split'), findByType(sections, 'HERO'));
+    tagSection(document.querySelector('.intro-split-section'), findByType(sections, 'ABOUT'));
+    tagSection(document.querySelector('.services-feature-section'), findByType(sections, 'SERVICE'));
+    tagSection(document.querySelector('.recommended-plans-section'), findByType(sections, 'PLANS'));
+    tagSection(document.querySelector('section.py-20 .badge-accent')?.closest('section'), findByType(sections, 'PROCESS'));
+    tagSection(document.querySelector('.articles-section'), findByType(sections, 'CUSTOM', 'articles_teaser') || findByType(sections, 'CUSTOM'));
+    tagSection(document.querySelector('.testimonials-track')?.closest('section'), findByType(sections, 'REVIEW'));
+    tagSection(document.querySelector('.online-buy-section'), findByType(sections, 'ONLINE_BUY'));
+    tagSection(document.querySelector('.services-cta-bar'), findByType(sections, 'CTA'));
+    tagLocked('.recommended-plans-grid', 'การ์ดแผนประกัน', '/plans', 'plan');
+    tagLocked('.articles-cards-grid', 'การ์ดบทความ', '/articles', 'article');
+
+    loadPreviewScripts();
+
     if (typeof lucide !== 'undefined') lucide.createIcons();
   });
+
+  function tagSection(el, section) {
+    if (el && section && section.id) {
+      el.setAttribute('data-cms-section-id', section.id);
+      el.setAttribute('data-cms-section-type', section.type);
+    }
+  }
+
+  function tagLocked(selector, label, href, entityType) {
+    document.querySelectorAll(selector).forEach(function (el) {
+      el.setAttribute('data-cms-locked', 'true');
+      el.setAttribute('data-cms-locked-label', label);
+      el.setAttribute('data-cms-locked-href', href);
+      el.setAttribute('data-cms-locked-type', entityType || 'article');
+    });
+  }
+
+  function loadPreviewScripts() {
+    if (location.search.indexOf('cms_preview=1') === -1) return;
+    if (window.__cmsPreviewScripts) return;
+    window.__cmsPreviewScripts = true;
+    var live = document.createElement('script');
+    live.src = 'js/cms-section-live.js';
+    live.onload = function () {
+      var prev = document.createElement('script');
+      prev.src = 'js/cms-preview.js';
+      document.body.appendChild(prev);
+    };
+    document.body.appendChild(live);
+  }
 })();

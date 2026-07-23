@@ -18,6 +18,8 @@ type Props = {
   previewUrl?: string | null;
   onSelect: (media: Media | null) => void;
   triggerLabel?: string;
+  /** ข้อความแนะนำขนาดภาพ เช่น 16:10 · 1200×750 px */
+  hint?: string;
 };
 
 export function MediaPicker({
@@ -25,6 +27,7 @@ export function MediaPicker({
   previewUrl,
   onSelect,
   triggerLabel = "เลือกภาพปก",
+  hint,
 }: Props) {
   const [open, setOpen] = useState(false);
   const [items, setItems] = useState<Media[]>([]);
@@ -45,6 +48,11 @@ export function MediaPicker({
 
   return (
     <div className="space-y-3">
+      {hint ? (
+        <p className="text-xs text-slate-500">
+          ขนาดแนะนำ: <span className="font-medium text-slate-700">{hint}</span>
+        </p>
+      ) : null}
       {previewUrl && (
         <div className="overflow-hidden rounded-lg border border-slate-200 bg-slate-50">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -75,7 +83,7 @@ export function MediaPicker({
             ) : items.length === 0 ? (
               <p className="py-6 text-sm text-slate-500">ยังไม่มีไฟล์ — ไปอัปโหลดที่เมนู Media ก่อน</p>
             ) : (
-              <div className="grid max-h-[50vh] grid-cols-2 gap-3 overflow-y-auto sm:grid-cols-3">
+              <div className="grid max-h-[50vh] grid-cols-4 gap-2 overflow-y-auto sm:grid-cols-6 lg:grid-cols-8">
                 {items.map((item) => {
                   const active = selected === item.id;
                   return (
@@ -92,14 +100,14 @@ export function MediaPicker({
                       <img
                         src={item.url}
                         alt={item.alt || item.originalName}
-                        className="aspect-video w-full object-cover"
+                        className="aspect-square w-full object-cover"
                       />
                       {active && (
                         <span className="absolute right-2 top-2 rounded-full bg-navy p-1 text-white">
                           <Check className="h-3.5 w-3.5" />
                         </span>
                       )}
-                      <span className="block truncate px-2 py-1.5 text-xs text-slate-600">
+                      <span className="block truncate px-1.5 py-1 text-[10px] text-slate-600">
                         {item.originalName}
                       </span>
                     </button>

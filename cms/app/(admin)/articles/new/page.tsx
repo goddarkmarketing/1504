@@ -1,28 +1,42 @@
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
-import { PageHeader } from "@/components/admin/page-header";
-import { CreateArticleForm } from "@/components/articles/create-article-form";
-import { Button } from "@/components/ui/button";
+import { requireSession } from "@/lib/session";
+import { logActivity } from "@/lib/activity";
+import { slugify } from "@/lib/slug";
 
-export const metadata = { title: "เขียนบทความ" };
+export const metadata = { title: "เพิ่มบทความ" };
 
 export default async function NewArticlePage() {
-  const categories = await prisma.category.findMany({
-    where: { type: "ARTICLE" },
-    orderBy: { name: "asc" },
+  const session = await requireSession();
+
+  const baseSlug = `article-${Date.now().toString(36)}`;
+  let slug = slugify(baseSlug) || baseSlug;
+  let n = 0;
+  while (await prisma.article.findUnique({ where: { slug } })) {
+    n += 1;
+    slug = `${baseSlug}-${n}`;
+  }
+
+  const article = await prisma.article.create({
+    data: {
+      title: "บทความใหม่",
+      slug,
+      excerpt: "",
+      body: "",
+      kind: "ARTICLE",
+      status: "DRAFT",
+      authorId: session.user.id,
+      updatedById: session.user.id,
+    },
   });
 
-  return (
-    <div className="space-y-6">
-      <Button asChild variant="ghost" size="sm">
-        <Link href="/articles">
-          <ArrowLeft className="h-4 w-4" />
-          กลับ
-        </Link>
-      </Button>
-      <PageHeader title="เขียนบทความใหม่" description="สร้างบทความและเลือกภาพปกจากคลังสื่อ" />
-      <CreateArticleForm categories={categories} />
-    </div>
-  );
+  await logActivity({
+    userId: session.user.id,
+    action: "CREATE",
+    entityType: "Article",
+    entityId: article.id,
+    meta: { slug: article.slug, kind: "ARTICLE" },
+  });
+
+  redirect(`/articles/${article.id}`);
 }

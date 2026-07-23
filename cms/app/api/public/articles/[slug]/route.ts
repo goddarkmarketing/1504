@@ -3,17 +3,26 @@ import { prisma } from "@/lib/prisma";
 
 type Ctx = { params: Promise<{ slug: string }> };
 
-export async function GET(_req: Request, ctx: Ctx) {
+export async function GET(req: Request, ctx: Ctx) {
   const { slug } = await ctx.params;
+  const { searchParams } = new URL(req.url);
+  const preview =
+    searchParams.get("preview") === "1" ||
+    searchParams.get("cms_preview") === "1";
 
   const article = await prisma.article.findFirst({
-    where: { slug, status: "PUBLISHED" },
+    where: {
+      slug,
+      ...(preview ? {} : { status: "PUBLISHED" }),
+    },
     select: {
       id: true,
       title: true,
       slug: true,
       excerpt: true,
       body: true,
+      kind: true,
+      status: true,
       publishedAt: true,
       updatedAt: true,
       metaTitle: true,
@@ -31,7 +40,9 @@ export async function GET(_req: Request, ctx: Ctx) {
   return NextResponse.json(article, {
     headers: {
       "Access-Control-Allow-Origin": "*",
-      "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
+      "Cache-Control": preview
+        ? "no-store"
+        : "public, s-maxage=60, stale-while-revalidate=300",
     },
   });
 }

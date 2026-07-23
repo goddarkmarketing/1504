@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { PublishStatus } from "@prisma/client";
+import { ArticleKind, PublishStatus } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { requireApiSession } from "@/lib/api-auth";
 import { logActivity } from "@/lib/activity";
@@ -13,16 +13,25 @@ const createSchema = z.object({
   body: z.string().optional().nullable(),
   coverMediaId: z.string().optional().nullable(),
   categoryId: z.string().optional().nullable(),
+  kind: z.nativeEnum(ArticleKind).optional(),
   status: z.nativeEnum(PublishStatus).optional(),
   metaTitle: z.string().optional().nullable(),
   metaDescription: z.string().optional().nullable(),
 });
 
-export async function GET() {
+export async function GET(req: Request) {
   const auth = await requireApiSession();
   if ("error" in auth) return auth.error;
 
+  const { searchParams } = new URL(req.url);
+  const kindRaw = (searchParams.get("kind") || "").toUpperCase();
+  const kind =
+    kindRaw === "ARTICLE" || kindRaw === "NEWS"
+      ? (kindRaw as ArticleKind)
+      : undefined;
+
   const articles = await prisma.article.findMany({
+    where: kind ? { kind } : undefined,
     orderBy: { updatedAt: "desc" },
     include: {
       category: { select: { id: true, name: true } },
@@ -50,6 +59,7 @@ export async function POST(req: Request) {
   if (exists) return NextResponse.json({ error: "slug นี้ถูกใช้แล้ว" }, { status: 409 });
 
   const status = parsed.data.status || "DRAFT";
+  const kind = parsed.data.kind || "ARTICLE";
   const article = await prisma.article.create({
     data: {
       title: parsed.data.title,
@@ -58,6 +68,7 @@ export async function POST(req: Request) {
       body: parsed.data.body || null,
       coverMediaId: parsed.data.coverMediaId || null,
       categoryId: parsed.data.categoryId || null,
+      kind,
       status,
       metaTitle: parsed.data.metaTitle || null,
       metaDescription: parsed.data.metaDescription || null,
@@ -72,7 +83,7 @@ export async function POST(req: Request) {
     action: "CREATE",
     entityType: "Article",
     entityId: article.id,
-    meta: { slug: article.slug },
+    meta: { slug: article.slug, kind },
   });
 
   return NextResponse.json(article, { status: 201 });

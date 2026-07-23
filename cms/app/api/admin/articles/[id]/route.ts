@@ -14,6 +14,8 @@ const updateSchema = z.object({
   coverMediaId: z.string().optional().nullable(),
   categoryId: z.string().optional().nullable(),
   status: z.nativeEnum(PublishStatus).optional(),
+  isPinned: z.boolean().optional(),
+  pinnedAt: z.string().datetime().optional().nullable(),
   metaTitle: z.string().optional().nullable(),
   metaDescription: z.string().optional().nullable(),
 });
@@ -63,6 +65,19 @@ export async function PATCH(req: Request, ctx: Ctx) {
   if (status === "PUBLISHED" && !publishedAt) publishedAt = new Date();
   if (status !== "PUBLISHED") publishedAt = status === "DRAFT" ? null : publishedAt;
 
+  let isPinned = existing.isPinned;
+  let pinnedAt = existing.pinnedAt;
+  if (typeof parsed.data.isPinned === "boolean") {
+    isPinned = parsed.data.isPinned;
+    if (isPinned) {
+      pinnedAt = parsed.data.pinnedAt
+        ? new Date(parsed.data.pinnedAt)
+        : existing.pinnedAt || new Date();
+    } else {
+      pinnedAt = null;
+    }
+  }
+
   const article = await prisma.article.update({
     where: { id },
     data: {
@@ -73,6 +88,8 @@ export async function PATCH(req: Request, ctx: Ctx) {
       coverMediaId: parsed.data.coverMediaId,
       categoryId: parsed.data.categoryId,
       status,
+      isPinned,
+      pinnedAt,
       metaTitle: parsed.data.metaTitle,
       metaDescription: parsed.data.metaDescription,
       publishedAt,

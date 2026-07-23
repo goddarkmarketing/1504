@@ -193,7 +193,7 @@
     if (window.CmsApi && window.CMS_ENABLED) {
       const [detail, list] = await Promise.all([
         CmsApi.getArticle(id),
-        CmsApi.getArticles({ limit: '50' }),
+        CmsApi.getArticles({ limit: '50', kind: 'ARTICLE' }),
       ]);
 
       if (Array.isArray(list) && list.length) {
@@ -213,16 +213,106 @@
     return { post: null, cmsList, source: 'none' };
   }
 
+  function estimateReadTime(html) {
+    const text = String(html || '')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    const words = text ? text.split(' ').length : 0;
+    return Math.max(1, Math.round(words / 180));
+  }
+
+  function sectionsFromHtml(html) {
+    const sections = [];
+    const re = /<h2[^>]*>([\s\S]*?)<\/h2>/gi;
+    let match;
+    let index = 0;
+    while ((match = re.exec(html))) {
+      index += 1;
+      const title = match[1].replace(/<[^>]+>/g, '').trim();
+      sections.push({ h: title || 'หัวข้อ ' + index });
+    }
+    return sections;
+  }
+
+  function ensureHeadingIds(html) {
+    let i = 0;
+    return String(html || '').replace(/<h2(\s[^>]*)?>/gi, function (full, attrs) {
+      i += 1;
+      attrs = attrs || '';
+      if (/\sid\s*=/.test(attrs)) return full;
+      return '<h2 id="section-' + i + '"' + attrs + '>';
+    });
+  }
+
+  function applyLiveDraft(draft) {
+    if (!draft) return;
+    const bodyHtml = ensureHeadingIds(draft.body || '');
+    const sections = sectionsFromHtml(bodyHtml);
+    const post = {
+      title: draft.title || '',
+      excerpt: draft.excerpt || '',
+      category: draft.category || 'บทความ',
+      body: bodyHtml,
+      sections,
+      image: draft.image || 'assets/images/logo.jpg',
+      imageAlt: draft.imageAlt || draft.title || '',
+      date: '',
+      readTime: String(estimateReadTime(bodyHtml)),
+      tags: draft.category ? [draft.category] : [],
+      metaDescription: draft.metaDescription || draft.excerpt || '',
+      consultType: '',
+    };
+
+    // Undo "not found" shell if CMS draft arrives after a failed fetch
+    if (!document.getElementById('articleTitle')) return;
+
+    setText(document.getElementById('articleBreadcrumbCat'), post.category);
+    setText(document.getElementById('articleCategory'), post.category);
+    setText(document.getElementById('articleTitle'), post.title);
+    setText(document.getElementById('articleExcerpt'), post.excerpt);
+    if (post.date) setText(document.getElementById('articleDate'), post.date);
+    setText(document.getElementById('articleReadTime'), `อ่าน ${post.readTime} นาที`);
+
+    const coverImg = document.getElementById('articleCoverImg');
+    if (coverImg && post.image) {
+      coverImg.src = post.image;
+      coverImg.alt = post.imageAlt;
+    }
+
+    const toc = document.getElementById('articleToc');
+    if (toc) toc.innerHTML = buildToc(post.sections);
+
+    const body = document.getElementById('articleBody');
+    if (body) body.innerHTML = post.body;
+
+    document.title = `${post.title} | KAE Wealth & Insurance Center`;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.content = post.metaDescription;
+
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+  }
+
   document.addEventListener('DOMContentLoaded', async function () {
     const id = new URLSearchParams(location.search).get('id') || 'copayment';
+    const isPreview = location.search.indexOf('cms_preview=1') !== -1;
     const { post, cmsList } = await resolvePost(id);
 
     if (!post) {
-      showNotFound();
-      if (typeof lucide !== 'undefined') lucide.createIcons();
-      return;
+      if (!isPreview) {
+        showNotFound();
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+        return;
+      }
+      // Keep shell for live CMS draft push
+    } else {
+      renderPost(id, post, cmsList);
     }
+  });
 
-    renderPost(id, post, cmsList);
+  window.addEventListener('message', function (event) {
+    if (event.data && event.data.type === 'CMS_PREVIEW_ARTICLE' && event.data.article) {
+      applyLiveDraft(event.data.article);
+    }
   });
 })();

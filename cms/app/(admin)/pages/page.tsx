@@ -58,12 +58,17 @@ export default async function PagesListPage() {
                         <div className="text-xs">{page.updatedBy?.name || "—"}</div>
                       </td>
                       <td className="px-4 py-3 text-right">
-                        <Button asChild size="sm" variant="outline">
-                          <Link href={`/pages/${page.id}`}>
-                            <Pencil className="h-3.5 w-3.5" />
-                            แก้ไข
-                          </Link>
-                        </Button>
+                        <div className="flex justify-end gap-2">
+                          <Button asChild size="sm" variant="secondary">
+                            <Link href={`/pages/preview/${page.slug}`}>แก้ไขแบบ Visual</Link>
+                          </Button>
+                          <Button asChild size="sm" variant="outline">
+                            <Link href={`/pages/${page.id}`}>
+                              <Pencil className="h-3.5 w-3.5" />
+                              ตั้งค่า
+                            </Link>
+                          </Button>
+                        </div>
                       </td>
                     </tr>
                   ))}

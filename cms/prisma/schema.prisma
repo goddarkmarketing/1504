@@ -52,6 +52,11 @@ enum PlanGroup {
   NONLIFE
 }
 
+enum ArticleKind {
+  ARTICLE
+  NEWS
+}
+
 model User {
   id                String    @id @default(cuid())
   name              String
@@ -136,15 +141,18 @@ model Media {
 }
 
 model Category {
-  id        String   @id @default(cuid())
+  id        String     @id @default(cuid())
   name      String
-  slug      String   @unique
-  type      String   @default("ARTICLE")
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  slug      String     @unique
+  type      String     @default("ARTICLE")
+  /// Used when type = PLAN (LIFE / NONLIFE)
+  group     PlanGroup?
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
 
   articles Article[]
 
+  @@index([type, group])
   @@map("categories")
 }
 
@@ -156,7 +164,10 @@ model Article {
   body            String?       @db.LongText
   coverMediaId    String?
   categoryId      String?
+  kind            ArticleKind   @default(ARTICLE)
   status          PublishStatus @default(DRAFT)
+  isPinned        Boolean       @default(false)
+  pinnedAt        DateTime?
   metaTitle       String?       @db.VarChar(255)
   metaDescription String?       @db.Text
   publishedAt     DateTime?
@@ -171,6 +182,8 @@ model Article {
   updatedBy  User?     @relation("ArticleUpdatedBy", fields: [updatedById], references: [id], onDelete: SetNull)
 
   @@index([status, publishedAt])
+  @@index([kind, status])
+  @@index([kind, isPinned, pinnedAt])
   @@map("articles")
 }
 
@@ -193,9 +206,12 @@ model Plan {
   planInfo        Json?
   suitable        Json?
   faq             Json?
+  cta             Json?
   status          PublishStatus @default(DRAFT)
   sortOrder       Int           @default(0)
   isVisible       Boolean       @default(true)
+  isPinned        Boolean       @default(false)
+  pinnedAt        DateTime?
   metaTitle       String?       @db.VarChar(255)
   metaDescription String?       @db.Text
   createdAt       DateTime      @default(now())
@@ -203,6 +219,7 @@ model Plan {
 
   @@index([group, sortOrder])
   @@index([status, categoryKey])
+  @@index([isPinned, pinnedAt])
   @@map("plans")
 }
 

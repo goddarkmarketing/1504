@@ -32,6 +32,7 @@ export const config = {
     "/content/:path*",
     "/media/:path*",
     "/articles/:path*",
+    "/news/:path*",
     "/menus/:path*",
     "/contacts/:path*",
     "/users/:path*",

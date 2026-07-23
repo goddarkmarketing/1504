@@ -1,0 +1,33 @@
+-- CreateTable
+CREATE TABLE `plans` (
+    `id` VARCHAR(191) NOT NULL,
+    `slug` VARCHAR(191) NOT NULL,
+    `title` VARCHAR(191) NOT NULL,
+    `excerpt` TEXT NULL,
+    `group` ENUM('LIFE', 'NONLIFE') NOT NULL DEFAULT 'LIFE',
+    `categoryKey` VARCHAR(191) NOT NULL,
+    `tagLabel` VARCHAR(191) NULL,
+    `tagColor` VARCHAR(32) NULL,
+    `pageUrl` VARCHAR(191) NOT NULL,
+    `imageUrl` TEXT NULL,
+    `coverMediaId` VARCHAR(191) NULL,
+    `consultType` VARCHAR(191) NULL,
+    `overviewBody` LONGTEXT NULL,
+    `stats` JSON NULL,
+    `highlights` JSON NULL,
+    `planInfo` JSON NULL,
+    `suitable` JSON NULL,
+    `faq` JSON NULL,
+    `status` ENUM('DRAFT', 'PUBLISHED', 'HIDDEN') NOT NULL DEFAULT 'DRAFT',
+    `sortOrder` INTEGER NOT NULL DEFAULT 0,
+    `isVisible` BOOLEAN NOT NULL DEFAULT true,
+    `metaTitle` VARCHAR(255) NULL,
+    `metaDescription` TEXT NULL,
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updatedAt` DATETIME(3) NOT NULL,
+
+    UNIQUE INDEX `plans_slug_key`(`slug`),
+    INDEX `plans_group_sortOrder_idx`(`group`, `sortOrder`),
+    INDEX `plans_status_categoryKey_idx`(`status`, `categoryKey`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;

@@ -1,8 +1,9 @@
-import { readdir, stat } from "fs/promises";
+import { mkdir, readdir, stat } from "fs/promises";
 import path from "path";
 import { PrismaClient, MediaType } from "@prisma/client";
 
 const ASSETS_DIR = path.resolve(process.cwd(), "..", "assets", "images");
+const UPLOAD_DIR = path.resolve(process.cwd(), "public", "uploads");
 
 const MIME: Record<string, string> = {
   ".jpg": "image/jpeg",
@@ -12,41 +13,77 @@ const MIME: Record<string, string> = {
   ".gif": "image/gif",
 };
 
+/** Prefer these site images (skip huge unused files). */
+const PRIORITY = [
+  "logo.jpg",
+  "logo-fin.png",
+  "logo-srikrung.png",
+  "agent-avatar.png",
+  "agent-profile.png",
+  "hero-family.png",
+  "plan-life.png",
+  "plan-health.png",
+  "plan-ci.png",
+  "plan-saving.png",
+  "article-gym.png",
+  "article-elderly-care.png",
+  "article-rehab.png",
+  "article-jogging.png",
+  "article-car.png",
+  "article-retire.png",
+  "online-buy-bg.png",
+  "career-pinned-banner.png",
+  "hero-services.png",
+  "hero-articles.png",
+  "hero-contact.png",
+  "hero-reviews.png",
+  "hero-family1.png",
+  "hero-bg.png",
+];
+
 const SKIP = new Set(["4546546.png"]);
 
 export type MediaMap = Record<string, { id: string; url: string }>;
 
 /**
- * Register frontend assets/images in Media library without copying files.
+ * Register frontend assets in Media library without duplicating disk.
  * URLs point at /api/site-assets/:name (served from ../assets/images).
  */
 export async function seedMedia(
   prisma: PrismaClient,
   adminId: string
 ): Promise<MediaMap> {
+  await mkdir(UPLOAD_DIR, { recursive: true });
+
   let files: string[] = [];
   try {
-    files = (await readdir(ASSETS_DIR)).filter((f) => {
-      if (SKIP.has(f)) return false;
-      return !!MIME[path.extname(f).toLowerCase()];
-    });
+    files = (await readdir(ASSETS_DIR)).filter((f) => MIME[path.extname(f).toLowerCase()]);
   } catch {
     console.warn("seed-media: assets/images not found at", ASSETS_DIR);
     return {};
   }
 
+  const ordered = [
+    ...PRIORITY.filter((f) => files.includes(f)),
+    ...files.filter((f) => !PRIORITY.includes(f) && !SKIP.has(f)),
+  ];
+
   const map: MediaMap = {};
 
-  for (const originalName of files) {
+  for (const originalName of ordered) {
+    if (SKIP.has(originalName)) continue;
     const ext = path.extname(originalName).toLowerCase();
     const mime = MIME[ext];
     if (!mime) continue;
 
     const filename = `site-${originalName}`;
+    // Served by cms/app/api/site-assets/[name]/route.ts — no file copy needed
     const url = `/api/site-assets/${encodeURIComponent(originalName)}`;
-    let size = 0;
+    const src = path.join(ASSETS_DIR, originalName);
+
+    let info;
     try {
-      size = (await stat(path.join(ASSETS_DIR, originalName))).size;
+      info = await stat(src);
     } catch {
       continue;
     }
@@ -62,7 +99,7 @@ export async function seedMedia(
             filename,
             originalName,
             mimeType: mime,
-            size,
+            size: info.size,
             url,
             type: MediaType.IMAGE,
             alt: originalName.replace(/\.[^.]+$/, "").replace(/[-_]/g, " "),
@@ -73,7 +110,7 @@ export async function seedMedia(
             filename,
             originalName,
             mimeType: mime,
-            size,
+            size: info.size,
             url,
             type: MediaType.IMAGE,
             alt: originalName.replace(/\.[^.]+$/, "").replace(/[-_]/g, " "),

@@ -1,7 +1,9 @@
-import { PrismaClient, Role, PublishStatus, MenuLocation } from "@prisma/client";
+import { PrismaClient, Role, PublishStatus } from "@prisma/client";
 import bcrypt from "bcryptjs";
 import { seedMedia } from "./seed-media";
 import { seedHomePage } from "./seed-home";
+import { seedSitePages } from "./seed-pages";
+import { seedMenusAndBanners } from "./seed-menus-banners";
 
 const prisma = new PrismaClient();
 
@@ -21,17 +23,8 @@ async function main() {
 
   const media = await seedMedia(prisma, admin.id);
   const home = await seedHomePage(prisma, admin.id, media);
-
-  await prisma.menuItem.createMany({
-    data: [
-      { label: "หน้าแรก", url: "/", sortOrder: 0, location: MenuLocation.HEADER },
-      { label: "บริการ", url: "/services.html", sortOrder: 1, location: MenuLocation.HEADER },
-      { label: "บทความ", url: "/articles.html", sortOrder: 2, location: MenuLocation.HEADER },
-      { label: "รีวิว", url: "/reviews.html", sortOrder: 3, location: MenuLocation.HEADER },
-      { label: "ติดต่อ", url: "/contact.html", sortOrder: 4, location: MenuLocation.HEADER },
-    ],
-    skipDuplicates: true,
-  });
+  await seedSitePages(prisma, admin.id, media);
+  await seedMenusAndBanners(prisma, media);
 
   const contacts = [
     { key: "phone", label: "โทรศัพท์", value: "088-150-9596", isPublic: true },
@@ -58,6 +51,34 @@ async function main() {
     { key: "line_url", value: "https://line.me/ti/p/@377oddcr" },
     { key: "facebook_url", value: "https://www.facebook.com/thailifepage" },
     { key: "footer_text", value: "KAE Wealth & Insurance Center" },
+    {
+      key: "footer_agent",
+      value: {
+        title: "ติดต่อตัวแทน",
+        name: "กมลวรรณ นันทเสน",
+        role: "ตัวแทนประกันชีวิต",
+        company: "ไทยประกันชีวิต จำกัด (มหาชน)",
+        phone: "088-150-9596",
+        license: "6501048470",
+        socials: [
+          {
+            id: "social-fb",
+            icon: "facebook",
+            url: "https://www.facebook.com/thailifepage",
+          },
+          {
+            id: "social-line",
+            icon: "line",
+            url: "https://line.me/ti/p/@377oddcr",
+          },
+          {
+            id: "social-email",
+            icon: "email",
+            url: "kae.wealth@gmail.com",
+          },
+        ],
+      },
+    },
   ];
 
   for (const setting of settings) {
@@ -78,10 +99,24 @@ async function main() {
   for (const category of categories) {
     const row = await prisma.category.upsert({
       where: { slug: category.slug },
-      update: { name: category.name },
+      update: { name: category.name, type: "ARTICLE" },
       create: { ...category, type: "ARTICLE" },
     });
     categoryIds[category.slug] = row.id;
+  }
+
+  const newsCategories = [
+    { name: "กิจกรรม", slug: "news-events" },
+    { name: "ข่าวสาร", slug: "news-updates" },
+    { name: "รางวัล", slug: "news-awards" },
+    { name: "แนะนำอาชีพ", slug: "news-career" },
+  ];
+  for (const category of newsCategories) {
+    await prisma.category.upsert({
+      where: { slug: category.slug },
+      update: { name: category.name, type: "NEWS" },
+      create: { ...category, type: "NEWS" },
+    });
   }
 
   const { seedPlans } = await import("./seed-plans");
@@ -163,6 +198,7 @@ async function main() {
         title: article.title,
         excerpt: article.excerpt,
         body: article.body,
+        kind: "ARTICLE",
         status: PublishStatus.PUBLISHED,
         publishedAt: new Date(),
         categoryId: categoryIds[article.categorySlug],
@@ -174,6 +210,7 @@ async function main() {
         title: article.title,
         excerpt: article.excerpt,
         body: article.body,
+        kind: "ARTICLE",
         status: PublishStatus.PUBLISHED,
         publishedAt: new Date(),
         categoryId: categoryIds[article.categorySlug],

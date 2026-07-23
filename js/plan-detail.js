@@ -36,6 +36,14 @@
 
   async function resolvePlan() {
     if (!window.CmsApi || !window.CMS_ENABLED) return null;
+
+    var params = new URLSearchParams(location.search);
+    var slugParam = params.get('slug') || params.get('id');
+    if (slugParam) {
+      var byQuery = await CmsApi.getPlan(slugParam);
+      if (byQuery && byQuery.slug) return byQuery;
+    }
+
     var file = fileName();
     var slug = slugFromFile(file);
 
@@ -94,8 +102,12 @@
   function applyStats(plan) {
     var wrap = document.querySelector('.plan-stats');
     if (!wrap) return;
+    if (!Array.isArray(plan.stats)) return;
     var stats = asArray(plan.stats);
-    if (!stats.length) return;
+    if (!stats.length) {
+      wrap.innerHTML = '';
+      return;
+    }
     wrap.innerHTML = stats
       .map(function (s) {
         return (
@@ -115,8 +127,12 @@
   function applyHighlights(plan) {
     var grid = document.querySelector('.plan-highlights-grid');
     if (!grid) return;
+    if (!Array.isArray(plan.highlights)) return;
     var items = asArray(plan.highlights);
-    if (!items.length) return;
+    if (!items.length) {
+      grid.innerHTML = '';
+      return;
+    }
     grid.innerHTML = items
       .map(function (h) {
         var icon = escapeHtml(h.icon || 'shield-check');
@@ -140,8 +156,12 @@
   function applyPlanInfo(plan) {
     var tbody = document.querySelector('.plan-info-table tbody');
     if (!tbody) return;
+    if (!Array.isArray(plan.planInfo)) return;
     var rows = asArray(plan.planInfo);
-    if (!rows.length) return;
+    if (!rows.length) {
+      tbody.innerHTML = '';
+      return;
+    }
     tbody.innerHTML = rows
       .map(function (r) {
         return (
@@ -158,8 +178,12 @@
   function applySuitable(plan) {
     var list = document.querySelector('.plan-suitable-list');
     if (!list) return;
+    if (!Array.isArray(plan.suitable)) return;
     var items = asArray(plan.suitable);
-    if (!items.length) return;
+    if (!items.length) {
+      list.innerHTML = '';
+      return;
+    }
     list.innerHTML = items
       .map(function (item) {
         var title = '';
@@ -186,8 +210,12 @@
   function applyFaq(plan) {
     var list = document.querySelector('.plan-faq-list');
     if (!list) return;
+    if (!Array.isArray(plan.faq)) return;
     var items = asArray(plan.faq);
-    if (!items.length) return;
+    if (!items.length) {
+      list.innerHTML = '';
+      return;
+    }
     list.innerHTML = items
       .map(function (f) {
         return (
@@ -203,33 +231,66 @@
       .join('');
   }
 
-  function applyOverview(plan) {
-    if (!plan.overviewBody) return;
-    var hero = document.querySelector('.plan-hero-info');
-    if (!hero) return;
-    var existing = hero.querySelector('.plan-overview-extra');
-    if (existing) existing.remove();
-    var p = document.createElement('p');
-    p.className = 'plan-hero-desc plan-overview-extra';
-    p.style.marginTop = '0.75rem';
-    p.textContent = plan.overviewBody;
-    var actions = hero.querySelector('.plan-hero-actions');
-    if (actions) hero.insertBefore(p, actions);
-    else hero.appendChild(p);
+  function applyCta(plan) {
+    var root = document.querySelector('.plan-cta-inner');
+    if (!root) return;
+    var cta = plan.cta && typeof plan.cta === 'object' ? plan.cta : null;
+    if (!cta) return;
+
+    var titleEl = root.querySelector('h3');
+    var bodyEl = root.querySelector('p');
+    var primary = root.querySelector('.btn-accent');
+    var line = root.querySelector('a.btn-line');
+
+    if (titleEl && cta.title) titleEl.textContent = cta.title;
+    if (bodyEl && cta.body) bodyEl.textContent = cta.body;
+    if (primary && cta.primaryLabel) primary.textContent = cta.primaryLabel;
+    if (line) {
+      if (cta.lineUrl) {
+        line.setAttribute('href', cta.lineUrl);
+        line.setAttribute('target', '_blank');
+        line.setAttribute('rel', 'noopener');
+      }
+      if (cta.lineLabel) {
+        var svg = line.querySelector('svg');
+        line.textContent = '';
+        if (svg) line.appendChild(svg);
+        line.appendChild(document.createTextNode(' ' + cta.lineLabel));
+      }
+    }
   }
 
-  document.addEventListener('DOMContentLoaded', async function () {
-    var plan = await resolvePlan();
-    if (!plan) return;
 
+  var livePreviewActive = false;
+
+  function applyPlan(plan) {
     applyHero(plan);
     applyStats(plan);
     applyHighlights(plan);
     applyPlanInfo(plan);
     applySuitable(plan);
     applyFaq(plan);
-    applyOverview(plan);
+    applyCta(plan);
+    if (typeof lucide !== 'undefined') {
+      try { lucide.createIcons(); } catch (e) {}
+    }
+  }
 
-    if (typeof lucide !== 'undefined') lucide.createIcons();
+  document.addEventListener('DOMContentLoaded', async function () {
+    var plan = await resolvePlan();
+    if (!plan) return;
+    // In CMS preview, wait briefly so parent can push the live draft first
+    if (location.search.indexOf('cms_preview=1') !== -1) {
+      await new Promise(function (r) { setTimeout(r, 150); });
+      if (livePreviewActive) return;
+    }
+    applyPlan(plan);
+  });
+
+  window.addEventListener('message', function (event) {
+    if (event.data && event.data.type === 'CMS_PREVIEW_PLAN' && event.data.plan) {
+      livePreviewActive = true;
+      applyPlan(event.data.plan);
+    }
   });
 })();

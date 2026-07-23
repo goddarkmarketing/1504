@@ -24,9 +24,12 @@ const updateSchema = z.object({
   planInfo: z.any().optional().nullable(),
   suitable: z.any().optional().nullable(),
   faq: z.any().optional().nullable(),
+  cta: z.any().optional().nullable(),
   status: z.nativeEnum(PublishStatus).optional(),
   sortOrder: z.number().int().optional(),
   isVisible: z.boolean().optional(),
+  isPinned: z.boolean().optional(),
+  pinnedAt: z.string().datetime().optional().nullable(),
   metaTitle: z.string().optional().nullable(),
   metaDescription: z.string().optional().nullable(),
 });
@@ -47,38 +50,60 @@ export async function PATCH(req: Request, ctx: Ctx) {
   if ("error" in auth) return auth.error;
   const { id } = await ctx.params;
 
-  const parsed = updateSchema.safeParse(await req.json());
-  if (!parsed.success) {
-    return NextResponse.json({ error: "ข้อมูลไม่ถูกต้อง" }, { status: 400 });
+  try {
+    const parsed = updateSchema.safeParse(await req.json());
+    if (!parsed.success) {
+      return NextResponse.json({ error: "ข้อมูลไม่ถูกต้อง" }, { status: 400 });
+    }
+
+    const existing = await prisma.plan.findUnique({ where: { id } });
+    if (!existing) return NextResponse.json({ error: "ไม่พบแผนประกัน" }, { status: 404 });
+
+    let slug = existing.slug;
+    if (parsed.data.slug) {
+      slug = slugify(parsed.data.slug);
+      if (!slug) return NextResponse.json({ error: "slug ไม่ถูกต้อง" }, { status: 400 });
+      const clash = await prisma.plan.findFirst({ where: { slug, NOT: { id } } });
+      if (clash) return NextResponse.json({ error: "slug นี้ถูกใช้แล้ว" }, { status: 409 });
+    }
+
+    const { isPinned, pinnedAt, slug: _slug, ...rest } = parsed.data;
+    let nextPinned = existing.isPinned;
+    let nextPinnedAt = existing.pinnedAt;
+    if (typeof isPinned === "boolean") {
+      nextPinned = isPinned;
+      if (isPinned) {
+        nextPinnedAt = pinnedAt ? new Date(pinnedAt) : existing.pinnedAt || new Date();
+      } else {
+        nextPinnedAt = null;
+      }
+    }
+
+    const plan = await prisma.plan.update({
+      where: { id },
+      data: {
+        ...rest,
+        slug,
+        isPinned: nextPinned,
+        pinnedAt: nextPinnedAt,
+      },
+    });
+
+    await logActivity({
+      userId: auth.session.user.id,
+      action: "UPDATE",
+      entityType: "Plan",
+      entityId: plan.id,
+    });
+
+    return NextResponse.json(plan);
+  } catch (err) {
+    console.error("[PATCH /api/admin/plans]", err);
+    return NextResponse.json(
+      { error: err instanceof Error ? err.message : "บันทึกไม่สำเร็จ" },
+      { status: 500 }
+    );
   }
-
-  const existing = await prisma.plan.findUnique({ where: { id } });
-  if (!existing) return NextResponse.json({ error: "ไม่พบแผนประกัน" }, { status: 404 });
-
-  let slug = existing.slug;
-  if (parsed.data.slug) {
-    slug = slugify(parsed.data.slug);
-    if (!slug) return NextResponse.json({ error: "slug ไม่ถูกต้อง" }, { status: 400 });
-    const clash = await prisma.plan.findFirst({ where: { slug, NOT: { id } } });
-    if (clash) return NextResponse.json({ error: "slug นี้ถูกใช้แล้ว" }, { status: 409 });
-  }
-
-  const plan = await prisma.plan.update({
-    where: { id },
-    data: {
-      ...parsed.data,
-      slug,
-    },
-  });
-
-  await logActivity({
-    userId: auth.session.user.id,
-    action: "UPDATE",
-    entityType: "Plan",
-    entityId: plan.id,
-  });
-
-  return NextResponse.json(plan);
 }
 
 export async function DELETE(_req: Request, ctx: Ctx) {

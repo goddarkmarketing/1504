@@ -66,16 +66,6 @@ export function DraggableItem({
 
   return (
     <div
-      draggable
-      onDragStart={(e) => {
-        e.dataTransfer.setData("text/plain", id);
-        e.dataTransfer.effectAllowed = "move";
-        setDragging(true);
-      }}
-      onDragEnd={() => {
-        setDragging(false);
-        setOver(false);
-      }}
       onDragOver={(e) => {
         e.preventDefault();
         setOver(true);
@@ -89,16 +79,26 @@ export function DraggableItem({
       }}
       className={cn(
         "rounded-lg border border-slate-200 bg-slate-50/70 transition-colors",
-        variant === "inline" ? "flex items-center gap-2 px-2 py-2" : "p-3",
+        variant === "inline" ? "flex items-start gap-2 px-2 py-2" : "p-3",
         dragging && "opacity-60",
         over && "border-navy ring-2 ring-navy/20",
         className
       )}
     >
       <div
+        draggable
+        onDragStart={(e) => {
+          e.dataTransfer.setData("text/plain", id);
+          e.dataTransfer.effectAllowed = "move";
+          setDragging(true);
+        }}
+        onDragEnd={() => {
+          setDragging(false);
+          setOver(false);
+        }}
         className={cn(
-          "flex shrink-0 cursor-grab items-center text-slate-400 active:cursor-grabbing",
-          variant === "stack" && "mb-3 w-full justify-between gap-2"
+          "mt-2 flex shrink-0 cursor-grab items-center text-slate-400 active:cursor-grabbing",
+          variant === "stack" && "mb-3 mt-0 w-full justify-between gap-2"
         )}
         title="ลากเพื่อเรียงลำดับ"
       >
@@ -120,7 +120,7 @@ export function DraggableItem({
           type="button"
           size="icon"
           variant="ghost"
-          className="shrink-0"
+          className="mt-2 shrink-0"
           onClick={onRemove}
           aria-label="ลบ"
         >

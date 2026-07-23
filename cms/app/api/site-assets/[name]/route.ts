@@ -33,6 +33,7 @@ export async function GET(_req: NextRequest, ctx: Ctx) {
       headers: {
         "Content-Type": mime,
         "Cache-Control": "public, max-age=86400",
+        "Access-Control-Allow-Origin": "*",
       },
     });
   } catch {
