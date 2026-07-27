@@ -66,7 +66,7 @@ function buildSelector(el: Element) {
       const cls = Array.from(cur.classList).slice(0, 2).join(".");
       if (cls) part += `.${cls}`;
     }
-    const parent = cur.parentElement;
+    const parent: Element | null = cur.parentElement;
     if (parent) {
       const siblings = Array.from(parent.children).filter(
         (c) => c.tagName === cur!.tagName

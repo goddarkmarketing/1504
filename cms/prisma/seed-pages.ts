@@ -55,7 +55,7 @@ async function upsertPageWithSections(
         title: section.title ?? null,
         subtitle: section.subtitle ?? null,
         body: section.body ?? null,
-        settings: section.settings ?? undefined,
+        settings: (section.settings ?? undefined) as never,
         sortOrder: section.sortOrder,
         isVisible: true,
         updatedById: adminId,

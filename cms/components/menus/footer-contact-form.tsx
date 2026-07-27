@@ -45,7 +45,7 @@ export function FooterContactForm({
     if (!win || !iframeReady) return;
 
     function pushPreview() {
-      win.postMessage(
+      win!.postMessage(
         { type: "CMS_PREVIEW_FOOTER_CONTACT", agent: formRef.current },
         "*"
       );

@@ -88,8 +88,8 @@ function FooterMenuAutoOpen({
 
     function focusFooterOnly() {
       // menu-sync ซ่อนส่วนอื่นเมื่อมี cms_focus=footer — เลื่อนกลับขึ้นบน
-      win.scrollTo(0, 0);
-      doc.documentElement.setAttribute("data-cms-footer-only", "1");
+      win!.scrollTo(0, 0);
+      doc!.documentElement.setAttribute("data-cms-footer-only", "1");
     }
 
     focusFooterOnly();
