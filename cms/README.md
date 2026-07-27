@@ -19,21 +19,35 @@ npm run dev
 
 ## ติดตั้งบนโฮสติ้ง (แนะนำ — ผ่านหน้าเว็บ)
 
-1. สร้าง Database + User ใน Plesk (ห้ามใช้ root)
-2. Deploy / อัปโค้ด แล้ว Start แอป Node.js (โฟลเดอร์ `cms`)
-3. เปิดลิงก์ติดตั้ง:
+> สำคัญ: เว็บหลัก `kaewealthcenter.com` เป็นไฟล์ HTML สแตติก  
+> หน้า `/install` อยู่ในแอป CMS (Next.js) ต้องรันด้วย **Node.js**  
+> แนะนำสร้าง subdomain เช่น `cms.kaewealthcenter.com` แล้วชี้ไปโฟลเดอร์ `cms`
+
+### ตั้งค่าใน Plesk
+
+1. สร้าง subdomain เช่น `cms.kaewealthcenter.com`
+2. Document root ของ subdomain ชี้ไปที่โฟลเดอร์ที่ deploy แล้วมี `cms` อยู่ข้างใน  
+   หรือตั้ง **Application Root** ของ Node.js เป็น `.../httpdocs/cms`
+3. เปิด **Node.js** บน subdomain นั้น:
+   - Application Root → `httpdocs/cms` (หรือ path จริงของโฟลเดอร์ cms)
+   - Document Root → `httpdocs/cms/.next/static` (หลัง build)
+   - Application Startup File → `start.js`
+   - Mode → production
+4. กด **NPM install** แล้ว **Run script → build**
+5. สร้าง Database + User ใน Plesk (ห้ามใช้ root)
+6. Enable / Restart Node.js
+7. เปิดลิงก์ติดตั้งบน **โดเมนของ CMS** (ไม่ใช่เว็บหลัก):
 
 ```
-https://โดเมนของคุณ/install
+https://cms.kaewealthcenter.com/install
 ```
 
-ตัวอย่าง: `https://kaewealthcenter.com/install`
+8. กรอกค่า DB จาก Plesk + ตั้งรหัสแอดมิน → กด **ติดตั้งระบบ**
+9. Restart แอป Node.js อีกครั้ง
+10. เข้า `/login` ด้วยอีเมล/รหัสที่ตั้งไว้
 
-4. กรอกค่า DB จาก Plesk + ตั้งรหัสแอดมิน → กด **ติดตั้งระบบ**
-5. Restart แอป Node.js ใน Plesk หนึ่งครั้ง
-6. เข้า `/login` ด้วยอีเมล/รหัสที่ตั้งไว้
-
-> หลังติดตั้งสำเร็จ ระบบจะสร้างไฟล์ `.env` และ `.installed` ให้อัตโนมัติ
+> หลังติดตั้งสำเร็จ ระบบจะสร้างไฟล์ `.env` และ `.installed` ให้อัตโนมัติ  
+> อย่าเปิด `https://kaewealthcenter.com/install` — จะได้ 404 เพราะโดเมนหลักไม่รัน Next.js
 
 ## ติดตั้งด้วยคำสั่ง (ทางเลือก)
 
