@@ -51,10 +51,28 @@ async function ensureDatabaseExists(databaseUrl: string) {
         `Database name "${dbName}" is invalid. Use letters, numbers, underscore only.`
       );
     }
-    await prisma.$executeRawUnsafe(
-      `CREATE DATABASE IF NOT EXISTS \`${dbName}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`
-    );
-    console.log(`[setup] Database ready: ${dbName}`);
+    try {
+      await prisma.$executeRawUnsafe(
+        `CREATE DATABASE IF NOT EXISTS \`${dbName}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`
+      );
+      console.log(`[setup] Database ready: ${dbName}`);
+    } catch (e) {
+      // On some shared hosting setups, the DB user does not have permission to access the `mysql` schema.
+      // In that case we assume the database already exists (Plesk usually pre-creates it).
+      const msg = e instanceof Error ? e.message : String(e);
+      const lower = msg.toLowerCase();
+      if (
+        lower.includes("denied") ||
+        lower.includes("access denied") ||
+        lower.includes("permission")
+      ) {
+        console.warn(
+          `[setup] Skip CREATE DATABASE (insufficient MySQL privileges). Assuming DB already exists: ${dbName}`
+        );
+      } else {
+        throw e;
+      }
+    }
   } finally {
     await prisma.$disconnect();
   }
