@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initSidebarFilters();
   initMegaMenu();
   initConsultModal();
+  if (typeof hydrateCmsForms === 'function') hydrateCmsForms();
   if (typeof trackPlanPageView === 'function') trackPlanPageView();
   if (typeof trackContentPageView === 'function') trackContentPageView();
   if (typeof initArticleShare === 'function') initArticleShare();

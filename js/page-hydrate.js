@@ -437,6 +437,15 @@
 
     await Promise.all([hydrateRecommendedPlanCards(), hydrateHomeArticleCards()]);
 
+    if (typeof lucide !== 'undefined') {
+      try {
+        lucide.createIcons();
+      } catch (e) {}
+    }
+    if (typeof window.initProductCards === 'function') {
+      await window.initProductCards();
+    }
+
     tagSection(document.querySelector('.hero-split'), findByType(sections, 'HERO'));
     tagSection(document.querySelector('.intro-split-section'), findByType(sections, 'ABOUT'));
     tagSection(document.querySelector('.services-feature-section'), findByType(sections, 'SERVICE'));

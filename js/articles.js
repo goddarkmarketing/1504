@@ -4,6 +4,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   initNewsletterForm();
   initArticleFilters();
   initArticleSearch();
+  if (typeof window.initProductCards === 'function') {
+    await window.initProductCards();
+  }
 });
 
 async function hydrateArticlesFromCms() {
@@ -55,9 +58,8 @@ function renderFeaturedFromCms(articles) {
       <div class="card-body">
         <h3>${escapeHtml(a.title)}</h3>
         <p>${escapeHtml(a.excerpt)}</p>
-        <span class="btn-read">อ่านต่อ <i data-lucide="arrow-right"></i></span>
         <div class="card-meta">
-          <span class="card-views"><i data-lucide="eye"></i> <span data-view-count="article-${escapeAttr(a.slug)}">-</span></span>
+          <span class="btn-read">อ่านต่อ <i data-lucide="arrow-right"></i></span>
         </div>
       </div>
     </a>`

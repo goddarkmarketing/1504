@@ -180,6 +180,9 @@
     getSettings: function () {
       return cmsFetch('/api/public/settings');
     },
+    getForms: function () {
+      return cmsFetch('/api/public/forms');
+    },
     getPlans: function (params) {
       var q = new URLSearchParams(params || {}).toString();
       return cmsFetch('/api/public/plans' + (q ? '?' + q : ''));

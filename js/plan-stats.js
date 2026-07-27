@@ -271,6 +271,7 @@
       article.className = card.className;
       if (card.dataset.category) article.dataset.category = card.dataset.category;
       article.dataset.planId = planId;
+      article.dataset.statsReady = '1';
 
       const main = document.createElement('a');
       main.href = href;
@@ -303,30 +304,24 @@
       card.replaceWith(article);
     });
 
-    document.addEventListener('click', (e) => {
-      if (e.target.closest('.card-share')) return;
-      document.querySelectorAll('.card-share-menu').forEach((m) => { m.hidden = true; });
-      document.querySelectorAll('.card-share-btn').forEach((b) => b.setAttribute('aria-expanded', 'false'));
-    });
+    if (!window.__kaeShareMenuBound) {
+      window.__kaeShareMenuBound = true;
+      document.addEventListener('click', (e) => {
+        if (e.target.closest('.card-share')) return;
+        document.querySelectorAll('.card-share-menu').forEach((m) => { m.hidden = true; });
+        document.querySelectorAll('.card-share-btn').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+      });
+    }
   }
 
-  function enhanceListCards() {
-    const cards = document.querySelectorAll(
-      'a.featured-card[href*="article-detail"], a.article-card[href*="article-detail"], a.featured-card[href*="reviews-detail"], a.article-card[href*="reviews-detail"]'
-    );
+  function injectStatsIntoMeta(target, id) {
+    if (!target) return;
 
-    cards.forEach((card) => {
-      if (card.dataset.statsReady) return;
-      card.dataset.statsReady = '1';
+    // ลบปุ่มแชร์ที่ซ้ำ (เหลือแค่ยอดวิว/ยอดแชร์)
+    target.querySelectorAll('.card-share').forEach((el) => el.remove());
 
-      const href = card.getAttribute('href') || '#';
-      const id = statsIdFromHref(href);
-      const title = card.querySelector('h3')?.textContent?.trim() || document.title;
-      const shareUrl = publicShareUrl(href);
-      const target = card.querySelector('.card-meta') || card.querySelector('.article-card-footer');
-      if (!target || target.querySelector('[data-stats-id]')) return;
-
-      const viewEl = target.querySelector('.card-views, .article-views');
+    if (!target.querySelector('[data-stats-id]')) {
+      const viewEl = target.querySelector('.card-views, .article-views, .articles-card-views');
       const isDate =
         viewEl &&
         (viewEl.querySelector('[data-lucide="calendar"]') ||
@@ -334,18 +329,128 @@
 
       if (viewEl && !isDate) {
         viewEl.outerHTML = statsPairHtml(id);
-      } else if (viewEl && isDate) {
-        viewEl.insertAdjacentHTML('afterend', statsPairHtml(id));
       } else {
-        const dateEl = target.querySelector('.article-date');
-        if (dateEl) dateEl.insertAdjacentHTML('afterend', statsPairHtml(id));
-        else target.insertAdjacentHTML('afterbegin', statsPairHtml(id));
+        // ใส่วิว/แชร์ท้ายแถว (ชิดขวา) — คงวันที่/ปุ่มอ่านต่อไว้ทางซ้าย
+        target.insertAdjacentHTML('beforeend', statsPairHtml(id));
+      }
+    } else if (!target.querySelector('[data-share-count]')) {
+      const pair = target.querySelector('[data-stats-id]');
+      if (pair && !pair.querySelector('.stat-shares')) {
+        pair.insertAdjacentHTML(
+          'beforeend',
+          `<span class="stat-item stat-shares" title="ยอดแชร์">${SHARE_SVG}<span class="share-num" data-share-count="${id}">-</span><span class="share-label">แชร์</span></span>`
+        );
+      }
+    }
+  }
+
+  function uniqueCardStatsId(href, title, card) {
+    let id = statsIdFromHref(href);
+    const generic = /^(articles|reviews|services|index|page)$/i.test(id);
+    if (generic) {
+      const slug = String(title || 'item')
+        .trim()
+        .toLowerCase()
+        .replace(/[^\w\u0E00-\u0E7F]+/g, '-')
+        .replace(/^-+|-+$/g, '')
+        .slice(0, 48);
+      id = `${id}-${slug || 'card'}`;
+    }
+    card.setAttribute('data-stats-id', id);
+    return id;
+  }
+
+  function cardNeedsStatsEnhance(card, id) {
+    if (card.dataset.statsReady !== '1') return true;
+    const pair = card.querySelector('[data-stats-id]');
+    if (!pair || pair.getAttribute('data-stats-id') !== id) return true;
+    if (!card.querySelector('[data-share-count]')) return true;
+    if (card.querySelector('.card-share')) return true;
+    const body = card.querySelector('.card-body, .article-card-body');
+    if (body && Array.from(body.children).some((el) => el.classList && el.classList.contains('btn-read'))) {
+      return true; // ปุ่มยังอยู่นอกแถว meta — ต้องย้ายเข้าไป
+    }
+    return false;
+  }
+
+  function clearInjectedStats(target) {
+    if (!target) return;
+    target.querySelectorAll('[data-stats-id], .card-share').forEach((el) => el.remove());
+  }
+
+  function ensureBtnInMetaRow(card, target) {
+    if (!card || !target) return;
+    const body = card.querySelector('.card-body, .article-card-body, .articles-card-body');
+    if (!body) return;
+    const btn = Array.from(body.children).find((el) => el.classList && el.classList.contains('btn-read'));
+    if (btn && !target.contains(btn)) {
+      target.insertAdjacentElement('afterbegin', btn);
+    }
+  }
+
+  function enhanceListCards() {
+    const cards = document.querySelectorAll(
+      [
+        'a.featured-card[href*="article-detail"]',
+        'a.article-card[href*="article-detail"]',
+        'a.featured-card[href*="reviews-detail"]',
+        'a.article-card[href*="reviews-detail"]',
+        'a.articles-card',
+      ].join(', ')
+    );
+
+    cards.forEach((card) => {
+      const href = card.getAttribute('href') || '#';
+      const title = card.querySelector('h3')?.textContent?.trim() || document.title;
+      const id = uniqueCardStatsId(href, title, card);
+      if (!cardNeedsStatsEnhance(card, id)) return;
+      card.dataset.statsReady = '1';
+
+      let target =
+        card.querySelector('.card-meta') ||
+        card.querySelector('.article-card-footer') ||
+        card.querySelector('.articles-card-meta');
+
+      if (!target && card.classList.contains('articles-card')) {
+        const body = card.querySelector('.articles-card-body');
+        if (body) {
+          target = document.createElement('div');
+          target.className = 'articles-card-meta';
+          const dateEl = body.querySelector('.articles-card-date');
+          if (dateEl) {
+            target.appendChild(dateEl);
+          }
+          body.appendChild(target);
+        }
       }
 
-      if (!target.querySelector('.card-share')) {
-        target.insertAdjacentHTML('beforeend', shareMenuHtml());
-        bindShareMenu(target, shareUrl, title, id);
+      ensureBtnInMetaRow(card, target);
+      clearInjectedStats(target);
+      injectStatsIntoMeta(target, id);
+    });
+  }
+
+  function enhanceRecommendedPlanCards() {
+    document.querySelectorAll('a.recommended-plan-card').forEach((card) => {
+      const href = card.getAttribute('href') || '#';
+      const id = statsIdFromHref(href);
+      const title = card.querySelector('h3')?.textContent?.trim() || document.title;
+      if (!cardNeedsStatsEnhance(card, id)) return;
+      card.dataset.statsReady = '1';
+      card.setAttribute('data-stats-id', id);
+
+      const body = card.querySelector('.recommended-plan-body');
+      if (!body) return;
+
+      let meta = body.querySelector('.recommended-plan-meta');
+      if (!meta) {
+        meta = document.createElement('div');
+        meta.className = 'recommended-plan-meta';
+        body.appendChild(meta);
       }
+
+      clearInjectedStats(meta);
+      injectStatsIntoMeta(meta, id);
     });
   }
 
@@ -455,6 +560,7 @@
   async function initAllContentStats() {
     enhanceProductCards();
     enhanceListCards();
+    enhanceRecommendedPlanCards();
     const ids = [...document.querySelectorAll('[data-view-count], [data-share-count], [data-stats-id]')]
       .map((el) => el.dataset.viewCount || el.dataset.shareCount || el.dataset.statsId)
       .filter(Boolean);

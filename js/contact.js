@@ -1,5 +1,8 @@
 document.addEventListener('DOMContentLoaded', async () => {
   await hydrateContactsFromCms();
+  if (typeof window.hydrateCmsForms === 'function') {
+    await window.hydrateCmsForms();
+  }
 
   const form = document.getElementById('contactForm');
   if (!form) return;

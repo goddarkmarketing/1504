@@ -1,6 +1,9 @@
 document.addEventListener('DOMContentLoaded', async () => {
   await hydratePlansFromCms();
   if (typeof lucide !== 'undefined') lucide.createIcons();
+  if (typeof window.initProductCards === 'function') {
+    await window.initProductCards();
+  }
 });
 
 async function hydratePlansFromCms() {

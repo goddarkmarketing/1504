@@ -135,4 +135,8 @@ function initConsultModal() {
     if (success) success.classList.add('show');
     if (typeof lucide !== 'undefined') lucide.createIcons();
   });
+
+  if (typeof window.hydrateCmsForms === 'function') {
+    window.hydrateCmsForms();
+  }
 }

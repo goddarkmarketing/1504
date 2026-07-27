@@ -2,6 +2,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   await hydrateNewsFromCms();
   initNewsSlider();
   initTagFilter();
+  if (typeof window.initProductCards === 'function') {
+    await window.initProductCards();
+  }
 });
 
 function newsDetailHref(slug, type) {

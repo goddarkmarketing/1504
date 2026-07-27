@@ -8,14 +8,23 @@ import { seedMenusAndBanners } from "./seed-menus-banners";
 const prisma = new PrismaClient();
 
 async function main() {
-  const passwordHash = await bcrypt.hash("Admin@1234", 12);
+  const adminEmail = (process.env.ADMIN_EMAIL || "admin@kae.local").trim();
+  const adminPassword = (process.env.ADMIN_PASSWORD || "Admin@1234").trim();
+  const adminName = (process.env.ADMIN_NAME || "KAE Admin").trim();
+  const passwordHash = await bcrypt.hash(adminPassword, 12);
 
   const admin = await prisma.user.upsert({
-    where: { email: "admin@kae.local" },
-    update: {},
+    where: { email: adminEmail },
+    update: {
+      name: adminName,
+      // Only reset password when explicitly asked on hosting re-seed
+      ...(process.env.ADMIN_RESET_PASSWORD === "1"
+        ? { passwordHash }
+        : {}),
+    },
     create: {
-      name: "KAE Admin",
-      email: "admin@kae.local",
+      name: adminName,
+      email: adminEmail,
       passwordHash,
       role: Role.ADMIN,
     },
@@ -233,7 +242,7 @@ async function main() {
   });
 
   console.log("Seed OK");
-  console.log("  Admin: admin@kae.local / Admin@1234");
+  console.log(`  Admin: ${adminEmail} / ${adminPassword}`);
   console.log("  Media files:", Object.keys(media).length);
   console.log("  Home page:", home.slug);
   console.log("  Published articles:", sampleArticles.map((a) => a.slug).join(", "));

@@ -69,7 +69,7 @@ export default async function PlansListPage({ searchParams }: Props) {
   );
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6" data-feedback-id="package-list">
       <PageHeader
         title="แผนประกัน"
         description="เพิ่ม แก้ไข หรือปิดการแสดงแผนประกัน — กดแก้ไขเพื่อดูพรีวิวหน้าเว็บแบบ Visual"

@@ -1,1 +1,5 @@
 node_modules/
+
+# feedback screenshots (keep folder structure)
+feedback/images/*.png
+!feedback/images/.gitkeep

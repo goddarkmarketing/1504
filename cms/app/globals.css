@@ -8,11 +8,57 @@
   --gold: #c9a227;
   --background: #f8fafc;
   --foreground: #0f172a;
+  --scrollbar-size: 8px;
+  --scrollbar-track: transparent;
+  --scrollbar-thumb: rgba(11, 46, 89, 0.22);
+  --scrollbar-thumb-hover: rgba(11, 46, 89, 0.42);
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
+}
+
+/* —— Scrollbar (WebKit / Chromium / Safari) —— */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+*::-webkit-scrollbar {
+  width: var(--scrollbar-size);
+  height: var(--scrollbar-size);
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  transition: background 0.2s ease;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Sidebar / dark panels — lighter thumb on navy */
+.bg-navy,
+[data-scrollbar="navy"] {
+  --scrollbar-thumb: rgba(255, 255, 255, 0.28);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.48);
+  --scrollbar-track: transparent;
 }
 
 @layer utilities {
@@ -22,6 +68,24 @@ body {
   .animate-accordion-up {
     animation: accordion-up 0.2s ease-out;
   }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+  }
+
+  .scrollbar-hidden {
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hidden::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Admin feedback pick mode */
+body.fb-admin-picking,
+body.fb-admin-picking * {
+  cursor: crosshair !important;
 }
 
 @keyframes accordion-down {
@@ -41,3 +105,4 @@ body {
     height: 0;
   }
 }
+

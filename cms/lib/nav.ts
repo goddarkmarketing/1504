@@ -18,6 +18,8 @@ import {
   Tags,
   PanelTop,
   PanelBottom,
+  ClipboardList,
+  MessageSquareWarning,
 } from "lucide-react";
 import { previewSitePages } from "@/lib/site-pages";
 
@@ -99,6 +101,8 @@ export const adminNav: AdminNavItem[] = [
     ],
   },
   { title: "ข้อมูลติดต่อ", href: "/contacts", icon: Phone },
+  { title: "ฟอร์ม", href: "/forms", icon: ClipboardList },
+  { title: "Feedback", href: "/feedback", icon: MessageSquareWarning },
   { title: "ผู้ใช้งาน", href: "/users", icon: Users },
   { title: "ตั้งค่า", href: "/settings", icon: Settings },
   { title: "โปรไฟล์", href: "/profile", icon: UserCircle },

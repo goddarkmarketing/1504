@@ -16,6 +16,12 @@ function asString(value: unknown) {
   return JSON.stringify(value);
 }
 
+function asBool(value: unknown, fallback = true) {
+  if (value === true || value === "true" || value === 1 || value === "1") return true;
+  if (value === false || value === "false" || value === 0 || value === "0") return false;
+  return fallback;
+}
+
 export function SettingsForm({
   initial,
 }: {
@@ -33,6 +39,15 @@ export function SettingsForm({
   const [footerText, setFooterText] = useState(
     asString(initial.footer_text) || ""
   );
+  const [feedbackEnabled, setFeedbackEnabled] = useState(
+    asBool(initial.feedback_enabled, true)
+  );
+  const [feedbackPassword, setFeedbackPassword] = useState(
+    asString(initial.feedback_password)
+  );
+  const [feedbackAccessToken, setFeedbackAccessToken] = useState(
+    asString(initial.feedback_access_token)
+  );
   const [loading, setLoading] = useState(false);
 
   async function onSubmit(e: React.FormEvent) {
@@ -48,6 +63,9 @@ export function SettingsForm({
           { key: "line_url", value: lineUrl },
           { key: "facebook_url", value: facebookUrl },
           { key: "footer_text", value: footerText },
+          { key: "feedback_enabled", value: feedbackEnabled },
+          { key: "feedback_password", value: feedbackPassword },
+          { key: "feedback_access_token", value: feedbackAccessToken },
         ],
       }),
     });
@@ -112,6 +130,41 @@ export function SettingsForm({
                   value={facebookUrl}
                   onChange={(e) => setFacebookUrl(e.target.value)}
                   placeholder="https://facebook.com/..."
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className="space-y-4 rounded-xl border border-slate-200 bg-slate-50/60 p-4">
+            <p className="text-sm font-medium text-slate-900">Website Feedback (ตรวจงาน)</p>
+            <p className="text-xs text-slate-500">
+              ลิงก์ตัวอย่าง: <code className="rounded bg-white px-1">?feedback=1&amp;token=...</code>
+            </p>
+            <label className="flex items-center gap-2 text-sm text-slate-700">
+              <input
+                type="checkbox"
+                checked={feedbackEnabled}
+                onChange={(e) => setFeedbackEnabled(e.target.checked)}
+              />
+              เปิดใช้งานโหมดแจ้งแก้ไข
+            </label>
+            <div className="grid gap-4 md:grid-cols-2">
+              <div className="space-y-2">
+                <Label>รหัสผ่านหน้าตรวจงาน</Label>
+                <Input
+                  type="password"
+                  value={feedbackPassword}
+                  onChange={(e) => setFeedbackPassword(e.target.value)}
+                  placeholder="เว้นว่างได้ถ้าใช้เฉพาะโทเคน"
+                  autoComplete="new-password"
+                />
+              </div>
+              <div className="space-y-2">
+                <Label>Access Token ในลิงก์</Label>
+                <Input
+                  value={feedbackAccessToken}
+                  onChange={(e) => setFeedbackAccessToken(e.target.value)}
+                  placeholder="เช่น review-2026"
                 />
               </div>
             </div>

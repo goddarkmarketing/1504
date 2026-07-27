@@ -6,6 +6,7 @@ import { Sidebar, MobileNav } from "@/components/admin/sidebar";
 import { SidebarProvider, useSidebar } from "@/components/admin/sidebar-context";
 import { PreviewToolbarProvider } from "@/components/pages/preview-toolbar-context";
 import { Topbar } from "@/components/admin/topbar";
+import { AdminFeedbackTool } from "@/components/feedback/admin-feedback-tool";
 import { resolveNavTitle } from "@/lib/nav";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
@@ -76,8 +77,15 @@ function AdminShellInner({ children, userName, userEmail }: AdminShellProps) {
           userEmail={userEmail}
           onMenuClick={() => setOpen(true)}
         />
-        <main className={isPreview ? "p-0 lg:p-0" : "p-4 lg:p-6"}>{children}</main>
+        <main
+          data-feedback-id="admin-main-content"
+          className={isPreview ? "p-0 lg:p-0" : "p-4 lg:p-6"}
+        >
+          {children}
+        </main>
       </div>
+
+      <AdminFeedbackTool userName={userName} />
     </div>
   );
 }

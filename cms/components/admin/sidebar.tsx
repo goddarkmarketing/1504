@@ -261,6 +261,7 @@ export function Sidebar() {
 
   return (
     <aside
+      data-feedback-id="sidebar-navigation"
       className={cn(
         "fixed inset-y-0 left-0 z-40 hidden flex-col border-r border-slate-200 bg-navy text-white transition-[width] duration-300 ease-in-out lg:flex",
         collapsed ? "w-[72px]" : "w-64"

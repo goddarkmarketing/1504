@@ -124,16 +124,20 @@
   height: 14px;
 }
 
-/* Card Meta — views & share */
-.card-meta {
+/* Card Meta — วันที่/ปุ่มซ้าย · วิว+แชร์ขวา (บรรทัดเดียวกัน) */
+.card-meta,
+.article-card-footer {
   display: flex;
   align-items: center;
-  justify-content: flex-start;
-  flex-wrap: wrap;
-  gap: 10px 14px;
-  margin-top: 16px;
+  flex-wrap: nowrap;
+  gap: 10px 12px;
+  margin-top: auto;
   padding-top: 14px;
   border-top: 1px solid var(--gray-100);
+}
+
+.featured-card .card-meta {
+  margin-top: auto;
 }
 
 .card-views {
@@ -155,6 +159,7 @@
   align-items: center;
   gap: 10px;
   flex-shrink: 0;
+  margin-left: auto;
 }
 
 .stat-item {
@@ -180,15 +185,16 @@
   font-weight: 700;
 }
 
+.card-meta .btn-read,
+.article-card-footer .btn-read {
+  flex-shrink: 0;
+  margin: 0;
+  align-self: center;
+}
+
 .card-meta .card-share,
 .article-card-footer .card-share {
-  position: relative;
-  margin-left: auto;
-  width: auto;
-  height: auto;
-  border: none;
-  background: transparent;
-  border-radius: 0;
+  display: none;
 }
 
 .card-share-btn {
@@ -482,7 +488,7 @@
 .article-card-footer {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 8px 12px;
   padding-top: 14px;
   border-top: 1px solid var(--gray-100);
@@ -490,19 +496,17 @@
 }
 
 .article-card-footer .article-date {
-  margin-right: 4px;
+  margin-right: 0;
+  flex-shrink: 0;
+}
+
+.article-card-footer .stat-pair {
+  margin-left: auto;
 }
 
 .article-card-footer .btn-read {
-  margin-left: auto;
-}
-
-.article-card-footer .card-share {
   margin-left: 0;
-}
-
-.article-card-footer:not(:has(.btn-read)) .card-share {
-  margin-left: auto;
+  flex-shrink: 0;
 }
 
 .article-date {
