@@ -17,29 +17,36 @@ npm run dev
 เปิด http://localhost:3000  
 ล็อกอินค่าเริ่มต้น: `admin@kae.local` / `Admin@1234` (หรือค่าใน `.env`)
 
-## ติดตั้งบนโฮสติ้ง (อัตโนมัติ)
+## ติดตั้งบนโฮสติ้ง (แนะนำ — ผ่านหน้าเว็บ)
 
-1. สร้าง MySQL บนโฮสติ้ง (หรือปล่อยให้สคริปต์สร้าง DB ให้ถ้า user มีสิทธิ์)
-2. อัปโหลดโปรเจกต์ / clone จาก Git
-3. สร้างไฟล์ `cms/.env` จาก `.env.example` แล้วใส่ค่าจริง
+1. สร้าง Database + User ใน Plesk (ห้ามใช้ root)
+2. Deploy / อัปโค้ด แล้ว Start แอป Node.js (โฟลเดอร์ `cms`)
+3. เปิดลิงก์ติดตั้ง:
+
+```
+https://โดเมนของคุณ/install
+```
+
+ตัวอย่าง: `https://kaewealthcenter.com/install`
+
+4. กรอกค่า DB จาก Plesk + ตั้งรหัสแอดมิน → กด **ติดตั้งระบบ**
+5. Restart แอป Node.js ใน Plesk หนึ่งครั้ง
+6. เข้า `/login` ด้วยอีเมล/รหัสที่ตั้งไว้
+
+> หลังติดตั้งสำเร็จ ระบบจะสร้างไฟล์ `.env` และ `.installed` ให้อัตโนมัติ
+
+## ติดตั้งด้วยคำสั่ง (ทางเลือก)
 
 ```bash
 cd cms
+cp .env.example .env
+# แก้ DATABASE_URL / NEXTAUTH_SECRET ใน .env
+
 npm install
-npm run db:setup    # สร้าง DB (ถ้าได้) + migrate + seed
+npm run db:setup
 npm run build
 npm start
-# หรือใช้: npm run hosting:start  (migrate แล้ว start)
 ```
-
-คำสั่งสำคัญ:
-
-| คำสั่ง | ความหมาย |
-|--------|----------|
-| `npm run db:setup` | ติดตั้งฐานข้อมูลอัตโนมัติครั้งแรก |
-| `npm run db:deploy` | รัน migration อย่างเดียว (อัปเดตโครงสร้าง) |
-| `npm run db:seed` | seed ข้อมูลเริ่มต้นซ้ำได้ (upsert) |
-| `npm run hosting:start` | `migrate deploy` แล้ว `next start` |
 
 ## Environment ที่ต้องมี
 

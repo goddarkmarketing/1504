@@ -34,6 +34,9 @@ yarn-error.log*
 .env*
 !.env.example
 
+# install lock (created by web installer)
+.installed
+
 # vercel
 .vercel
 

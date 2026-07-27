@@ -17,6 +17,7 @@ export default withAuth(
       authorized: ({ token, req }) => {
         const path = req.nextUrl.pathname;
         if (path.startsWith("/login")) return true;
+        if (path.startsWith("/install")) return true;
         return !!token;
       },
     },
