@@ -18,6 +18,9 @@ export const metadata: Metadata = {
   description: "ระบบจัดการเนื้อหา KAE Wealth & Insurance Center",
 };
 
+/** CMS always needs DB/auth at request time — skip SSG so Plesk build works without DATABASE_URL. */
+export const dynamic = "force-dynamic";
+
 export default function RootLayout({
   children,
 }: Readonly<{
