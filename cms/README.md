@@ -26,25 +26,33 @@ npm run dev
 ### ตั้งค่าใน Plesk
 
 1. สร้าง subdomain เช่น `cms.kaewealthcenter.com`
-2. Document root ของ subdomain ชี้ไปที่โฟลเดอร์ที่ deploy แล้วมี `cms` อยู่ข้างใน  
-   หรือตั้ง **Application Root** ของ Node.js เป็น `.../httpdocs/cms`
-3. เปิด **Node.js** บน subdomain นั้น:
-   - Application Root → `httpdocs/cms` (หรือ path จริงของโฟลเดอร์ cms)
-   - Document Root → `httpdocs/cms/.next/static` (หลัง build)
-   - Application Startup File → `start.js`
-   - Mode → production
-4. กด **NPM install** แล้ว **Run script → build**
-5. สร้าง Database + User ใน Plesk (ห้ามใช้ root)
-6. Enable / Restart Node.js
-7. เปิดลิงก์ติดตั้งบน **โดเมนของ CMS** (ไม่ใช่เว็บหลัก):
+2. ถ้า Git ดึงทั้ง repo ลง `httpdocs/cms` จะได้โครงสร้าง `httpdocs/cms/cms/` (แอป Next อยู่ชั้นใน)
+3. เปิด **Node.js** บน subdomain นั้น (เลือกอย่างใดอย่างหนึ่ง):
+
+   **แบบ A — Application Root = ราก repo (แนะนำถ้า deploy ทั้ง monorepo)**  
+   - Application Root → `httpdocs/cms`  
+   - Application Startup File → `start.js` (ไฟล์ที่ราก repo จะส่งต่อไป `cms/start.js`)  
+   - Document Root → `httpdocs/cms/cms/.next/static` (หลัง build)  
+   - Mode → production  
+   - จากนั้น **NPM install** → **Run script → `build`** (สคริปต์ที่รากจะรันในโฟลเดอร์ `cms`)
+
+   **แบบ B — Application Root ชี้ตรงเข้าโฟลเดอร์แอป**  
+   - Application Root → `httpdocs/cms/cms`  
+   - Application Startup File → `start.js`  
+   - Document Root → `httpdocs/cms/cms/.next/static`  
+   - Mode → production  
+   - จากนั้น **NPM install** → **Run script → `build`**
+4. สร้าง Database + User ใน Plesk (ห้ามใช้ root)
+5. Enable / Restart Node.js
+6. เปิดลิงก์ติดตั้งบน **โดเมนของ CMS** (ไม่ใช่เว็บหลัก):
 
 ```
 https://cms.kaewealthcenter.com/install
 ```
 
-8. กรอกค่า DB จาก Plesk + ตั้งรหัสแอดมิน → กด **ติดตั้งระบบ**
-9. Restart แอป Node.js อีกครั้ง
-10. เข้า `/login` ด้วยอีเมล/รหัสที่ตั้งไว้
+7. กรอกค่า DB จาก Plesk + ตั้งรหัสแอดมิน → กด **ติดตั้งระบบ**
+8. Restart แอป Node.js อีกครั้ง
+9. เข้า `/login` ด้วยอีเมล/รหัสที่ตั้งไว้
 
 > หลังติดตั้งสำเร็จ ระบบจะสร้างไฟล์ `.env` และ `.installed` ให้อัตโนมัติ  
 > อย่าเปิด `https://kaewealthcenter.com/install` — จะได้ 404 เพราะโดเมนหลักไม่รัน Next.js
