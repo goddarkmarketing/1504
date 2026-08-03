@@ -20,7 +20,8 @@ export function InstallForm() {
   const [dbName, setDbName] = useState("");
   const [dbUser, setDbUser] = useState("");
   const [dbPassword, setDbPassword] = useState("");
-  const [siteUrl, setSiteUrl] = useState("https://kaewealthcenter.com");
+  const [siteUrl, setSiteUrl] = useState("https://cms.kaewealthcenter.com");
+  const [publicSiteUrl, setPublicSiteUrl] = useState("https://kaewealthcenter.com");
   const [adminEmail, setAdminEmail] = useState("admin@kaewealthcenter.com");
   const [adminPassword, setAdminPassword] = useState("");
   const [adminName, setAdminName] = useState("KAE Admin");
@@ -55,6 +56,7 @@ export function InstallForm() {
         dbUser,
         dbPassword,
         siteUrl,
+        publicSiteUrl,
         adminEmail,
         adminPassword,
         adminName,
@@ -111,7 +113,7 @@ export function InstallForm() {
           สร้าง Database + User ใน cPanel/Plesk ก่อน แล้วใส่ค่าตรงนี้ (ห้ามใช้ root)
         </p>
         <p className="rounded-md bg-slate-50 px-3 py-2 text-xs text-slate-500">
-          SITE_URL = โดเมนหลังบ้าน · หลังติดตั้งเสร็จเข้า /login
+          CMS URL = โดเมนหลังบ้าน · Public Site URL = เว็บหลักที่ลูกค้าเปิด
         </p>
       </CardHeader>
       <CardContent>
@@ -156,10 +158,19 @@ export function InstallForm() {
           </div>
 
           <div className="space-y-1.5">
-            <Label>Site URL (โดเมน CMS)</Label>
+            <Label>CMS URL (โดเมนหลังบ้าน)</Label>
             <Input
               value={siteUrl}
               onChange={(e) => setSiteUrl(e.target.value)}
+              placeholder="https://cms.kaewealthcenter.com"
+              required
+            />
+          </div>
+          <div className="space-y-1.5">
+            <Label>Public Site URL (เว็บหลัก)</Label>
+            <Input
+              value={publicSiteUrl}
+              onChange={(e) => setPublicSiteUrl(e.target.value)}
               placeholder="https://kaewealthcenter.com"
               required
             />

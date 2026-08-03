@@ -25,6 +25,7 @@ const schema = z.object({
   dbUser: z.string().min(1),
   dbPassword: z.string().min(1),
   siteUrl: z.string().url(),
+  publicSiteUrl: z.string().url().optional(),
   adminEmail: z.string().email(),
   adminPassword: z.string().min(6),
   adminName: z.string().optional(),
