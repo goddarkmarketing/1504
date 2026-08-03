@@ -324,7 +324,21 @@
 
     const coverImg = document.getElementById('reviewsCoverImg');
     if (coverImg) {
-      coverImg.src = draft.image || coverImg.src;
+      let image = draft.image || coverImg.src;
+      if (image && image.charAt(0) === '/' && !/^https?:\/\//i.test(image)) {
+        if (window.CmsApi && typeof CmsApi.mediaUrl === 'function') {
+          image = CmsApi.mediaUrl(image);
+        } else {
+          try {
+            const adminMatch = location.search.match(/[?&]cms_admin=([^&]+)/);
+            if (adminMatch && adminMatch[1]) {
+              image =
+                decodeURIComponent(adminMatch[1]).replace(/\/$/, '') + image;
+            }
+          } catch (e) {}
+        }
+      }
+      coverImg.src = image;
       coverImg.alt = draft.imageAlt || draft.title || '';
     }
 
