@@ -38,6 +38,8 @@ type Props = {
   previewPadClassName?: string;
   /** Parts shown as quick-select chips (and opened via iframe click) */
   parts?: EntityPartOption[];
+  /** เปิดแถบแก้ไขทันที (ไม่ต้องพึ่งคลิกใน iframe) */
+  defaultOpen?: boolean;
   /** เรียกเมื่อปิด drawer */
   onDrawerClose?: () => void;
   /** เนื้อหาทับหน้าพรีวิว (เช่น TextEditor แทรกเนื้อหา) */
@@ -64,6 +66,7 @@ export function EntityPreviewEditor({
   drawerClassName = "w-[28rem]",
   previewPadClassName = "pr-[28rem]",
   parts = [],
+  defaultOpen = false,
   onDrawerClose,
   previewOverlay = null,
   children,
@@ -71,7 +74,7 @@ export function EntityPreviewEditor({
   const [refreshToken, setRefreshToken] = useState(0);
   const [iframeReady, setIframeReady] = useState(0);
   const [zoom, setZoom] = useState(DEFAULT_ZOOM);
-  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(defaultOpen);
   const [activePart, setActivePart] = useState<string | null>(null);
   const [partLabel, setPartLabel] = useState("แก้ไขเนื้อหา");
   const iframeRef = useRef<HTMLIFrameElement>(null);
@@ -82,6 +85,10 @@ export function EntityPreviewEditor({
     const saved = Number(localStorage.getItem(ZOOM_STORAGE_KEY));
     if (saved >= ZOOM_MIN && saved <= ZOOM_MAX) setZoom(saved);
   }, []);
+
+  useEffect(() => {
+    if (defaultOpen) setCollapsed(true);
+  }, [defaultOpen, setCollapsed]);
 
   const changeZoom = useCallback((next: number) => {
     const value = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, next));
@@ -217,6 +224,36 @@ export function EntityPreviewEditor({
           </div>
           {subtitle ? <p className="truncate text-xs text-slate-500">{subtitle}</p> : null}
         </div>
+        {parts.length > 0 ? (
+          <div className="flex w-full flex-wrap gap-1.5 sm:w-auto sm:justify-end">
+            <Button
+              type="button"
+              size="sm"
+              variant={drawerOpen && !activePart ? "default" : "outline"}
+              className="h-8"
+              onClick={() => {
+                setActivePart(null);
+                setPartLabel("แก้ไขเนื้อหา");
+                setDrawerOpen(true);
+                setCollapsed(true);
+              }}
+            >
+              แก้ไขทั้งหมด
+            </Button>
+            {parts.map((part) => (
+              <Button
+                key={part.id}
+                type="button"
+                size="sm"
+                variant={activePart === part.id ? "default" : "outline"}
+                className="h-8"
+                onClick={() => openPart(part.id, part.label)}
+              >
+                {part.label}
+              </Button>
+            ))}
+          </div>
+        ) : null}
       </div>
 
       <div

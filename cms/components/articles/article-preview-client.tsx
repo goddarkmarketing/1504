@@ -46,6 +46,7 @@ export function ArticlePreviewClient({
       drawerClassName="w-[28rem]"
       previewPadClassName="pr-[28rem]"
       parts={ARTICLE_PARTS}
+      defaultOpen
     >
       {({ refreshPreview, activePart, iframeRef, refreshToken, iframeReady }) => (
         <EditArticleForm

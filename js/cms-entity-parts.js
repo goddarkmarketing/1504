@@ -72,7 +72,11 @@
       file = '';
     }
 
-    if (file.indexOf('article-detail') !== -1) {
+    if (
+      file.indexOf('article-detail') !== -1 ||
+      file.indexOf('reviews-detail') !== -1
+    ) {
+      // บทความ + ข่าวสาร/รีวิวใช้โครง section เดียวกัน
       tagArticleParts();
     } else {
       tagPlanParts();
