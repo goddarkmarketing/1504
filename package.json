@@ -11,7 +11,8 @@
     "build": "npm run build --prefix cms",
     "start": "npm run start --prefix cms",
     "db:deploy": "npm run db:deploy --prefix cms",
-    "db:seed-news": "npm run db:seed-news --prefix cms"
+    "db:seed-news": "npm run db:seed-news --prefix cms",
+    "db:fix-header-menu": "npm run db:fix-header-menu --prefix cms"
   },
   "keywords": [],
   "author": "",

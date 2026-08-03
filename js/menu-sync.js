@@ -60,31 +60,70 @@
     });
   }
 
+  function getTopLevelNavLinks(nav) {
+    var links = [];
+    Array.prototype.forEach.call(nav.children, function (child) {
+      if (!child || child.nodeType !== 1) return;
+      if (child.tagName === 'A') {
+        links.push(child);
+        return;
+      }
+      var direct = child.querySelector(':scope > a');
+      if (direct) links.push(direct);
+    });
+    return links;
+  }
+
+  function updateNavLabel(anchor, label) {
+    if (!anchor || !label) return;
+    var svg = anchor.querySelector('svg');
+    if (svg) {
+      anchor.innerHTML = escapeHtml(label) + ' ' + svg.outerHTML;
+      return;
+    }
+    if (!anchor.querySelector('*')) {
+      anchor.textContent = label;
+    }
+  }
+
   function applyHeader(items) {
     if (!Array.isArray(items) || !items.length) return;
     var nav = document.querySelector('#mainNav, .main-nav, nav.site-nav');
     if (!nav) return;
 
-    var links = nav.querySelectorAll('a[href]');
-    items.forEach(function (item) {
-      if (item.parentId) return;
-      var target = normalizeUrl(item.url);
-      links.forEach(function (a) {
-        var href = normalizeUrl(a.getAttribute('href'));
-        var label = (a.textContent || '').trim();
-        if (href === target || label === item.label) {
-          a.setAttribute('href', item.url.replace(/^\//, '') || item.url);
-          if (item.label && !a.querySelector('*')) a.textContent = item.label;
-        }
+    var roots = items
+      .filter(function (item) {
+        return !item.parentId && item.isVisible !== false;
+      })
+      .sort(function (a, b) {
+        return (a.sortOrder || 0) - (b.sortOrder || 0);
       });
+
+    var topLinks = getTopLevelNavLinks(nav);
+    roots.forEach(function (item) {
+      var target = normalizeUrl(item.url).split('#')[0];
+      var matched = null;
+      topLinks.forEach(function (a) {
+        var href = normalizeUrl(a.getAttribute('href')).split('#')[0];
+        if (href === target) matched = a;
+      });
+      if (matched) {
+        matched.setAttribute('href', normalizeUrl(item.url));
+        updateNavLabel(matched, item.label);
+        return;
+      }
+      // CMS has a header item the HTML is missing — append it
+      var a = document.createElement('a');
+      a.href = normalizeUrl(item.url);
+      a.className =
+        'text-sm font-medium text-foreground/80 transition-colors hover:text-foreground';
+      a.textContent = item.label || '';
+      nav.appendChild(a);
     });
 
     var cmsNav = document.querySelector('[data-cms-menu="header"]');
     if (cmsNav) {
-      cmsNav.innerHTML = items
-        .filter(function (item) {
-          return !item.parentId;
-        })
+      cmsNav.innerHTML = roots
         .map(function (item) {
           return (
             '<li><a href="' +

@@ -13,6 +13,7 @@
     "db:deploy": "prisma migrate deploy",
     "db:seed": "tsx prisma/seed.ts",
     "db:seed-news": "tsx prisma/seed-news.ts",
+    "db:fix-header-menu": "tsx prisma/fix-header-menu.ts",
     "db:seed-media": "tsx prisma/seed-media.ts",
     "db:setup": "tsx scripts/setup-database.ts",
     "db:studio": "prisma studio",

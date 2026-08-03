@@ -72,8 +72,8 @@ async function hydrateNewsFromCms() {
   if (!window.CmsApi || !window.CMS_ENABLED) return false;
 
   const items = await CmsApi.getArticles({ limit: '50', kind: 'NEWS' });
-  // CMS responded: always replace static markup (even when empty / unpublished)
-  if (!Array.isArray(items)) return false;
+  // Keep static HTML when CMS has no published news yet
+  if (!Array.isArray(items) || !items.length) return false;
 
   const mapped = items.map(CmsApi.mapListArticle);
   const newsItems = mapped.filter((p) => !isCareerPost(p));

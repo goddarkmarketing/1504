@@ -14,10 +14,10 @@ export async function seedMenusAndBanners(
 
   const header = [
     { label: "หน้าแรก", url: "index.html", sortOrder: 0 },
-    { label: "บริการ", url: "services.html", sortOrder: 1 },
-    { label: "บทความ", url: "articles.html", sortOrder: 2 },
-    { label: "รีวิว", url: "reviews.html", sortOrder: 3 },
-    { label: "ติดต่อ", url: "contact.html", sortOrder: 4 },
+    { label: "บริการของเรา", url: "services.html", sortOrder: 1 },
+    { label: "บทความและความรู้", url: "articles.html", sortOrder: 2 },
+    { label: "ข่าวสาร/กิจกรรม", url: "reviews.html", sortOrder: 3 },
+    { label: "ติดต่อเรา", url: "contact.html", sortOrder: 4 },
   ];
 
   for (const item of header) {
