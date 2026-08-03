@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { PlanGroup, PublishStatus } from "@prisma/client";
+import { Prisma, PlanGroup, PublishStatus } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { requireApiSession } from "@/lib/api-auth";
 import { logActivity } from "@/lib/activity";
@@ -135,14 +135,27 @@ export async function PATCH(req: Request, ctx: Ctx) {
           ? null
           : parsePlanSectionNav(sectionNav);
 
+    const jsonPatch: Prisma.PlanUpdateInput = {};
+    if (parsedBlocks !== undefined) {
+      jsonPatch.contentBlocks =
+        parsedBlocks === null
+          ? Prisma.DbNull
+          : (parsedBlocks as Prisma.InputJsonValue);
+    }
+    if (parsedNav !== undefined) {
+      jsonPatch.sectionNav =
+        parsedNav === null
+          ? Prisma.DbNull
+          : (parsedNav as Prisma.InputJsonValue);
+    }
+
     let plan;
     try {
       plan = await prisma.plan.update({
         where: { id },
         data: {
           ...baseData,
-          ...(parsedBlocks !== undefined ? { contentBlocks: parsedBlocks } : {}),
-          ...(parsedNav !== undefined ? { sectionNav: parsedNav } : {}),
+          ...jsonPatch,
         },
       });
     } catch (err) {
