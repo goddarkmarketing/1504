@@ -43,6 +43,8 @@ export async function GET(req: Request) {
       suitable: true,
       faq: true,
       overviewBody: true,
+      contentBlocks: true,
+      sectionNav: true,
       metaTitle: true,
       metaDescription: true,
     },

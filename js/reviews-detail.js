@@ -248,6 +248,9 @@
       if (detail && detail.slug && (!detail.kind || detail.kind === 'NEWS')) {
         return { post: CmsApi.mapDetailArticle(detail), cmsList, source: 'cms' };
       }
+
+      // CMS is online but item is missing/unpublished — do not fall back to static HTML
+      return { post: null, cmsList, source: 'cms-missing' };
     }
 
     if (typeof REVIEWS_POSTS !== 'undefined') {

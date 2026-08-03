@@ -99,7 +99,9 @@
   }
 
   function applyFooter(items) {
-    if (!Array.isArray(items) || !items.length) return;
+    // When CMS responds with an array, replace footer columns even if empty
+    if (!Array.isArray(items)) return;
+    if (!items.length) return;
 
     var tree = buildFooterTree(items);
     var hasColumns = tree.some(function (col) {
@@ -126,20 +128,22 @@
 
         var ul = el.querySelector('ul');
         if (!ul) return;
-        ul.innerHTML = (col.children || [])
-          .filter(function (link) {
-            return link.isVisible !== false;
-          })
-          .map(function (link) {
-            return (
-              '<li><a href="' +
-              escapeHtml(normalizeUrl(link.url)) +
-              '">' +
-              escapeHtml(link.label || '') +
-              '</a></li>'
-            );
-          })
-          .join('');
+        var links = (col.children || []).filter(function (link) {
+          return link.isVisible !== false;
+        });
+        ul.innerHTML = links.length
+          ? links
+              .map(function (link) {
+                return (
+                  '<li><a href="' +
+                  escapeHtml(normalizeUrl(link.url)) +
+                  '">' +
+                  escapeHtml(link.label || '') +
+                  '</a></li>'
+                );
+              })
+              .join('')
+          : '';
       });
       return;
     }

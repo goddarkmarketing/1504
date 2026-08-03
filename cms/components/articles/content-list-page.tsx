@@ -5,7 +5,7 @@ import { Prisma, PublishStatus, type ArticleKind } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { formatDate } from "@/lib/utils";
 import { PageHeader } from "@/components/admin/page-header";
-import { StatusBadge } from "@/components/admin/status-badge";
+import { PublishStatusSelect } from "@/components/admin/publish-status-select";
 import { ContentFilters } from "@/components/articles/content-filters";
 import { DeleteArticleButton } from "@/components/articles/delete-article-button";
 import { PinArticleButton } from "@/components/articles/pin-article-button";
@@ -179,7 +179,11 @@ export async function ContentListPage({
                         )}
                       </td>
                       <td className="px-4 py-3">
-                        <StatusBadge status={item.status} />
+                        <PublishStatusSelect
+                          resource="articles"
+                          id={item.id}
+                          status={item.status}
+                        />
                       </td>
                       <td className="px-4 py-3 text-slate-500">
                         <div>{formatDate(item.updatedAt)}</div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { ArrowLeft, ExternalLink, Minus, Plus, RefreshCw, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -22,6 +22,8 @@ export type EntityPartContext = {
   activePart: string | null;
   partLabel: string;
   iframeRef: React.RefObject<HTMLIFrameElement | null>;
+  closeDrawer: () => void;
+  zoom: number;
 };
 
 type Props = {
@@ -36,6 +38,12 @@ type Props = {
   previewPadClassName?: string;
   /** Parts shown as quick-select chips (and opened via iframe click) */
   parts?: EntityPartOption[];
+  /** เรียกเมื่อปิด drawer */
+  onDrawerClose?: () => void;
+  /** เนื้อหาทับหน้าพรีวิว (เช่น TextEditor แทรกเนื้อหา) */
+  previewOverlay?:
+    | ReactNode
+    | ((ctx: { refreshPreview: () => void }) => ReactNode);
   children: (ctx: EntityPartContext) => React.ReactNode;
 };
 
@@ -56,6 +64,8 @@ export function EntityPreviewEditor({
   drawerClassName = "w-[28rem]",
   previewPadClassName = "pr-[28rem]",
   parts = [],
+  onDrawerClose,
+  previewOverlay = null,
   children,
 }: Props) {
   const [refreshToken, setRefreshToken] = useState(0);
@@ -104,12 +114,28 @@ export function EntityPreviewEditor({
   const closeDrawer = useCallback(() => {
     setDrawerOpen(false);
     setActivePart(null);
-  }, []);
+    onDrawerClose?.();
+  }, [onDrawerClose]);
 
   useEffect(() => {
     function onMessage(event: MessageEvent) {
-      if (event.data?.type !== "CMS_EDIT_ENTITY_PART" || !event.data.part) return;
-      openPart(String(event.data.part), String(event.data.label || ""));
+      const data = event.data;
+      if (!data || typeof data !== "object") return;
+
+      // แทรก/แก้เนื้อหาฟรีฟอร์ม — ไม่เปิด drawer ด้านขวา
+      if (
+        data.type === "CMS_INSERT_PLAN_CONTENT" ||
+        data.type === "CMS_EDIT_PLAN_CONTENT_BLOCK" ||
+        data.type === "CMS_OPEN_PLAN_RTE"
+      ) {
+        setDrawerOpen(false);
+        setActivePart(null);
+        return;
+      }
+
+      if (data.type === "CMS_EDIT_ENTITY_PART" && data.part) {
+        openPart(String(data.part), String(data.label || ""));
+      }
     }
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
@@ -170,6 +196,10 @@ export function EntityPreviewEditor({
   }, [zoom, changeZoom, refreshPreview, openSiteUrl, setActions]);
 
   const scale = zoom / 100;
+  const overlayContent =
+    typeof previewOverlay === "function"
+      ? previewOverlay({ refreshPreview })
+      : previewOverlay;
 
   return (
     <div className="flex min-h-[calc(100vh-4rem)] flex-col">
@@ -217,11 +247,19 @@ export function EntityPreviewEditor({
           </div>
         </div>
 
-        {drawerOpen ? null : (
+        {drawerOpen || overlayContent ? null : (
           <div className="pointer-events-none absolute bottom-6 left-1/2 z-10 -translate-x-1/2 rounded-full bg-navy/90 px-4 py-2 text-xs text-white shadow-lg">
             คลิกส่วนบนพรีวิวเพื่อแก้ไข
           </div>
         )}
+
+        {overlayContent ? (
+          <div className="absolute inset-0 z-[95] flex items-start justify-center overflow-y-auto bg-slate-900/45 p-3 pt-6 sm:p-6">
+            <div className="mb-8 w-full max-w-3xl rounded-2xl border border-slate-200 bg-white p-4 shadow-2xl sm:p-6">
+              {overlayContent}
+            </div>
+          </div>
+        ) : null}
 
         <aside
           className={cn(
@@ -253,6 +291,8 @@ export function EntityPreviewEditor({
               activePart,
               partLabel,
               iframeRef,
+              closeDrawer,
+              zoom,
             })}
           </div>
         </aside>

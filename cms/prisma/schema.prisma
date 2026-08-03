@@ -201,6 +201,8 @@ model Plan {
   coverMediaId    String?
   consultType     String?
   overviewBody    String?       @db.LongText
+  contentBlocks   Json?
+  sectionNav      Json?
   stats           Json?
   highlights      Json?
   planInfo        Json?

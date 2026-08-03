@@ -6,9 +6,7 @@ type Ctx = { params: Promise<{ slug: string }> };
 export async function GET(req: Request, ctx: Ctx) {
   const { slug } = await ctx.params;
   const { searchParams } = new URL(req.url);
-  const preview =
-    searchParams.get("preview") === "1" ||
-    searchParams.get("cms_preview") === "1";
+  const preview = searchParams.get("cms_preview") === "1";
 
   const article = await prisma.article.findFirst({
     where: {
@@ -42,7 +40,7 @@ export async function GET(req: Request, ctx: Ctx) {
       "Access-Control-Allow-Origin": "*",
       "Cache-Control": preview
         ? "no-store"
-        : "public, s-maxage=60, stale-while-revalidate=300",
+        : "private, no-cache, must-revalidate",
     },
   });
 }

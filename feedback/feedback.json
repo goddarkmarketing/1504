@@ -1,1 +1,38 @@
-[]
+[
+  {
+    "id": "FB-001",
+    "page": "ตั้งค่า | KAE CMS",
+    "url": "http://localhost:3000/settings",
+    "route": "/settings",
+    "section": "admin-main-content",
+    "feedbackId": "admin-main-content",
+    "selector": "div.space-y-6 > div.rounded-xl.border:nth-of-type(2) > div.p-6.pt-0:nth-of-type(2) > form.space-y-6 > div.space-y-4.rounded-xl:nth-of-type(2)",
+    "elementTag": "div",
+    "elementText": "Website Feedback (ตรวจงาน)ลิงก์ตัวอย่าง: ?feedback=1&token=[redacted] Token ในลิงก์",
+    "componentName": "admin-main-content",
+    "comment": "แก้ไขให้ใช้ง่าน",
+    "category": "text",
+    "priority": "medium",
+    "clientName": "KAE Admin",
+    "status": "pending",
+    "screenshot": "images/FB-001.png",
+    "boundingRect": {
+      "x": 304.8000183105469,
+      "y": 350.3999938964844,
+      "width": 761.6000366210938,
+      "height": 210.40000915527344,
+      "top": 350.3999938964844,
+      "left": 304.8000183105469
+    },
+    "viewport": {
+      "width": 1126,
+      "height": 690
+    },
+    "scrollPosition": {
+      "x": 0,
+      "y": 278.3999938964844
+    },
+    "createdAt": "2026-07-27T05:31:51.457Z",
+    "updatedAt": "2026-07-27T05:31:51.457Z"
+  }
+]

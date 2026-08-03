@@ -16,6 +16,14 @@
 
   var defaultBase = isLocal ? 'http://localhost:3000' : '';
 
+  // Production site → CMS subdomain
+  if (
+    host === 'kaewealthcenter.com' ||
+    host === 'www.kaewealthcenter.com'
+  ) {
+    defaultBase = 'https://cms.kaewealthcenter.com';
+  }
+
   // CMS visual preview iframe passes ?cms_admin=http://localhost:3000
   try {
     var adminMatch =

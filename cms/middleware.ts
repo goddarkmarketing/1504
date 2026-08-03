@@ -41,5 +41,6 @@ export const config = {
     "/users/:path*",
     "/settings/:path*",
     "/profile/:path*",
+    "/embed/:path*",
   ],
 };

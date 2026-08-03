@@ -17,7 +17,8 @@ async function hydrateArticlesFromCms() {
     CmsApi.getCategories({ type: 'ARTICLE' }),
   ]);
 
-  if (!Array.isArray(articles) || articles.length === 0) return false;
+  // CMS responded: always replace static markup (even when empty / unpublished)
+  if (!Array.isArray(articles)) return false;
 
   const mapped = articles.map(CmsApi.mapListArticle);
   // แยกชุด: แนะนำ = ชุดแรก, ล่าสุด = ชุดถัดไป (ไม่โชว์ซ้ำ)
@@ -30,7 +31,7 @@ async function hydrateArticlesFromCms() {
 
   renderFeaturedFromCms(featured);
   renderArticlesGridFromCms(latest);
-  if (Array.isArray(categories) && categories.length) {
+  if (Array.isArray(categories)) {
     renderCategoryFiltersFromCms(categories);
   }
 
@@ -47,7 +48,13 @@ function articleDetailHref(slug) {
 
 function renderFeaturedFromCms(articles) {
   const track = document.getElementById('featuredTrack');
-  if (!track || !articles.length) return;
+  if (!track) return;
+
+  if (!articles.length) {
+    track.innerHTML =
+      '<p class="cms-empty-note" style="padding:1rem;color:#64748b">ยังไม่มีบทความที่เผยแพร่</p>';
+    return;
+  }
 
   track.innerHTML = articles
     .map(
@@ -70,6 +77,12 @@ function renderFeaturedFromCms(articles) {
 function renderArticlesGridFromCms(articles) {
   const grid = document.querySelector('.articles-grid');
   if (!grid) return;
+
+  if (!articles.length) {
+    grid.innerHTML =
+      '<p class="cms-empty-note" style="grid-column:1/-1;padding:1rem;color:#64748b">ยังไม่มีบทความที่เผยแพร่</p>';
+    return;
+  }
 
   grid.innerHTML = articles
     .map(

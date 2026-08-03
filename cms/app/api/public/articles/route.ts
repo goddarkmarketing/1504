@@ -46,7 +46,7 @@ export async function GET(req: Request) {
   return NextResponse.json(articles, {
     headers: {
       "Access-Control-Allow-Origin": "*",
-      "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
+      "Cache-Control": "private, no-cache, must-revalidate",
     },
   });
 }

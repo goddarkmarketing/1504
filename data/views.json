@@ -1,6 +1,6 @@
 {
     "plan-detail": {
-        "views": 5,
+        "views": 6,
         "shares": 0
     },
     "article-copayment": {
@@ -12,7 +12,7 @@
         "shares": 3
     },
     "plan-health": {
-        "views": 1,
+        "views": 4,
         "shares": 0
     },
     "article-retire-planning": {
@@ -20,6 +20,10 @@
         "shares": 0
     },
     "career-income-growth": {
+        "views": 1,
+        "shares": 0
+    },
+    "article-family-protection": {
         "views": 1,
         "shares": 0
     }

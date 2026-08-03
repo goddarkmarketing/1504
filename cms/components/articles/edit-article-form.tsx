@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { useRouter } from "next/navigation";
-import { Loader2, Trash2 } from "lucide-react";
+import { Loader2, Trash2, FilePenLine, Rocket } from "lucide-react";
 import { toast } from "sonner";
 import type { Article, Category, Media, PublishStatus } from "@prisma/client";
 import { Button } from "@/components/ui/button";
@@ -161,9 +161,10 @@ export function EditArticleForm({
     focusPart === "hero" ||
     focusPart === "cover";
 
-  async function onSubmit(e: React.FormEvent) {
-    e.preventDefault();
+  async function save(nextStatus?: PublishStatus, mode: "save" | "draft" | "publish" = "save") {
     setLoading(true);
+    const statusToSave = nextStatus ?? status;
+    if (nextStatus) setStatus(nextStatus);
     const res = await fetch(`/api/admin/articles/${article.id}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
@@ -172,7 +173,7 @@ export function EditArticleForm({
         slug,
         excerpt,
         body,
-        status,
+        status: statusToSave,
         isPinned,
         pinnedAt: isPinned ? new Date().toISOString() : null,
         categoryId: categoryId || null,
@@ -187,9 +188,20 @@ export function EditArticleForm({
       toast.error(data.error || "บันทึกไม่สำเร็จ");
       return;
     }
-    toast.success(`บันทึก${itemLabel}แล้ว`);
+    toast.success(
+      mode === "publish"
+        ? `เผยแพร่${itemLabel}แล้ว`
+        : mode === "draft"
+          ? `บันทึกฉบับร่างแล้ว`
+          : `บันทึก${itemLabel}แล้ว`
+    );
     onSaved?.();
     router.refresh();
+  }
+
+  async function onSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    await save();
   }
 
   async function onDelete() {
@@ -238,31 +250,16 @@ export function EditArticleForm({
               <Input value={slug} onChange={(e) => setSlug(e.target.value)} required />
             </div>
           )}
-          <div className={focused ? "space-y-4" : "grid gap-4 sm:grid-cols-2"}>
-            <div className="space-y-2">
-              <Label>สถานะ</Label>
-              <Select
-                value={status}
-                onChange={(e) => setStatus(e.target.value as PublishStatus)}
-              >
-                {publishStatusOptions.map((o) => (
-                  <option key={o.value} value={o.value}>
-                    {o.label}
-                  </option>
-                ))}
-              </Select>
-            </div>
-            <div className="space-y-2">
-              <Label>หมวดหมู่</Label>
-              <Select value={categoryId} onChange={(e) => setCategoryId(e.target.value)}>
-                <option value="">— ไม่ระบุ —</option>
-                {categories.map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {c.name}
-                  </option>
-                ))}
-              </Select>
-            </div>
+          <div className="space-y-2">
+            <Label>หมวดหมู่</Label>
+            <Select value={categoryId} onChange={(e) => setCategoryId(e.target.value)}>
+              <option value="">— ไม่ระบุ —</option>
+              {categories.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.name}
+                </option>
+              ))}
+            </Select>
           </div>
           <label className="flex cursor-pointer items-start gap-2.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5">
             <input
@@ -289,6 +286,24 @@ export function EditArticleForm({
           </div>
         </div>
       )}
+
+      {/* Always visible so publish ↔ draft works in every visual-editor panel */}
+      <div className="space-y-2 rounded-lg border border-slate-200 bg-slate-50 p-3">
+        <Label>สถานะการเผยแพร่</Label>
+        <Select
+          value={status}
+          onChange={(e) => setStatus(e.target.value as PublishStatus)}
+        >
+          {publishStatusOptions.map((o) => (
+            <option key={o.value} value={o.value}>
+              {o.label}
+            </option>
+          ))}
+        </Select>
+        <p className="text-[11px] text-slate-500">
+          เปลี่ยนเป็นฉบับร่างแล้วหน้าบ้านจะไม่แสดงรายการนี้
+        </p>
+      </div>
 
       {(show("cover") || !focused) && (
         <div className="space-y-2">
@@ -360,10 +375,23 @@ export function EditArticleForm({
         </div>
       )}
 
-      <div className="flex flex-wrap gap-2">
-        <Button type="submit" disabled={loading}>
-          {loading && <Loader2 className="h-4 w-4 animate-spin" />}
-          บันทึก
+      <div className="sticky bottom-0 z-20 -mx-1 flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-white/95 p-3 shadow-sm backdrop-blur">
+        <Button
+          type="button"
+          variant="secondary"
+          disabled={loading}
+          onClick={() => save("DRAFT", "draft")}
+        >
+          {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <FilePenLine className="h-4 w-4" />}
+          บันทึกฉบับร่าง
+        </Button>
+        <Button
+          type="button"
+          disabled={loading}
+          onClick={() => save("PUBLISHED", "publish")}
+        >
+          {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Rocket className="h-4 w-4" />}
+          บันทึกและเผยแพร่
         </Button>
         {!focused && (
           <Button type="button" variant="danger" disabled={deleting} onClick={onDelete}>

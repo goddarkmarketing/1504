@@ -188,7 +188,13 @@
     var grid = document.querySelector('.recommended-plans-grid');
     if (!grid || !window.CmsApi) return;
     var plans = await CmsApi.getPlans();
-    if (!Array.isArray(plans) || !plans.length) return;
+    if (!Array.isArray(plans)) return;
+
+    if (!plans.length) {
+      grid.innerHTML =
+        '<p class="cms-empty-note" style="grid-column:1/-1;padding:1rem;color:#64748b">ยังไม่มีแผนประกันที่เผยแพร่</p>';
+      return;
+    }
 
     var items = plans.slice(0, 4);
     grid.innerHTML = items
@@ -275,22 +281,40 @@
     var grid = document.querySelector('.articles-cards-grid');
     if (!grid || !window.CmsApi) return;
     var articles = await CmsApi.getArticles({ limit: '4', kind: 'ARTICLE' });
-    if (!Array.isArray(articles) || !articles.length) return;
+    if (!Array.isArray(articles)) return;
 
-    var cardEls = grid.querySelectorAll('.articles-card');
-    articles.slice(0, cardEls.length || 4).forEach(function (article, i) {
-      var el = cardEls[i];
-      if (!el) return;
-      el.setAttribute('href', 'article-detail.html?id=' + encodeURIComponent(article.slug));
-      var cover = article.coverMedia && article.coverMedia.url;
-      setImg(el.querySelector('img'), cover, article.title);
-      text(el.querySelector('h3'), article.title);
-      text(el.querySelector('p'), article.excerpt);
-      text(
-        el.querySelector('.articles-card-date'),
-        CmsApi.formatThaiDate ? CmsApi.formatThaiDate(article.publishedAt || article.updatedAt) : ''
-      );
-    });
+    if (!articles.length) {
+      grid.innerHTML =
+        '<p class="cms-empty-note" style="grid-column:1/-1;padding:1rem;color:#64748b">ยังไม่มีบทความที่เผยแพร่</p>';
+      return;
+    }
+
+    grid.innerHTML = articles
+      .slice(0, 4)
+      .map(function (article) {
+        var cover = article.coverMedia && article.coverMedia.url;
+        var date = CmsApi.formatThaiDate
+          ? CmsApi.formatThaiDate(article.publishedAt || article.updatedAt)
+          : '';
+        return (
+          '<a href="article-detail.html?id=' +
+          encodeURIComponent(article.slug) +
+          '" class="articles-card">' +
+          '<div class="articles-card-img"><img src="' +
+          media(cover) +
+          '" alt="' +
+          (article.title || '') +
+          '"></div>' +
+          '<div class="articles-card-body"><h3>' +
+          (article.title || '') +
+          '</h3><p>' +
+          (article.excerpt || '') +
+          '</p><span class="articles-card-date">' +
+          date +
+          '</span></div></a>'
+        );
+      })
+      .join('');
   }
 
   function hydrateProcess(section) {

@@ -50,6 +50,11 @@ import {
   defaultPlanStats,
   defaultPlanSuitable,
 } from "@/lib/plan-form-utils";
+import {
+  parsePlanSectionNav,
+  type PlanSectionNav,
+} from "@/lib/plan-section-nav";
+import { PlanSectionNavEditor } from "@/components/plans/plan-section-nav-editor";
 
 export type PlanCategoryOption = {
   value: string;
@@ -72,6 +77,7 @@ type PlanFormState = {
   coverMediaId: string | null;
   consultType: string;
   overviewBody: string;
+  sectionNav: PlanSectionNav;
   stats: StatItem[];
   highlights: HighlightItem[];
   planInfo: PlanInfoItem[];
@@ -100,6 +106,7 @@ function emptyForm(): PlanFormState {
     coverMediaId: null,
     consultType: "",
     overviewBody: "",
+    sectionNav: parsePlanSectionNav(null),
     stats: defaultPlanStats(),
     highlights: defaultPlanHighlights(),
     planInfo: defaultPlanInfo(),
@@ -130,6 +137,9 @@ function fromPlan(plan: Plan): PlanFormState {
     coverMediaId: plan.coverMediaId,
     consultType: plan.consultType || "",
     overviewBody: plan.overviewBody || "",
+    sectionNav: parsePlanSectionNav(
+      (plan as Plan & { sectionNav?: unknown }).sectionNav
+    ),
     stats: parseStatsOrDefault(plan.stats),
     highlights: parseHighlightsOrDefault(plan.highlights),
     planInfo: parsePlanInfoOrDefault(plan.planInfo),
@@ -155,6 +165,7 @@ export function PlanForm({
   refreshToken = 0,
   iframeReady = 0,
   categoryOptions,
+  liveContentBlocks,
 }: {
   mode: FormMode;
   plan?: Plan;
@@ -172,6 +183,8 @@ export function PlanForm({
   iframeReady?: number;
   /** PLAN categories from DB (falls back to static catalog) */
   categoryOptions?: PlanCategoryOption[];
+  /** Freeform content blocks for live preview (from plan.contentBlocks) */
+  liveContentBlocks?: unknown;
 }) {
   const router = useRouter();
   const [form, setForm] = useState<PlanFormState>(plan ? fromPlan(plan) : emptyForm());
@@ -234,13 +247,27 @@ export function PlanForm({
             suitable: state.suitable.map(({ title, body }) => ({ title, body })),
             faq: state.faq.map(({ q, a }) => ({ q, a })),
             cta: serializeCta(state.cta),
+            sectionNav: state.sectionNav,
+            // Always send array so preview can render inserted TextEditor blocks
+            contentBlocks:
+              liveContentBlocks !== undefined
+                ? liveContentBlocks
+                : plan?.contentBlocks ?? [],
           },
         },
         "*"
       );
     }, 60);
     return () => window.clearTimeout(timer);
-  }, [form, compact, iframeRef, refreshToken, iframeReady]);
+  }, [
+    form,
+    compact,
+    iframeRef,
+    refreshToken,
+    iframeReady,
+    liveContentBlocks,
+    plan?.contentBlocks,
+  ]);
 
   const show = (part: string) => !focusPart || focusPart === part;
   const focused = Boolean(compact && focusPart);
@@ -276,6 +303,11 @@ export function PlanForm({
       coverMediaId: state.coverMediaId,
       consultType: state.consultType || null,
       overviewBody: state.overviewBody || null,
+      sectionNav: state.sectionNav,
+      contentBlocks:
+        liveContentBlocks !== undefined
+          ? liveContentBlocks
+          : plan?.contentBlocks ?? [],
       stats: serializeStats(state.stats),
       highlights: serializeHighlights(state.highlights),
       planInfo: serializePlanInfo(state.planInfo),
@@ -491,13 +523,20 @@ export function PlanForm({
           </TabsContent>
         )}
 
-        {(show("stats") ||
+        {(show("sectionNav") ||
+          show("stats") ||
           show("highlights") ||
           show("planInfo") ||
           show("suitable") ||
           show("faq") ||
           !focused) && (
         <TabsContent value="content" className="space-y-4">
+          {(show("sectionNav") || !focused) && (
+            <PlanSectionNavEditor
+              value={form.sectionNav}
+              onChange={(sectionNav) => patch({ sectionNav })}
+            />
+          )}
           {(show("stats") || !focused) && (
           <RepeatableSection
             title="ตัวเลขเด่น"
@@ -808,6 +847,11 @@ export function PlanForm({
 
         {(show("cta") || !focused) && (
         <TabsContent value="cta" className="space-y-4">
+          <PlanSectionNavEditor
+            value={form.sectionNav}
+            focusKey="cta"
+            onChange={(sectionNav) => patch({ sectionNav })}
+          />
           <Card>
             <CardHeader>
               <CardTitle className="text-base">บล็อก สนใจแผนนี้?</CardTitle>

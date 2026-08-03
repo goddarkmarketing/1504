@@ -5,22 +5,25 @@
 (function () {
   if (location.search.indexOf('cms_preview=1') === -1) return;
 
-  function tagPart(selector, part, label) {
+  function tagPart(selector, part, label, allowInsert) {
     var el = document.querySelector(selector);
     if (!el) return;
     el.setAttribute('data-cms-part', part);
     el.setAttribute('data-cms-part-label', label);
+    if (allowInsert) el.setAttribute('data-cms-allow-insert', '1');
+    else el.removeAttribute('data-cms-allow-insert');
   }
 
   function tagPlanParts() {
-    tagPart('.plan-hero-info', 'overview', 'แก้ไข: ภาพรวม / หัวข้อ');
-    tagPart('.plan-hero-img', 'images', 'แก้ไข: รูปภาพ');
-    tagPart('.plan-stats', 'stats', 'แก้ไข: ตัวเลขเด่น');
-    tagPart('#highlights', 'highlights', 'แก้ไข: จุดเด่น');
-    tagPart('#plan-info', 'planInfo', 'แก้ไข: ข้อมูลแผน');
-    tagPart('#suitable', 'suitable', 'แก้ไข: เหมาะกับใคร');
-    tagPart('#faq', 'faq', 'แก้ไข: คำถามที่พบบ่อย');
-    tagPart('.plan-cta', 'cta', 'แก้ไข: สนใจแผนนี้');
+    tagPart('.plan-sidebar-nav', 'sectionNav', 'แก้ไข: เมนูนำทาง', false);
+    tagPart('.plan-hero-info', 'overview', 'แก้ไข: ภาพรวม / หัวข้อ', true);
+    tagPart('.plan-hero-img', 'images', 'แก้ไข: รูปภาพ', true);
+    tagPart('.plan-stats', 'stats', 'แก้ไข: ตัวเลขเด่น', true);
+    tagPart('#highlights', 'highlights', 'แก้ไข: จุดเด่น', true);
+    tagPart('#plan-info', 'planInfo', 'แก้ไข: ข้อมูลแผน', true);
+    tagPart('#suitable', 'suitable', 'แก้ไข: เหมาะกับใคร', true);
+    tagPart('#faq', 'faq', 'แก้ไข: คำถามที่พบบ่อย', true);
+    tagPart('.plan-cta', 'cta', 'แก้ไข: สนใจแผนนี้', true);
   }
 
   function tagArticleParts() {
@@ -32,10 +35,33 @@
 
   function loadPreviewOverlays() {
     if (document.querySelector('script[data-cms-preview-loader]')) return;
-    var prev = document.createElement('script');
-    prev.src = 'js/cms-preview.js?v=entity2';
-    prev.setAttribute('data-cms-preview-loader', '1');
-    document.body.appendChild(prev);
+
+    function loadPreview() {
+      if (document.querySelector('script[data-cms-preview-loader]')) return;
+      var prev = document.createElement('script');
+      prev.src = 'js/cms-preview.js?v=block-insert1';
+      prev.setAttribute('data-cms-preview-loader', '1');
+      document.body.appendChild(prev);
+    }
+
+    if (window.CmsInlineEditor) {
+      loadPreview();
+      return;
+    }
+
+    var existingInline = document.querySelector('script[data-cms-inline-editor]');
+    if (existingInline) {
+      existingInline.addEventListener('load', loadPreview);
+      if (window.CmsInlineEditor) loadPreview();
+      return;
+    }
+
+    var inline = document.createElement('script');
+    inline.src = 'js/cms-inline-editor.js?v=block-insert1';
+    inline.setAttribute('data-cms-inline-editor', '1');
+    inline.onload = loadPreview;
+    inline.onerror = loadPreview;
+    document.body.appendChild(inline);
   }
 
   function run() {

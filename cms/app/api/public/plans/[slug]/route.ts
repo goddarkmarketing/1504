@@ -3,14 +3,17 @@ import { prisma } from "@/lib/prisma";
 
 type Ctx = { params: Promise<{ slug: string }> };
 
-export async function GET(_req: Request, ctx: Ctx) {
+export async function GET(req: Request, ctx: Ctx) {
   const { slug } = await ctx.params;
+  const { searchParams } = new URL(req.url);
+  const preview = searchParams.get("cms_preview") === "1";
 
   const plan = await prisma.plan.findFirst({
     where: {
       OR: [{ slug }, { pageUrl: slug }, { pageUrl: `${slug}.html` }],
-      status: "PUBLISHED",
-      isVisible: true,
+      ...(preview
+        ? {}
+        : { status: "PUBLISHED", isVisible: true }),
     },
   });
 

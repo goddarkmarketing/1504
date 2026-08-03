@@ -5,6 +5,8 @@ import { prisma } from "@/lib/prisma";
 import { requireApiSession } from "@/lib/api-auth";
 import { logActivity } from "@/lib/activity";
 import { slugify } from "@/lib/slug";
+import { parsePlanContentBlocks } from "@/lib/plan-content-blocks";
+import { parsePlanSectionNav } from "@/lib/plan-section-nav";
 
 const updateSchema = z.object({
   title: z.string().min(1).optional(),
@@ -19,6 +21,8 @@ const updateSchema = z.object({
   coverMediaId: z.string().optional().nullable(),
   consultType: z.string().optional().nullable(),
   overviewBody: z.string().optional().nullable(),
+  contentBlocks: z.any().optional().nullable(),
+  sectionNav: z.any().optional().nullable(),
   stats: z.any().optional().nullable(),
   highlights: z.any().optional().nullable(),
   planInfo: z.any().optional().nullable(),
@@ -35,6 +39,31 @@ const updateSchema = z.object({
 });
 
 type Ctx = { params: Promise<{ id: string }> };
+
+/** Write JSON columns via SQL so saves work even if Prisma client is stale. */
+async function setPlanJsonColumn(
+  id: string,
+  column: "contentBlocks" | "sectionNav",
+  value: unknown
+) {
+  if (value === null) {
+    await prisma.$executeRawUnsafe(
+      `UPDATE \`plans\` SET \`${column}\` = NULL WHERE \`id\` = ?`,
+      id
+    );
+    return;
+  }
+  await prisma.$executeRawUnsafe(
+    `UPDATE \`plans\` SET \`${column}\` = CAST(? AS JSON) WHERE \`id\` = ?`,
+    JSON.stringify(value),
+    id
+  );
+}
+
+function isUnknownPrismaArg(err: unknown) {
+  const msg = err instanceof Error ? err.message : String(err);
+  return /Unknown argument|Unknown field|does not exist/i.test(msg);
+}
 
 export async function GET(_req: Request, ctx: Ctx) {
   const auth = await requireApiSession();
@@ -67,7 +96,14 @@ export async function PATCH(req: Request, ctx: Ctx) {
       if (clash) return NextResponse.json({ error: "slug นี้ถูกใช้แล้ว" }, { status: 409 });
     }
 
-    const { isPinned, pinnedAt, slug: _slug, ...rest } = parsed.data;
+    const {
+      isPinned,
+      pinnedAt,
+      slug: _slug,
+      contentBlocks,
+      sectionNav,
+      ...rest
+    } = parsed.data;
     let nextPinned = existing.isPinned;
     let nextPinnedAt = existing.pinnedAt;
     if (typeof isPinned === "boolean") {
@@ -79,15 +115,51 @@ export async function PATCH(req: Request, ctx: Ctx) {
       }
     }
 
-    const plan = await prisma.plan.update({
-      where: { id },
-      data: {
-        ...rest,
-        slug,
-        isPinned: nextPinned,
-        pinnedAt: nextPinnedAt,
-      },
-    });
+    const baseData = {
+      ...rest,
+      slug,
+      isPinned: nextPinned,
+      pinnedAt: nextPinnedAt,
+    };
+
+    const parsedBlocks =
+      contentBlocks === undefined
+        ? undefined
+        : contentBlocks === null
+          ? null
+          : parsePlanContentBlocks(contentBlocks);
+    const parsedNav =
+      sectionNav === undefined
+        ? undefined
+        : sectionNav === null
+          ? null
+          : parsePlanSectionNav(sectionNav);
+
+    let plan;
+    try {
+      plan = await prisma.plan.update({
+        where: { id },
+        data: {
+          ...baseData,
+          ...(parsedBlocks !== undefined ? { contentBlocks: parsedBlocks } : {}),
+          ...(parsedNav !== undefined ? { sectionNav: parsedNav } : {}),
+        },
+      });
+    } catch (err) {
+      if (!isUnknownPrismaArg(err)) throw err;
+      // Stale Prisma client (missing new JSON fields) — update core fields, then SQL
+      plan = await prisma.plan.update({
+        where: { id },
+        data: baseData,
+      });
+      if (parsedBlocks !== undefined) {
+        await setPlanJsonColumn(id, "contentBlocks", parsedBlocks);
+      }
+      if (parsedNav !== undefined) {
+        await setPlanJsonColumn(id, "sectionNav", parsedNav);
+      }
+      plan = (await prisma.plan.findUnique({ where: { id } })) || plan;
+    }
 
     await logActivity({
       userId: auth.session.user.id,
@@ -95,6 +167,18 @@ export async function PATCH(req: Request, ctx: Ctx) {
       entityType: "Plan",
       entityId: plan.id,
     });
+
+    // Ensure response includes latest JSON even if client omit fields
+    if (parsedBlocks !== undefined || parsedNav !== undefined) {
+      const fresh = await prisma.plan.findUnique({ where: { id } });
+      if (fresh) {
+        return NextResponse.json({
+          ...fresh,
+          ...(parsedBlocks !== undefined ? { contentBlocks: parsedBlocks } : {}),
+          ...(parsedNav !== undefined ? { sectionNav: parsedNav } : {}),
+        });
+      }
+    }
 
     return NextResponse.json(plan);
   } catch (err) {

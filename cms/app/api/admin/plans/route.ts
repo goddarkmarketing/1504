@@ -19,6 +19,8 @@ const planSchema = z.object({
   coverMediaId: z.string().optional().nullable(),
   consultType: z.string().optional().nullable(),
   overviewBody: z.string().optional().nullable(),
+  contentBlocks: z.any().optional().nullable(),
+  sectionNav: z.any().optional().nullable(),
   stats: z.any().optional().nullable(),
   highlights: z.any().optional().nullable(),
   planInfo: z.any().optional().nullable(),

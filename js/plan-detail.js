@@ -47,6 +47,12 @@
     var file = fileName();
     var slug = slugFromFile(file);
 
+    // Match by HTML filename (e.g. plan-detail.html / plan-health.html)
+    if (file) {
+      var byFile = await CmsApi.getPlan(file);
+      if (byFile && byFile.slug) return byFile;
+    }
+
     var bySlug = slug ? await CmsApi.getPlan(slug) : null;
     if (bySlug && bySlug.slug) return bySlug;
 
@@ -62,6 +68,189 @@
       }) ||
       null
     );
+  }
+
+  function rewriteCmsMedia(html) {
+    var out = text(html);
+    if (window.CmsApi && typeof CmsApi.mediaUrl === 'function') {
+      out = out.replace(
+        /(<img[^>]+src=["'])([^"']+)(["'])/gi,
+        function (_m, pre, src, post) {
+          return pre + CmsApi.mediaUrl(src) + post;
+        }
+      );
+    }
+    return out;
+  }
+
+  var lastSectionNav = undefined;
+  var isCmsPreview = location.search.indexOf('cms_preview=1') !== -1;
+
+  function applySectionNav(plan) {
+    if (plan.sectionNav !== undefined) {
+      lastSectionNav = plan.sectionNav;
+    } else if (lastSectionNav === undefined) {
+      return;
+    }
+
+    var source =
+      plan.sectionNav !== undefined ? plan.sectionNav : lastSectionNav;
+
+    var defaults = {
+      overview: { label: 'ภาพรวม', visible: true },
+      highlights: { label: 'จุดเด่น', visible: true },
+      planInfo: { label: 'ข้อมูลแผน', visible: true },
+      suitable: { label: 'เหมาะกับใคร', visible: true },
+      faq: { label: 'คำถามที่พบบ่อย', visible: true },
+      cta: { label: 'สนใจแผนนี้', visible: true },
+    };
+
+    var raw =
+      source && typeof source === 'object' && !Array.isArray(source)
+        ? source
+        : {};
+
+    Object.keys(defaults).forEach(function (key) {
+      var fallback = defaults[key];
+      var item = raw[key] && typeof raw[key] === 'object' ? raw[key] : {};
+      var label = text(item.label).trim() || fallback.label;
+      var visible = item.visible === false ? false : true;
+
+      if (key === 'cta') {
+        var cta = document.querySelector('.plan-cta');
+        if (!cta) return;
+        cta.classList.toggle('is-section-hidden', !visible);
+        if (isCmsPreview) {
+          cta.style.display = '';
+        } else {
+          cta.style.display = visible ? '' : 'none';
+        }
+        cta.setAttribute('aria-hidden', visible ? 'false' : 'true');
+        return;
+      }
+
+      var domId = key === 'planInfo' ? 'plan-info' : key;
+      var link = document.querySelector(
+        '.plan-sidebar-link[data-section="' + domId + '"]'
+      );
+      if (link) {
+        link.textContent = label;
+        link.classList.toggle('is-nav-hidden', !visible);
+        // In CMS preview keep faded label; on public site hide the link
+        if (isCmsPreview) {
+          link.style.display = '';
+        } else {
+          link.style.display = visible ? '' : 'none';
+        }
+        link.setAttribute('aria-hidden', visible ? 'false' : 'true');
+        if (!visible) link.classList.remove('active');
+      }
+
+      var section = document.getElementById(domId);
+      if (section) {
+        section.style.display = visible ? '' : 'none';
+        section.setAttribute('aria-hidden', visible ? 'false' : 'true');
+        // Sync section heading with nav label (except overview hero)
+        if (key !== 'overview') {
+          var heading = section.querySelector(':scope > h2');
+          if (heading) heading.textContent = label;
+        }
+      }
+    });
+  }
+
+  function applyOverviewBody(plan) {
+    var el = document.getElementById('planOverviewBody');
+    if (!el) return;
+    var html = text(plan.overviewBody).trim();
+    if (!html || html === '<p></p>') {
+      el.innerHTML = '';
+      el.hidden = true;
+      return;
+    }
+    el.innerHTML = rewriteCmsMedia(html);
+    el.hidden = false;
+  }
+
+  var CONTENT_BLOCK_ANCHORS = {
+    overview: '.plan-hero-info',
+    images: '.plan-hero-img',
+    stats: '.plan-stats',
+    highlights: '#highlights',
+    planInfo: '#plan-info',
+    suitable: '#suitable',
+    faq: '#faq',
+    cta: '.plan-cta',
+  };
+
+  function makeContentBlockEl(block) {
+    var wrap = document.createElement('div');
+    wrap.className = 'plan-content-block';
+    wrap.setAttribute('data-cms-content-block', text(block.id));
+    wrap.setAttribute('data-cms-content-part', text(block.part));
+    wrap.setAttribute(
+      'data-cms-content-position',
+      block.position === 'before' ? 'before' : 'after'
+    );
+    wrap.innerHTML = rewriteCmsMedia(block.html || '');
+    return wrap;
+  }
+
+  var lastContentBlocks = undefined;
+
+  function applyContentBlocks(plan) {
+    // Live draft may omit contentBlocks — reuse last known blocks
+    if (plan.contentBlocks !== undefined) {
+      lastContentBlocks = plan.contentBlocks;
+    } else if (lastContentBlocks === undefined) {
+      return;
+    }
+
+    var source =
+      plan.contentBlocks !== undefined ? plan.contentBlocks : lastContentBlocks;
+
+    document.querySelectorAll('[data-cms-content-block]').forEach(function (el) {
+      el.remove();
+    });
+
+    var blocks = asArray(source)
+      .slice()
+      .filter(function (b) {
+        return b && b.id && b.part && text(b.html).trim();
+      })
+      .sort(function (a, b) {
+        var ao = typeof a.sortOrder === 'number' ? a.sortOrder : 0;
+        var bo = typeof b.sortOrder === 'number' ? b.sortOrder : 0;
+        if (ao !== bo) return ao - bo;
+        return text(a.id).localeCompare(text(b.id));
+      });
+
+    Object.keys(CONTENT_BLOCK_ANCHORS).forEach(function (part) {
+      var anchor = document.querySelector(CONTENT_BLOCK_ANCHORS[part]);
+      if (!anchor || !anchor.parentNode) return;
+
+      var before = blocks.filter(function (b) {
+        return b.part === part && b.position === 'before';
+      });
+      var after = blocks.filter(function (b) {
+        return b.part === part && (b.position === 'after' || !b.position);
+      });
+
+      before.forEach(function (block) {
+        anchor.parentNode.insertBefore(makeContentBlockEl(block), anchor);
+      });
+
+      var ref = anchor;
+      after.forEach(function (block) {
+        var wrap = makeContentBlockEl(block);
+        if (ref.nextSibling) {
+          ref.parentNode.insertBefore(wrap, ref.nextSibling);
+        } else {
+          ref.parentNode.appendChild(wrap);
+        }
+        ref = wrap;
+      });
+    });
   }
 
   function applyHero(plan) {
@@ -265,12 +454,15 @@
 
   function applyPlan(plan) {
     applyHero(plan);
+    applyOverviewBody(plan);
     applyStats(plan);
     applyHighlights(plan);
     applyPlanInfo(plan);
     applySuitable(plan);
     applyFaq(plan);
     applyCta(plan);
+    applyContentBlocks(plan);
+    applySectionNav(plan);
     if (typeof lucide !== 'undefined') {
       try { lucide.createIcons(); } catch (e) {}
     }
@@ -278,7 +470,22 @@
 
   document.addEventListener('DOMContentLoaded', async function () {
     var plan = await resolvePlan();
-    if (!plan) return;
+    if (!plan) {
+      var isPreview = location.search.indexOf('cms_preview=1') !== -1;
+      // Keep page empty for live draft preview (parent posts CMS_PREVIEW_PLAN)
+      if (window.CMS_ENABLED && !isPreview) {
+        var hero = document.querySelector('.plan-hero-info h1');
+        var desc = document.querySelector('.plan-hero-desc');
+        if (hero) hero.textContent = 'ไม่พบแผนประกัน';
+        if (desc) desc.textContent = 'แผนนี้อาจถูกเปลี่ยนเป็นฉบับร่าง หรือยังไม่ได้เผยแพร่';
+        document.querySelectorAll(
+          '.plan-stats, .plan-highlights, .plan-info, .plan-suitable, .plan-faq, .plan-cta'
+        ).forEach(function (el) {
+          el.style.display = 'none';
+        });
+      }
+      return;
+    }
     // In CMS preview, wait briefly so parent can push the live draft first
     if (location.search.indexOf('cms_preview=1') !== -1) {
       await new Promise(function (r) { setTimeout(r, 150); });
@@ -288,7 +495,12 @@
   });
 
   window.addEventListener('message', function (event) {
-    if (event.data && event.data.type === 'CMS_PREVIEW_PLAN' && event.data.plan) {
+    if (!event.data || typeof event.data !== 'object') return;
+    if (event.data.type === 'CMS_APPLY_CONTENT_BLOCKS') {
+      applyContentBlocks({ contentBlocks: event.data.contentBlocks });
+      return;
+    }
+    if (event.data.type === 'CMS_PREVIEW_PLAN' && event.data.plan) {
       livePreviewActive = true;
       applyPlan(event.data.plan);
     }

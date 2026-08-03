@@ -5,7 +5,7 @@ import { Prisma, PublishStatus } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { formatDate } from "@/lib/utils";
 import { PageHeader } from "@/components/admin/page-header";
-import { StatusBadge } from "@/components/admin/status-badge";
+import { PublishStatusSelect } from "@/components/admin/publish-status-select";
 import { DeletePlanButton } from "@/components/plans/delete-plan-button";
 import { PinPlanButton } from "@/components/plans/pin-plan-button";
 import { PlansFilters } from "@/components/plans/plans-filters";
@@ -163,7 +163,11 @@ export default async function PlansListPage({ searchParams }: Props) {
                         {categoryLabel[plan.categoryKey] || plan.categoryKey}
                       </td>
                       <td className="px-4 py-3">
-                        <StatusBadge status={plan.status} />
+                        <PublishStatusSelect
+                          resource="plans"
+                          id={plan.id}
+                          status={plan.status}
+                        />
                       </td>
                       <td className="px-4 py-3">{plan.sortOrder}</td>
                       <td className="px-4 py-3 text-slate-500">

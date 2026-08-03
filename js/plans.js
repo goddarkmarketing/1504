@@ -10,7 +10,8 @@ async function hydratePlansFromCms() {
   if (!window.CmsApi || !window.CMS_ENABLED) return false;
 
   const plans = await CmsApi.getPlans();
-  if (!Array.isArray(plans) || !plans.length) return false;
+  // CMS responded: always replace static markup (even when empty / unpublished)
+  if (!Array.isArray(plans)) return false;
 
   const lifeGrid = document.querySelector('#life-insurance .life-cards-grid');
   const nonlifeGrid = document.querySelector('#nonlife-insurance .life-cards-grid');
@@ -18,13 +19,15 @@ async function hydratePlansFromCms() {
   const life = plans.filter((p) => p.group === 'LIFE');
   const nonlife = plans.filter((p) => p.group === 'NONLIFE');
 
-  if (lifeGrid && life.length) {
-    lifeGrid.innerHTML = life.map(renderPlanCard).join('');
+  if (lifeGrid) {
+    lifeGrid.innerHTML = life.length
+      ? life.map(renderPlanCard).join('')
+      : '<p class="cms-empty-note" style="grid-column:1/-1;padding:1rem;color:#64748b">ยังไม่มีแผนประกันชีวิตที่เผยแพร่</p>';
   }
-  if (nonlifeGrid && nonlife.length) {
+  if (nonlifeGrid) {
     // Keep the "อื่นๆ / ติดต่อเรา" card if present in original markup style
     nonlifeGrid.innerHTML =
-      nonlife.map(renderPlanCard).join('') + renderOtherCard();
+      (nonlife.length ? nonlife.map(renderPlanCard).join('') : '') + renderOtherCard();
   }
 
   return true;

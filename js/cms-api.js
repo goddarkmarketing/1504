@@ -42,7 +42,7 @@
       var res = await fetch(base + fetchPath, {
         method: 'GET',
         headers: { Accept: 'application/json' },
-        cache: isPreview || path.indexOf('/settings') !== -1 ? 'no-store' : 'default',
+        cache: 'no-store',
         signal: controller ? controller.signal : undefined,
         ...(options || {}),
       });
@@ -162,7 +162,7 @@
         typeof location !== 'undefined' &&
         location.search.indexOf('cms_preview=1') !== -1
       ) {
-        extra = '?preview=1';
+        extra = '?cms_preview=1';
       }
       return cmsFetch('/api/public/articles/' + encodeURIComponent(slug) + extra);
     },
@@ -188,7 +188,16 @@
       return cmsFetch('/api/public/plans' + (q ? '?' + q : ''));
     },
     getPlan: function (slug) {
-      return cmsFetch('/api/public/plans/' + encodeURIComponent(slug));
+      var extra = '';
+      if (
+        typeof location !== 'undefined' &&
+        location.search.indexOf('cms_preview=1') !== -1
+      ) {
+        extra = '?cms_preview=1';
+      }
+      return cmsFetch(
+        '/api/public/plans/' + encodeURIComponent(slug) + extra
+      );
     },
     getPage: function (slug) {
       return cmsFetch('/api/public/pages/' + encodeURIComponent(slug));

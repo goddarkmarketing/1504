@@ -72,25 +72,34 @@ async function hydrateNewsFromCms() {
   if (!window.CmsApi || !window.CMS_ENABLED) return false;
 
   const items = await CmsApi.getArticles({ limit: '50', kind: 'NEWS' });
-  if (!Array.isArray(items) || !items.length) return false;
+  // CMS responded: always replace static markup (even when empty / unpublished)
+  if (!Array.isArray(items)) return false;
 
   const mapped = items.map(CmsApi.mapListArticle);
   const newsItems = mapped.filter((p) => !isCareerPost(p));
   const careerItems = mapped.filter(isCareerPost);
+  const emptyNote =
+    '<p class="cms-empty-note" style="padding:1rem;color:#64748b">ยังไม่มีรายการที่เผยแพร่</p>';
 
   const track = document.getElementById('newsTrack');
-  if (track && newsItems.length) {
-    track.innerHTML = newsItems.slice(0, 8).map((p) => newsCardHtml(p, 'news')).join('');
+  if (track) {
+    track.innerHTML = newsItems.length
+      ? newsItems.slice(0, 8).map((p) => newsCardHtml(p, 'news')).join('')
+      : emptyNote;
   }
 
   const grid = document.querySelector('.news-cards-grid');
-  if (grid && newsItems.length) {
-    grid.innerHTML = newsItems.map((p) => newsCardHtml(p, 'news')).join('');
+  if (grid) {
+    grid.innerHTML = newsItems.length
+      ? newsItems.map((p) => newsCardHtml(p, 'news')).join('')
+      : emptyNote;
   }
 
   const careerGrid = document.querySelector('.career-articles-grid');
-  if (careerGrid && careerItems.length) {
-    careerGrid.innerHTML = careerItems.map(careerCardHtml).join('');
+  if (careerGrid) {
+    careerGrid.innerHTML = careerItems.length
+      ? careerItems.map(careerCardHtml).join('')
+      : emptyNote;
   }
 
   if (typeof lucide !== 'undefined') lucide.createIcons();

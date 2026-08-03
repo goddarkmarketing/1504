@@ -96,6 +96,20 @@ body:has(.plan-detail-section) main {
   background: rgba(200,155,60,0.04);
 }
 
+/* Hidden section — keep label visible but faded (CMS preview) */
+.plan-sidebar-link.is-nav-hidden {
+  color: #cbd5e1;
+  opacity: 0.55;
+  font-weight: 500;
+}
+
+.plan-sidebar-link.is-nav-hidden:hover,
+.plan-sidebar-link.is-nav-hidden.active {
+  color: #94a3b8;
+  border-left-color: #e2e8f0;
+  background: transparent;
+}
+
 .plan-sidebar-back {
   display: flex;
   align-items: center;
@@ -328,6 +342,117 @@ body:has(.plan-detail-section) main {
 .btn-brochure svg {
   width: 16px;
   height: 16px;
+}
+
+/* Rich overview body from CMS (HTML + images) */
+.plan-overview-body {
+  margin: 28px 0 8px;
+  color: var(--gray-700, #334155);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.plan-overview-body:empty,
+.plan-overview-body[hidden] {
+  display: none !important;
+}
+
+.plan-overview-body h2 {
+  margin: 1.25em 0 0.5em;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--navy, #0b2e59);
+}
+
+.plan-overview-body h3 {
+  margin: 1.1em 0 0.4em;
+  font-size: 1.05rem;
+  font-weight: 650;
+  color: var(--navy, #0b2e59);
+}
+
+.plan-overview-body p {
+  margin: 0 0 0.9em;
+}
+
+.plan-overview-body ul,
+.plan-overview-body ol {
+  margin: 0 0 1em;
+  padding-left: 1.35em;
+}
+
+.plan-overview-body li {
+  margin: 0.25em 0;
+}
+
+.plan-overview-body img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 1rem 0;
+  border-radius: 12px;
+}
+
+.plan-overview-body a {
+  color: var(--navy, #0b2e59);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Freeform content blocks inserted before/after plan sections */
+.plan-content-block {
+  margin: 28px 0;
+  color: var(--gray-700, #334155);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.plan-content-block:empty {
+  display: none !important;
+}
+
+.plan-content-block h2 {
+  margin: 1.25em 0 0.5em;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--navy, #0b2e59);
+}
+
+.plan-content-block h3 {
+  margin: 1.1em 0 0.4em;
+  font-size: 1.05rem;
+  font-weight: 650;
+  color: var(--navy, #0b2e59);
+}
+
+.plan-content-block p {
+  margin: 0 0 0.9em;
+}
+
+.plan-content-block ul,
+.plan-content-block ol {
+  margin: 0 0 1em;
+  padding-left: 1.35em;
+}
+
+.plan-content-block li {
+  margin: 0.25em 0;
+}
+
+.plan-content-block img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 1rem 0;
+  border-radius: 12px;
+}
+
+.plan-content-block a {
+  color: var(--navy, #0b2e59);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 /* Stats — 4 ต่อแถว; ใบที่ 5+ ขึ้นแถวใหม่เริ่มคอลัมน์แรก */
@@ -565,6 +690,14 @@ body:has(.plan-detail-section) main {
 /* CTA */
 .plan-cta {
   margin-top: 40px;
+}
+
+/* Hidden in CMS preview — faded so it remains editable */
+.plan-cta.is-section-hidden {
+  opacity: 0.45;
+  filter: grayscale(0.25);
+  outline: 2px dashed #94a3b8;
+  outline-offset: 4px;
 }
 
 .plan-cta-inner {

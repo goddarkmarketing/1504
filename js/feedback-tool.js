@@ -1,6 +1,6 @@
 /**
- * Website Feedback Tool — loads only when ?feedback=1 or preview feedback mode.
- * html2canvas is fetched lazily on first capture.
+ * Website Feedback Tool — loads only when ?feedback=1 (client review link).
+ * Not used during CMS visual preview (cms_preview=1).
  */
 (function (global) {
   'use strict';
@@ -28,8 +28,7 @@
   }
 
   function isFeedbackModeUrl() {
-    var p = qs();
-    return p.get('feedback') === '1' || p.get('cms_preview') === '1';
+    return qs().get('feedback') === '1';
   }
 
   function getQueryToken() {
