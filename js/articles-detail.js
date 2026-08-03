@@ -196,7 +196,8 @@
         CmsApi.getArticles({ limit: '50', kind: 'ARTICLE' }),
       ]);
 
-      if (Array.isArray(list) && list.length) {
+      const cmsReachable = Array.isArray(list);
+      if (cmsReachable && list.length) {
         cmsList = list.map(CmsApi.mapListArticle);
       }
 
@@ -204,8 +205,16 @@
         return { post: CmsApi.mapDetailArticle(detail), cmsList, source: 'cms' };
       }
 
-      // CMS is online but item is missing/unpublished — do not fall back to static HTML
-      return { post: null, cmsList, source: 'cms-missing' };
+      // CMS reachable but this slug is missing/unpublished — try static, else not found
+      if (cmsReachable) {
+        const staticPosts = getStaticPosts();
+        if (staticPosts[id]) {
+          return { post: staticPosts[id], cmsList, source: 'static' };
+        }
+        return { post: null, cmsList, source: 'cms-missing' };
+      }
+
+      // CMS unreachable (timeout/5xx) — fall back to static content
     }
 
     const staticPosts = getStaticPosts();

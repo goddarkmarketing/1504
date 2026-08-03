@@ -233,7 +233,8 @@
         CmsApi.getArticles({ limit: '50', kind: 'NEWS' }),
       ]);
 
-      if (Array.isArray(list) && list.length) {
+      const cmsReachable = Array.isArray(list);
+      if (cmsReachable && list.length) {
         const mapped = list.map(CmsApi.mapListArticle);
         cmsList =
           type === 'career'
@@ -249,8 +250,11 @@
         return { post: CmsApi.mapDetailArticle(detail), cmsList, source: 'cms' };
       }
 
-      // CMS is online but item is missing/unpublished — do not fall back to static HTML
-      return { post: null, cmsList, source: 'cms-missing' };
+      if (cmsReachable) {
+        // Prefer static for known IDs when CMS has no published match
+      } else {
+        // CMS unreachable — fall through to static
+      }
     }
 
     if (typeof REVIEWS_POSTS !== 'undefined') {
