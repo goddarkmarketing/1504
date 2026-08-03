@@ -261,13 +261,27 @@
     if (!draft) return;
     const bodyHtml = ensureHeadingIds(draft.body || '');
     const sections = sectionsFromHtml(bodyHtml);
+    let image = draft.image || '';
+    if (image && image.charAt(0) === '/' && !/^https?:\/\//i.test(image)) {
+      if (window.CmsApi && typeof CmsApi.mediaUrl === 'function') {
+        image = CmsApi.mediaUrl(image);
+      } else {
+        try {
+          const adminMatch = location.search.match(/[?&]cms_admin=([^&]+)/);
+          if (adminMatch && adminMatch[1]) {
+            image =
+              decodeURIComponent(adminMatch[1]).replace(/\/$/, '') + image;
+          }
+        } catch (e) {}
+      }
+    }
     const post = {
       title: draft.title || '',
       excerpt: draft.excerpt || '',
       category: draft.category || 'บทความ',
       body: bodyHtml,
       sections,
-      image: draft.image || 'assets/images/logo.jpg',
+      image: image || 'assets/images/logo.jpg',
       imageAlt: draft.imageAlt || draft.title || '',
       date: '',
       readTime: String(estimateReadTime(bodyHtml)),

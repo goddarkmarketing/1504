@@ -48,6 +48,16 @@ function CharHint({
   );
 }
 
+/** Preview iframe runs on the public site — relative /api/uploads must be CMS-absolute. */
+function absoluteCmsMediaUrl(url: string | null | undefined) {
+  if (!url) return "";
+  if (/^https?:\/\//i.test(url) || url.startsWith("data:")) return url;
+  if (url.startsWith("/") && typeof window !== "undefined") {
+    return `${window.location.origin}${url}`;
+  }
+  return url;
+}
+
 export function EditArticleForm({
   article,
   categories,
@@ -131,7 +141,7 @@ export function EditArticleForm({
             excerpt: draft.excerpt,
             body: draft.body,
             category: categoryName,
-            image: draft.coverUrl || "",
+            image: absoluteCmsMediaUrl(draft.coverUrl),
             imageAlt: draft.title,
             metaTitle: draft.metaTitle || draft.title,
             metaDescription: draft.metaDescription || draft.excerpt,
