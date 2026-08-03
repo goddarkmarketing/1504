@@ -159,25 +159,30 @@
 .news-cards-grid .featured-card .card-meta {
   margin-top: auto;
   padding-top: 14px;
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "date stats"
+    "btn btn";
   align-items: center;
-  justify-content: flex-start;
-  gap: 8px 10px;
+  column-gap: 10px;
   row-gap: 10px;
 }
 
 .news-highlight .featured-card .card-meta .card-date,
 .news-cards-grid .featured-card .card-meta .card-date {
+  grid-area: date;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   margin: 0;
-  flex: 1 1 auto;
   min-width: 0;
   font-size: 0.78rem;
   font-weight: 500;
   color: var(--gray-400);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .news-highlight .featured-card .card-meta .card-date svg,
@@ -189,40 +194,52 @@
 
 .news-highlight .featured-card .card-meta .btn-read,
 .news-cards-grid .featured-card .card-meta .btn-read {
-  order: 3;
-  flex: 1 1 100%;
+  grid-area: btn;
+  justify-self: start;
   width: fit-content;
   max-width: 100%;
   margin: 0;
   min-height: 36px;
   padding: 8px 16px;
-  align-self: flex-start;
 }
 
 .news-highlight .featured-card .card-meta .stat-pair,
 .news-cards-grid .featured-card .card-meta .stat-pair {
+  grid-area: stats;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-left: auto;
+  margin: 0;
   flex-shrink: 0;
-  padding: 5px 10px;
-  border: 1px solid var(--gray-100);
-  border-radius: 999px;
-  background: var(--gray-50);
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
 }
 
 .news-highlight .featured-card .card-meta .stat-item,
 .news-cards-grid .featured-card .card-meta .stat-item {
-  gap: 3px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 4px 8px;
+  border: 1px solid var(--gray-100);
+  border-radius: 999px;
+  background: var(--gray-50);
+  box-shadow: none;
+  text-align: left;
   font-size: 0.72rem;
+  font-weight: 500;
   color: var(--gray-600);
+  white-space: nowrap;
 }
 
 .news-highlight .featured-card .card-meta .stat-item svg,
 .news-cards-grid .featured-card .card-meta .stat-item svg {
   width: 13px;
   height: 13px;
+  flex-shrink: 0;
 }
 
 .news-highlight .featured-card .card-meta .card-share,
@@ -263,7 +280,8 @@
   gap: 24px;
 }
 
-.stat-item {
+.stats-band .stat-item,
+.stats-grid > .stat-item {
   text-align: center;
   background: var(--white);
   border: 1px solid rgba(11,46,89,0.06);
@@ -272,7 +290,8 @@
   padding: 28px 16px;
 }
 
-.stat-item .stat-icon {
+.stats-band .stat-item .stat-icon,
+.stats-grid > .stat-item .stat-icon {
   width: 56px;
   height: 56px;
   margin: 0 auto 14px;
@@ -284,12 +303,14 @@
   color: var(--navy);
 }
 
-.stat-item .stat-icon svg {
+.stats-band .stat-item .stat-icon svg,
+.stats-grid > .stat-item .stat-icon svg {
   width: 26px;
   height: 26px;
 }
 
-.stat-item .stat-number {
+.stats-band .stat-item .stat-number,
+.stats-grid > .stat-item .stat-number {
   font-size: 1.8rem;
   font-weight: 800;
   color: var(--navy);
@@ -297,7 +318,8 @@
   line-height: 1;
 }
 
-.stat-item .stat-label {
+.stats-band .stat-item .stat-label,
+.stats-grid > .stat-item .stat-label {
   font-size: 0.85rem;
   color: var(--gray-500);
 }
@@ -462,36 +484,57 @@
 }
 
 .career-section .article-card-footer {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "date stats"
+    "btn btn";
   align-items: center;
-  justify-content: flex-start;
-  gap: 8px 12px;
+  column-gap: 10px;
   row-gap: 10px;
   padding-top: 14px;
   margin-top: auto;
 }
 
 .career-section .article-card-footer .article-date {
-  flex: 1 1 auto;
+  grid-area: date;
   min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .career-section .article-card-footer .stat-pair {
-  margin-left: auto;
-  flex-shrink: 0;
+  grid-area: stats;
+  margin: 0;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 5px 10px;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+.career-section .article-card-footer .stat-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 4px 8px;
   border: 1px solid var(--gray-100);
   border-radius: 999px;
   background: var(--gray-50);
+  box-shadow: none;
+  text-align: left;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--gray-600);
+  white-space: nowrap;
 }
 
 .career-section .article-card-footer .btn-read {
-  order: 3;
-  flex: 1 1 100%;
+  grid-area: btn;
+  justify-self: start;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -505,7 +548,7 @@
   border-radius: var(--radius-sm);
   width: fit-content;
   max-width: 100%;
-  margin-left: 0;
+  margin: 0;
   transition: background 0.3s ease;
 }
 
