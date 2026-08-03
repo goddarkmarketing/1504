@@ -4,12 +4,21 @@ import { createHash, randomBytes } from "crypto";
 
 export const INSTALL_LOCK = ".installed";
 
+/** CMS app root (handles monorepo deploy where cwd may be repo root). */
+export function resolveCmsRoot() {
+  const cwd = process.cwd();
+  if (existsSync(path.join(cwd, "prisma", "schema.prisma"))) return cwd;
+  const nested = path.join(cwd, "cms");
+  if (existsSync(path.join(nested, "prisma", "schema.prisma"))) return nested;
+  return cwd;
+}
+
 export function installLockPath() {
-  return path.join(process.cwd(), INSTALL_LOCK);
+  return path.join(resolveCmsRoot(), INSTALL_LOCK);
 }
 
 export function envPath() {
-  return path.join(process.cwd(), ".env");
+  return path.join(resolveCmsRoot(), ".env");
 }
 
 export function isInstalled() {

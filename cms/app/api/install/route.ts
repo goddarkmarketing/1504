@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
-import { execSync } from "child_process";
-import { writeFileSync } from "fs";
+import { execFileSync } from "child_process";
+import { existsSync, writeFileSync } from "fs";
+import path from "path";
 import { PrismaClient } from "@prisma/client";
 import { z } from "zod";
 import {
@@ -10,6 +11,7 @@ import {
   generateSecret,
   isInstalled,
   readInstallLock,
+  resolveCmsRoot,
   writeInstallLock,
 } from "@/lib/install";
 
@@ -69,19 +71,46 @@ async function ensureDatabase(databaseUrl: string) {
   }
 }
 
-function run(cmd: string, env: NodeJS.ProcessEnv) {
-  execSync(cmd, {
-    stdio: "pipe",
-    env,
-    cwd: process.cwd(),
-    encoding: "utf8",
-  });
+/** Plesk Passenger often has no `npx`/`node` on PATH — call binaries via process.execPath. */
+function installEnv(base: NodeJS.ProcessEnv, appRoot: string): NodeJS.ProcessEnv {
+  const nodeDir = path.dirname(process.execPath);
+  const localBin = path.join(appRoot, "node_modules", ".bin");
+  const joined = [localBin, nodeDir, base.PATH || ""].filter(Boolean).join(path.delimiter);
+  return {
+    ...base,
+    PATH: joined,
+  };
+}
+
+function resolveTool(appRoot: string, candidates: string[]) {
+  for (const rel of candidates) {
+    const full = path.join(appRoot, rel);
+    if (existsSync(full)) return full;
+  }
+  throw new Error(`ไม่พบเครื่องมือติดตั้ง: ${candidates[0]} (ตรวจว่า NPM Install ในโฟลเดอร์ cms สำเร็จ)`);
+}
+
+function runNode(toolPath: string, args: string[], env: NodeJS.ProcessEnv, cwd: string) {
+  try {
+    return execFileSync(process.execPath, [toolPath, ...args], {
+      stdio: "pipe",
+      env,
+      cwd,
+      encoding: "utf8",
+      maxBuffer: 8 * 1024 * 1024,
+    });
+  } catch (e) {
+    const err = e as { stdout?: string; stderr?: string; message?: string };
+    const detail = [err.stderr, err.stdout, err.message].filter(Boolean).join("\n");
+    throw new Error(detail || "คำสั่งติดตั้งล้มเหลว");
+  }
 }
 
 export async function GET() {
   return NextResponse.json({
     installed: isInstalled(),
     lock: readInstallLock(),
+    cmsRoot: resolveCmsRoot(),
   });
 }
 
@@ -112,6 +141,7 @@ export async function POST(req: Request) {
     );
   }
 
+  const appRoot = resolveCmsRoot();
   const secret = generateSecret();
   const envContent = buildEnvFile(input, databaseUrl, secret);
 
@@ -128,16 +158,19 @@ export async function POST(req: Request) {
     );
   }
 
-  const childEnv: NodeJS.ProcessEnv = {
-    ...process.env,
-    DATABASE_URL: databaseUrl,
-    NEXTAUTH_URL: input.siteUrl.replace(/\/$/, ""),
-    NEXTAUTH_SECRET: secret,
-    ADMIN_EMAIL: input.adminEmail.trim().toLowerCase(),
-    ADMIN_PASSWORD: input.adminPassword,
-    ADMIN_NAME: input.adminName || "Admin",
-    ADMIN_RESET_PASSWORD: "1",
-  };
+  const childEnv = installEnv(
+    {
+      ...process.env,
+      DATABASE_URL: databaseUrl,
+      NEXTAUTH_URL: input.siteUrl.replace(/\/$/, ""),
+      NEXTAUTH_SECRET: secret,
+      ADMIN_EMAIL: input.adminEmail.trim().toLowerCase(),
+      ADMIN_PASSWORD: input.adminPassword,
+      ADMIN_NAME: input.adminName || "Admin",
+      ADMIN_RESET_PASSWORD: "1",
+    },
+    appRoot
+  );
 
   // Apply to current process for any in-request usage
   Object.assign(process.env, childEnv);
@@ -149,19 +182,22 @@ export async function POST(req: Request) {
   }
 
   try {
-    run("npx prisma migrate deploy", childEnv);
-    run("npx prisma generate", childEnv);
-    run("npx tsx prisma/seed.ts", childEnv);
+    const prismaCli = resolveTool(appRoot, ["node_modules/prisma/build/index.js"]);
+    const tsxCli = resolveTool(appRoot, [
+      "node_modules/tsx/dist/cli.mjs",
+      "node_modules/tsx/dist/cli.js",
+      "node_modules/tsx/dist/cli.cjs",
+    ]);
+
+    runNode(prismaCli, ["migrate", "deploy"], childEnv, appRoot);
+    runNode(prismaCli, ["generate"], childEnv, appRoot);
+    runNode(tsxCli, ["prisma/seed.ts"], childEnv, appRoot);
   } catch (e) {
-    const detail =
-      e && typeof e === "object" && "stderr" in e
-        ? String((e as { stderr?: string }).stderr || "")
-        : e instanceof Error
-          ? e.message
-          : String(e);
+    const detail = e instanceof Error ? e.message : String(e);
     return NextResponse.json(
       {
-        error: "ติดตั้งฐานข้อมูลไม่สำเร็จ — ตรวจค่า DB Host/ชื่อฐานข้อมูล/User/Password ใน Plesk",
+        error:
+          "ติดตั้งฐานข้อมูลไม่สำเร็จ — ตรวจค่า DB Host/ชื่อฐานข้อมูล/User/Password ใน Plesk หรือดูรายละเอียดด้านล่าง",
         detail: detail.slice(0, 4000),
       },
       { status: 500 }
