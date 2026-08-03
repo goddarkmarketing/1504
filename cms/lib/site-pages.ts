@@ -134,13 +134,12 @@ export function getSitePage(slug: string) {
   return sitePages.find((p) => p.slug === slug);
 }
 
+import { resolvePublicSiteUrl } from "@/lib/public-site-url";
+
 export function frontendPreviewUrl(slug: string, cmsOrigin: string) {
   const page = getSitePage(slug);
   if (!page) return "";
-  let base = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || "";
-  if (!base || /localhost|127\.0\.0\.1/.test(cmsOrigin)) {
-    base = "http://localhost/1504";
-  }
+  const base = resolvePublicSiteUrl(cmsOrigin);
   const admin = cmsOrigin.replace(/\/$/, "");
   return `${base}/${page.frontendFile}?cms_preview=1&cms_admin=${encodeURIComponent(admin)}`;
 }

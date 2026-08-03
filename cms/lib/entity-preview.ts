@@ -1,5 +1,7 @@
 /** Build frontend preview URLs for plan / article detail pages. */
 
+import { resolvePublicSiteUrl } from "@/lib/public-site-url";
+
 const FALLBACK_PLAN_HTML = "plan-detail.html";
 
 /** Static plan templates that ship with the site */
@@ -19,11 +21,7 @@ const KNOWN_PLAN_HTML = new Set([
 ]);
 
 function siteBase(cmsOrigin: string) {
-  let base = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || "";
-  if (!base || /localhost|127\.0\.0\.1|192\.168\.|10\./.test(cmsOrigin)) {
-    base = "http://localhost/1504";
-  }
-  return base;
+  return resolvePublicSiteUrl(cmsOrigin);
 }
 
 /**
@@ -107,14 +105,13 @@ export function stripPreviewParams(url: string) {
 
 /** Client-safe site URL for "ดูตัวอย่าง" / open site links */
 export function buildSitePlanUrl(pageUrl: string, slug?: string) {
-  const envBase = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || "";
-  let site = envBase || "http://localhost/1504";
+  let site = resolvePublicSiteUrl(
+    typeof window !== "undefined" ? window.location.origin : undefined
+  );
   if (
     typeof window !== "undefined" &&
     /localhost|127\.0\.0\.1/.test(window.location.hostname)
   ) {
-    site = "http://localhost/1504";
-  } else if (!envBase || /localhost|127\.0\.0\.1/.test(envBase)) {
     site = "http://localhost/1504";
   }
   const raw =
