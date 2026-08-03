@@ -39,7 +39,7 @@ function newsCardHtml(post, type) {
       <h3>${title}</h3>
       <p>${excerpt}</p>
       <div class="card-meta">
-        <span class="card-views"><i data-lucide="calendar"></i> ${date}</span>
+        <span class="card-date"><i data-lucide="calendar"></i> ${date}</span>
         <span class="btn-read">อ่านต่อ <i data-lucide="arrow-right"></i></span>
       </div>
     </div>

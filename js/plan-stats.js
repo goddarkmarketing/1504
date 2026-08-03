@@ -321,11 +321,16 @@
     target.querySelectorAll('.card-share').forEach((el) => el.remove());
 
     if (!target.querySelector('[data-stats-id]')) {
-      const viewEl = target.querySelector('.card-views, .article-views, .articles-card-views');
+      const viewEl = target.querySelector(
+        '.card-views, .article-views, .articles-card-views, .card-date'
+      );
       const isDate =
         viewEl &&
-        (viewEl.querySelector('[data-lucide="calendar"]') ||
-          /ม\.ค\.|ก\.พ\.|มี\.ค\.|เม\.ย\.|พ\.ค\.|มิ\.ย\.|ก\.ค\.|ส\.ค\.|ก\.ย\.|ต\.ค\.|พ\.ย\.|ธ\.ค\./.test(viewEl.textContent || ''));
+        (viewEl.classList.contains('card-date') ||
+          viewEl.querySelector('[data-lucide="calendar"]') ||
+          /ม\.ค\.|ก\.พ\.|มี\.ค\.|เม\.ย\.|พ\.ค\.|มิ\.ย\.|ก\.ค\.|ส\.ค\.|ก\.ย\.|ต\.ค\.|พ\.ย\.|ธ\.ค\./.test(
+            viewEl.textContent || ''
+          ));
 
       if (viewEl && !isDate) {
         viewEl.outerHTML = statsPairHtml(id);
