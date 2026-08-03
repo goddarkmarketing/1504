@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { mediaPublicUrl } from "@/lib/uploads";
 
 type Ctx = { params: Promise<{ slug: string }> };
 
@@ -35,7 +36,14 @@ export async function GET(req: Request, ctx: Ctx) {
     return NextResponse.json({ error: "Not found" }, { status: 404 });
   }
 
-  return NextResponse.json(article, {
+  const payload = {
+    ...article,
+    coverMedia: article.coverMedia
+      ? { ...article.coverMedia, url: mediaPublicUrl(article.coverMedia.url) }
+      : null,
+  };
+
+  return NextResponse.json(payload, {
     headers: {
       "Access-Control-Allow-Origin": "*",
       "Cache-Control": preview

@@ -143,7 +143,15 @@ export function MediaLibrary({ initialItems }: { initialItems: MediaRow[] }) {
           <Card key={item.id} className="overflow-hidden">
             <div className="aspect-square bg-slate-100">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={item.url} alt={item.alt || item.originalName} className="h-full w-full object-cover" />
+              <img
+                src={
+                  item.url.startsWith("/uploads/")
+                    ? `/api/uploads/${item.url.slice("/uploads/".length)}`
+                    : item.url
+                }
+                alt={item.alt || item.originalName}
+                className="h-full w-full object-cover"
+              />
             </div>
             <CardContent className="space-y-2 p-2">
               <div className="min-w-0">

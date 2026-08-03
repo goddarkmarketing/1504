@@ -32,7 +32,8 @@ npm run dev
    **แบบ A — Application Root = ราก repo (แนะนำถ้า deploy ทั้ง monorepo)**  
    - Application Root → `httpdocs/cms`  
    - Application Startup File → `start.js` (ไฟล์ที่ราก repo จะส่งต่อไป `cms/start.js`)  
-   - Document Root → `httpdocs/cms/cms/.next/static` (หลัง build)  
+   - Document Root → `httpdocs/cms/cms/.next/static` (หลัง build)
+   - ไฟล์อัปโหลดเสิร์ฟผ่าน `/api/uploads/...` (ไม่พึ่ง Document Root)  
    - Mode → production  
    - จากนั้น **NPM install** → **Run script → `build`** (สคริปต์ที่รากจะรันในโฟลเดอร์ `cms`)
 

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { ArticleKind } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
+import { mediaPublicUrl } from "@/lib/uploads";
 
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
@@ -43,7 +44,14 @@ export async function GET(req: Request) {
     },
   });
 
-  return NextResponse.json(articles, {
+  const payload = articles.map((article) => ({
+    ...article,
+    coverMedia: article.coverMedia
+      ? { ...article.coverMedia, url: mediaPublicUrl(article.coverMedia.url) }
+      : null,
+  }));
+
+  return NextResponse.json(payload, {
     headers: {
       "Access-Control-Allow-Origin": "*",
       "Cache-Control": "private, no-cache, must-revalidate",

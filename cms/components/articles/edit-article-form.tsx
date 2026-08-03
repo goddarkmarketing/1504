@@ -80,7 +80,13 @@ export function EditArticleForm({
   const [isPinned, setIsPinned] = useState(Boolean(article.isPinned));
   const [categoryId, setCategoryId] = useState(article.categoryId || "");
   const [coverMediaId, setCoverMediaId] = useState<string | null>(article.coverMediaId);
-  const [coverUrl, setCoverUrl] = useState<string | null>(article.coverMedia?.url || null);
+  const [coverUrl, setCoverUrl] = useState<string | null>(
+    article.coverMedia?.url
+      ? article.coverMedia.url.startsWith("/uploads/")
+        ? `/api/uploads/${article.coverMedia.url.slice("/uploads/".length)}`
+        : article.coverMedia.url
+      : null
+  );
   const [metaTitle, setMetaTitle] = useState(article.metaTitle || "");
   const [metaDescription, setMetaDescription] = useState(article.metaDescription || "");
   const [loading, setLoading] = useState(false);

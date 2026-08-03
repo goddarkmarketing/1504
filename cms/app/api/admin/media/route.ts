@@ -7,8 +7,13 @@ import {
   MAX_UPLOAD_BYTES,
   extensionForMime,
   makeUploadFilename,
+  mediaPublicUrl,
   saveUploadFile,
 } from "@/lib/uploads";
+
+function withPublicUrl<T extends { url: string }>(item: T): T {
+  return { ...item, url: mediaPublicUrl(item.url) };
+}
 
 export async function GET() {
   const auth = await requireApiSession();
@@ -22,7 +27,7 @@ export async function GET() {
     },
   });
 
-  return NextResponse.json(items);
+  return NextResponse.json(items.map(withPublicUrl));
 }
 
 export async function POST(req: Request) {
@@ -78,5 +83,5 @@ export async function POST(req: Request) {
     meta: { filename, size: file.size },
   });
 
-  return NextResponse.json(media, { status: 201 });
+  return NextResponse.json(withPublicUrl(media), { status: 201 });
 }
