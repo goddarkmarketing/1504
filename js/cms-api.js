@@ -37,7 +37,7 @@
       if (controller) {
         timer = setTimeout(function () {
           controller.abort();
-        }, 4000);
+        }, 20000);
       }
       var res = await fetch(base + fetchPath, {
         method: 'GET',

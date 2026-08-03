@@ -200,8 +200,8 @@ const sampleNews: SeedNews[] = [
   },
 ];
 
-async function main() {
-  const admin = await prisma.user.findFirst({
+async function seedNewsArticles(client: PrismaClient) {
+  const admin = await client.user.findFirst({
     where: { role: "ADMIN" },
     orderBy: { createdAt: "asc" },
   });
@@ -216,7 +216,7 @@ async function main() {
 
   const categoryIds: Record<string, string> = {};
   for (const cat of newsCats) {
-    const row = await prisma.category.upsert({
+    const row = await client.category.upsert({
       where: { slug: cat.slug },
       update: { name: cat.name, type: "NEWS" },
       create: { name: cat.name, slug: cat.slug, type: "NEWS" },
@@ -225,7 +225,7 @@ async function main() {
   }
 
   for (const item of sampleNews) {
-    await prisma.article.upsert({
+    await client.article.upsert({
       where: { slug: item.slug },
       update: {
         title: item.title,
@@ -259,13 +259,13 @@ async function main() {
 
   for (const item of sampleNews) {
     if (!item.imageUrl) continue;
-    const article = await prisma.article.findUnique({
+    const article = await client.article.findUnique({
       where: { slug: item.slug },
       select: { id: true, coverMediaId: true },
     });
     if (!article || article.coverMediaId) continue;
 
-    const media = await prisma.media.create({
+    const media = await client.media.create({
       data: {
         url: item.imageUrl,
         alt: item.title,
@@ -276,13 +276,13 @@ async function main() {
         createdById: admin.id,
       },
     });
-    await prisma.article.update({
+    await client.article.update({
       where: { id: article.id },
       data: { coverMediaId: media.id },
     });
   }
 
-  const newsCount = await prisma.article.count({ where: { kind: "NEWS" } });
+  const newsCount = await client.article.count({ where: { kind: "NEWS" } });
   console.log(`Seeded NEWS articles: ${newsCount}`);
   console.log(
     "Categories:",
@@ -290,11 +290,23 @@ async function main() {
   );
 }
 
-main()
-  .catch((e) => {
-    console.error(e);
-    process.exit(1);
-  })
-  .finally(async () => {
-    await prisma.$disconnect();
-  });
+export { seedNewsArticles };
+
+async function main() {
+  await seedNewsArticles(prisma);
+}
+
+const invokedDirectly = /seed-news\.(ts|js|mjs|cjs)$/i.test(
+  String(process.argv[1] || "").replace(/\\/g, "/")
+);
+
+if (invokedDirectly) {
+  main()
+    .catch((e) => {
+      console.error(e);
+      process.exit(1);
+    })
+    .finally(async () => {
+      await prisma.$disconnect();
+    });
+}

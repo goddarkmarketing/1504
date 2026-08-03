@@ -12,6 +12,7 @@
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
     "db:seed": "tsx prisma/seed.ts",
+    "db:seed-news": "tsx prisma/seed-news.ts",
     "db:seed-media": "tsx prisma/seed-media.ts",
     "db:setup": "tsx scripts/setup-database.ts",
     "db:studio": "prisma studio",

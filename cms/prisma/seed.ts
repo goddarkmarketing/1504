@@ -4,6 +4,7 @@ import { seedMedia } from "./seed-media";
 import { seedHomePage } from "./seed-home";
 import { seedSitePages } from "./seed-pages";
 import { seedMenusAndBanners } from "./seed-menus-banners";
+import { seedNewsArticles } from "./seed-news";
 
 const prisma = new PrismaClient();
 
@@ -230,6 +231,8 @@ async function main() {
       },
     });
   }
+
+  await seedNewsArticles(prisma);
 
   await prisma.activityLog.create({
     data: {

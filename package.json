@@ -10,7 +10,8 @@
     "postinstall": "npm install --prefix cms --include=dev",
     "build": "npm run build --prefix cms",
     "start": "npm run start --prefix cms",
-    "db:deploy": "npm run db:deploy --prefix cms"
+    "db:deploy": "npm run db:deploy --prefix cms",
+    "db:seed-news": "npm run db:seed-news --prefix cms"
   },
   "keywords": [],
   "author": "",
